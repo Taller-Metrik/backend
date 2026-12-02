@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import date
 
 import ezdxf
+from ezdxf import bbox
 from ezdxf.enums import TextEntityAlignment
 
 from app.services.geometry import Point, analyze
@@ -117,6 +118,18 @@ def build_dxf(vertices: list[Point], meta: DxfMetadata) -> str:
             (x0 + _paper(4, denominator), y), align=TextEntityAlignment.MIDDLE_LEFT
         )
         y -= h * 1.6
+
+    # Extensión del dibujo y vista inicial: AutoCAD/LibreCAD abren el plano centrado y completo
+    # (sin esto $EXTMIN/$EXTMAX quedan vacíos y el visor arranca en el origen, con la figura a un costado).
+    extents = bbox.extents(msp, fast=True)
+    if extents.has_data:
+        # ezdxf copia la extensión del layout al encabezado al escribir.
+        msp.dxf.extmin = (extents.extmin.x, extents.extmin.y, 0)
+        msp.dxf.extmax = (extents.extmax.x, extents.extmax.y, 0)
+        doc.set_modelspace_vport(
+            height=max(extents.size.y, extents.size.x * 0.6) * 1.1,
+            center=(extents.center.x, extents.center.y),
+        )
 
     stream = io.StringIO()
     doc.write(stream)
