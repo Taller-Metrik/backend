@@ -128,3 +128,32 @@ def test_dxf_escala_invalida(evidencia):
     with pytest.raises(GeometryError) as exc:
         build_dxf(RECTANGULO_5x4, DxfMetadata(title="T", project="P", author="A", scale_denominator=33))
     evidencia["obtenido"] = f"GeometryError: {exc.value}"
+
+
+@pytest.mark.evidencia(
+    id="BU-111",
+    nombre="El DXF abre centrado en AutoCAD y LibreCAD",
+    requisito="RF-04, RF-12",
+    objetivo="Verificar que el DXF guarda la extensión del dibujo y una vista inicial centrada en el plano, para que "
+    "AutoCAD y LibreCAD no abran mirando el origen con el plano a un costado.",
+    entrada="Ambiente en L (6 vértices) lejos del origen (desplazado 500 m, 300 m), escala 1:50",
+    esperado="$EXTMIN/$EXTMAX cubren muros, cotas y rótulo; la vista *Active tiene su centro en el del dibujo y "
+    "su alto lo abarca completo",
+)
+def test_dxf_vista_centrada(evidencia):
+    lejos = [(x + 500, y + 300) for x, y in AMBIENTE_L]
+    doc = _leer(build_dxf(lejos, META))
+    extmin, extmax = doc.header["$EXTMIN"], doc.header["$EXTMAX"]
+    vista = doc.viewports.get("*Active")[0]
+    cx, cy = (extmin[0] + extmax[0]) / 2, (extmin[1] + extmax[1]) / 2
+    evidencia["obtenido"] = (
+        f"EXTMIN=({extmin[0]:.2f}, {extmin[1]:.2f}), EXTMAX=({extmax[0]:.2f}, {extmax[1]:.2f}), "
+        f"centro de la vista=({vista.dxf.center[0]:.2f}, {vista.dxf.center[1]:.2f}), alto={vista.dxf.height:.2f} m"
+    )
+    xs = [x for x, _ in lejos]
+    ys = [y for _, y in lejos]
+    rotulo = doc.modelspace().query('LWPOLYLINE[layer=="ROTULO"]')[0]
+    assert extmin[0] <= min(xs) and extmax[0] >= max(xs) and extmax[1] >= max(ys)
+    assert extmin[1] <= min(p[1] for p in rotulo.get_points("xy"))  # el rótulo, debajo del plano, también entra
+    assert vista.dxf.center[0] == pytest.approx(cx) and vista.dxf.center[1] == pytest.approx(cy)
+    assert vista.dxf.height >= extmax[1] - extmin[1]
