@@ -2,13 +2,14 @@
 
 from dataclasses import asdict
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 
 from app.schemas.geometry import (
     CalibrateImageIn,
     CalibrateImageOut,
     DistanceIn,
     DistanceOut,
+    ImportedPlanOut,
     PolygonAnalysisOut,
     PolygonIn,
     ScaleIn,
@@ -17,6 +18,7 @@ from app.schemas.geometry import (
     SmoothOut,
 )
 from app.services import geometry, scale
+from app.services.dxf_import import MAX_BYTES, DxfImportError, parse_dxf
 from app.services.smoothing import smooth_track
 
 router = APIRouter(prefix="/geometry", tags=["Geometría"])
@@ -83,3 +85,18 @@ async def calibrate_image(payload: CalibrateImageIn) -> CalibrateImageOut:
     except geometry.GeometryError as exc:
         raise _bad_request(exc) from None
     return CalibrateImageOut(meters_per_pixel=mpp, points_m=points_m, analysis=analysis)
+
+
+@router.post("/import-dxf", response_model=ImportedPlanOut)
+async def import_dxf(
+    file: UploadFile = File(description="Plano en DXF exportado de LibreCAD o AutoCAD"),
+    units: str | None = Query(default=None, description="Forzar la unidad del dibujo: mm, cm, dm, m, in, ft"),
+    layer: str | None = Query(default=None, description="Tomar el contorno solo de esta capa"),
+) -> ImportedPlanOut:
+    """Importa el plano oficial en DXF y devuelve su contorno en metros, anclado a su punto de partida (RF-11)."""
+    data = await file.read(MAX_BYTES + 1)
+    try:
+        plan = parse_dxf(data, units=units, layer=layer)
+    except DxfImportError as exc:
+        raise _bad_request(exc) from None
+    return ImportedPlanOut(**asdict(plan))
