@@ -24,6 +24,19 @@ class PolygonAnalysisOut(BaseModel):
     expected_angle_sum_deg: float
 
 
+class ImportedPlanOut(BaseModel):
+    """Plano importado de LibreCAD/AutoCAD (RF-11): contorno en metros anclado a su punto de partida."""
+
+    vertices: list[Point] = Field(description="Vértices en metros; el primero (punto de partida) es (0, 0)")
+    area_m2: float
+    perimeter_m: float
+    wall_lengths_m: list[float]
+    origin: Point = Field(description="Punto de partida en las coordenadas del dibujo, en metros")
+    units: str = Field(description="Unidad del dibujo ($INSUNITS)")
+    units_assumed: bool = Field(description="True si el DXF no declaraba unidades y se asumió metros")
+    layer: str = Field(description="Capa de la que se tomó el contorno")
+
+
 class DistanceIn(BaseModel):
     a: Point
     b: Point
