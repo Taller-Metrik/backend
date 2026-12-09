@@ -65,7 +65,9 @@ async def test_login_valido(client, registered_user, api, evidencia):
     esperado="HTTP 401",
 )
 async def test_login_invalido(client, registered_user, api, evidencia):
-    resp = await client.post(f"{api}/auth/login", data={"username": USUARIO["email"], "password": "incorrecta"})
+    resp = await client.post(
+        f"{api}/auth/login", data={"username": USUARIO["email"], "password": "incorrecta"}
+    )
     evidencia["obtenido"] = f"HTTP {resp.status_code}: {resp.json()['detail']}"
     assert resp.status_code == 401
 
@@ -99,7 +101,9 @@ async def test_login_json(client, registered_user, api, evidencia):
     )
     token = resp.json().get("access_token", "")
     me = await client.get(f"{api}/auth/me", headers={"Authorization": f"Bearer {token}"})
-    evidencia["obtenido"] = f"HTTP {resp.status_code}, token_type={resp.json().get('token_type')}, me={me.status_code}"
+    evidencia["obtenido"] = (
+        f"HTTP {resp.status_code}, token_type={resp.json().get('token_type')}, me={me.status_code}"
+    )
     assert resp.status_code == 200
     assert resp.json()["token_type"] == "bearer"
     assert me.status_code == 200 and me.json()["email"] == USUARIO["email"]
@@ -115,8 +119,12 @@ async def test_login_json(client, registered_user, api, evidencia):
     esperado="HTTP 401 en ambos casos, con WWW-Authenticate: Bearer",
 )
 async def test_login_json_incorrecto(client, registered_user, api, evidencia):
-    r1 = await client.post(f"{api}/auth/login/json", json={"email": USUARIO["email"], "password": "otra-clave-999"})
-    r2 = await client.post(f"{api}/auth/login/json", json={"email": "nadie@metrik.pe", "password": "clave-123456"})
+    r1 = await client.post(
+        f"{api}/auth/login/json", json={"email": USUARIO["email"], "password": "otra-clave-999"}
+    )
+    r2 = await client.post(
+        f"{api}/auth/login/json", json={"email": "nadie@metrik.pe", "password": "clave-123456"}
+    )
     evidencia["obtenido"] = f"{r1.status_code}, {r2.status_code}"
     assert (r1.status_code, r2.status_code) == (401, 401)
     assert r1.headers.get("www-authenticate") == "Bearer"
