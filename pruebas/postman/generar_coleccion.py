@@ -656,8 +656,10 @@ def caja_negra() -> dict:
                 ruta,
                 raw=cuerpo,
                 tests=[
-                    f'pm.test("{c["id"]} [clase {clase}] {c["descripcion"]} → HTTP {c["esperado"]}", () => '
-                    f"pm.response.to.have.status({c['esperado']}));"
+                    (
+                        f'pm.test("{c["id"]} [clase {clase}] {c["descripcion"]} → HTTP {c["esperado"]}", () => '
+                        f"pm.response.to.have.status({c['esperado']}));"
+                    )
                 ],
                 description=f"Clase {clase}. {c['descripcion']}. Esperado: HTTP {c['esperado']}.",
             )
