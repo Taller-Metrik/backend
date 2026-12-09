@@ -1,0 +1,1 @@
+Copiado por scripts/generar_readmes_pruebas.py desde la corrida: 2026-12-09_143744_1bb2f7e_unitarias_sqlite

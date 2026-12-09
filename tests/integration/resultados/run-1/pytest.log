@@ -1,0 +1,103 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: asyncio-1.4.1.post1, anyio-4.16.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 67 items
+
+tests/integration/test_auth_api.py ........                              [ 11%]
+tests/integration/test_dxf_api.py .......                                [ 22%]
+tests/integration/test_dxf_import_api.py ..                              [ 25%]
+tests/integration/test_fence_api.py .......                              [ 35%]
+tests/integration/test_field_import_db.py ..                             [ 38%]
+tests/integration/test_finishes_api.py ..                                [ 41%]
+tests/integration/test_floor_plan_api.py ...                             [ 46%]
+tests/integration/test_geometry_api.py .....                             [ 53%]
+tests/integration/test_gps_api.py ....                                   [ 59%]
+tests/integration/test_gps_precision_api.py ....                         [ 65%]
+tests/integration/test_gps_reference_api.py ....                         [ 71%]
+tests/integration/test_ml_api.py ...                                     [ 76%]
+tests/integration/test_prices_api.py ...                                 [ 80%]
+tests/integration/test_projects_api.py .....                             [ 88%]
+tests/integration/test_report_api.py ....                                [ 94%]
+tests/integration/test_validation_api.py ....                            [100%]
+
+---------------------- generated xml file: /out/junit.xml ----------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                      Stmts   Miss  Cover
+-------------------------------------------------------------
+app/__init__.py                               0      0   100%
+app/core/__init__.py                          0      0   100%
+app/core/config.py                           47     12    74%
+app/core/database.py                         18      7    61%
+app/core/deps.py                             21      5    76%
+app/core/security.py                         31      5    84%
+app/models/__init__.py                        7      0   100%
+app/models/field_data.py                     45      0   100%
+app/models/price.py                          24      0   100%
+app/models/project.py                        13      0   100%
+app/models/reference.py                      16      0   100%
+app/models/survey.py                         48      0   100%
+app/models/user.py                           12      0   100%
+app/routes/__init__.py                        0      0   100%
+app/routes/auth.py                           28      3    89%
+app/routes/fence.py                          38     23    39%
+app/routes/field.py                          96     27    72%
+app/routes/finishes.py                       43     26    40%
+app/routes/floor_plan.py                     44     24    45%
+app/routes/geometry.py                       52     12    77%
+app/routes/gps.py                            32      5    84%
+app/routes/ml.py                             44     10    77%
+app/routes/prices.py                         26      3    88%
+app/routes/projects.py                       90     41    54%
+app/routes/report.py                         12      2    83%
+app/routes/validation.py                     48     23    52%
+app/schemas/__init__.py                       0      0   100%
+app/schemas/auth.py                          19      0   100%
+app/schemas/fence.py                         60      0   100%
+app/schemas/finishes.py                      25      0   100%
+app/schemas/floor_plan.py                    23      0   100%
+app/schemas/geometry.py                      67      0   100%
+app/schemas/gps.py                           43      0   100%
+app/schemas/prices.py                        19      0   100%
+app/schemas/project.py                       87      3    97%
+app/schemas/validation.py                    39      0   100%
+app/services/__init__.py                      0      0   100%
+app/services/budget.py                       60      4    93%
+app/services/dxf_export.py                   91      1    99%
+app/services/dxf_import.py                  100     34    66%
+app/services/experimental_validation.py     262    262     0%
+app/services/fence.py                       165      7    96%
+app/services/fence_prices.py                 33      0   100%
+app/services/field_import.py                104      4    96%
+app/services/field_importer.py              127     18    86%
+app/services/finishes.py                     73      4    95%
+app/services/floor_plan.py                  184     18    90%
+app/services/geometry.py                     86      4    95%
+app/services/gps.py                         219     22    90%
+app/services/gps_core.py                     28      1    96%
+app/services/gps_precision.py               113      5    96%
+app/services/gps_reference.py                42     13    69%
+app/services/ml_features.py                  21      0   100%
+app/services/ml_service.py                   62      2    97%
+app/services/price_catalog.py                81      9    89%
+app/services/price_scraper.py                 8      8     0%
+app/services/price_service.py                65     23    65%
+app/services/project_service.py              98     21    79%
+app/services/raw_trace.py                    28      2    93%
+app/services/report_pdf.py                  177      5    97%
+app/services/report_service.py               56     22    61%
+app/services/scale.py                        29     10    66%
+app/services/smoothing.py                   181     19    90%
+app/services/uncertainty.py                  55     12    78%
+app/services/user_service.py                 28      7    75%
+app/services/validation.py                   61      1    98%
+app/services/validation_service.py           50     24    52%
+-------------------------------------------------------------
+TOTAL                                      3904    793    80%
+Coverage HTML written to dir /out/htmlcov
+Coverage XML written to file /out/coverage.xml
+======================== 67 passed in 60.55s (0:01:00) =========================

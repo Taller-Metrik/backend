@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="MetriK API — pruebas" tests="44" time="1.343">
+  <testsuite name="00 Preparación / Registrar usuario de prueba" id="ca6c884c-0e51-4d53-9d3e-17ec27bbcda2" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.265">
+    <testcase name="Responde en menos de 5000 ms" time="0.265" classname="00PreparacionRegistrarUsuarioDePrueba"/>
+    <testcase name="HTTP 201" time="0.265" classname="00PreparacionRegistrarUsuarioDePrueba"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Iniciar sesión" id="fd0f8188-0884-4488-93ef-bd82aaeac117" timestamp="2026-12-09T19:10:27.852Z" tests="3" failures="0" errors="0" time="0.207">
+    <testcase name="Responde en menos de 5000 ms" time="0.207" classname="00PreparacionIniciarSesion"/>
+    <testcase name="HTTP 200" time="0.207" classname="00PreparacionIniciarSesion"/>
+    <testcase name="Entrega un token bearer" time="0.207" classname="00PreparacionIniciarSesion"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Crear proyecto" id="fdb3e4dc-1abe-4179-956b-22624993e613" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde en menos de 5000 ms" time="0.010" classname="00PreparacionCrearProyecto"/>
+    <testcase name="HTTP 201" time="0.010" classname="00PreparacionCrearProyecto"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Guardar recorrido interior (5 × 4 m)" id="783a55e5-442b-4e9a-8acb-74090bec796e" timestamp="2026-12-09T19:10:27.852Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde en menos de 5000 ms" time="0.014" classname="00PreparacionGuardarRecorridoInterior54M"/>
+    <testcase name="HTTP 201" time="0.014" classname="00PreparacionGuardarRecorridoInterior54M"/>
+    <testcase name="Área ≈ 20 m² (± 1,5)" time="0.014" classname="00PreparacionGuardarRecorridoInterior54M"/>
+    <testcase name="Plano de 4 muros" time="0.014" classname="00PreparacionGuardarRecorridoInterior54M"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Guardar recorrido exterior GPS (40 × 25 m)" id="bedb4167-91f4-4bfc-8d8e-c49e6083d5d6" timestamp="2026-12-09T19:10:27.852Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Responde en menos de 5000 ms" time="0.014" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+    <testcase name="HTTP 201" time="0.014" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+    <testcase name="Área ≈ 1000 m² (± 10 %)" time="0.014" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+    <testcase name="Trae incertidumbre U95" time="0.014" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-01 Contraseña de 7 (límite − 1) → 422" id="15882ee1-8225-4d09-a9fe-0daabde42196" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde en menos de 5000 ms" time="0.003" classname="02CajaNegraPc01ContrasenaDe7Limite1422"/>
+    <testcase name="PC-01 [clase inválida] Contraseña de 7 (límite − 1) → HTTP 422" time="0.003" classname="02CajaNegraPc01ContrasenaDe7Limite1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-02 Contraseña de 8 (límite) → 201" id="33d46707-95ed-480a-8c4e-a48577ca3767" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.210">
+    <testcase name="Responde en menos de 5000 ms" time="0.210" classname="02CajaNegraPc02ContrasenaDe8Limite201"/>
+    <testcase name="PC-02 [clase válida] Contraseña de 8 (límite) → HTTP 201" time="0.210" classname="02CajaNegraPc02ContrasenaDe8Limite201"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-03 Contraseña de 72 (límite) → 201" id="b4d603b3-c5c5-4a45-b8e4-adc4fdedb6a9" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.223">
+    <testcase name="Responde en menos de 5000 ms" time="0.223" classname="02CajaNegraPc03ContrasenaDe72Limite201"/>
+    <testcase name="PC-03 [clase válida] Contraseña de 72 (límite) → HTTP 201" time="0.223" classname="02CajaNegraPc03ContrasenaDe72Limite201"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-04 Contraseña de 73 (límite + 1) → 422" id="22748de4-953b-473b-9507-a4abd208695f" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde en menos de 5000 ms" time="0.003" classname="02CajaNegraPc04ContrasenaDe73Limite1422"/>
+    <testcase name="PC-04 [clase inválida] Contraseña de 73 (límite + 1) → HTTP 422" time="0.003" classname="02CajaNegraPc04ContrasenaDe73Limite1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-05 Correo con formato inválido → 422" id="d6acd435-fcce-4594-a89f-9dfc88d671fc" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc05CorreoConFormatoInvalido422"/>
+    <testcase name="PC-05 [clase inválida] Correo con formato inválido → HTTP 422" time="0.005" classname="02CajaNegraPc05CorreoConFormatoInvalido422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-06 Correo ya registrado → 409" id="88494d96-cd76-4bfc-8fc7-f82547681fe5" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.203">
+    <testcase name="Responde en menos de 5000 ms" time="0.203" classname="02CajaNegraPc06CorreoYaRegistrado409"/>
+    <testcase name="PC-06 [clase inválida] Correo ya registrado → HTTP 409" time="0.203" classname="02CajaNegraPc06CorreoYaRegistrado409"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-07 Nombre de proyecto vacío (límite − 1) → 422" id="5091847a-b7fa-4f2f-afed-455943800483" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc07NombreDeProyectoVacioLimite1422"/>
+    <testcase name="PC-07 [clase inválida] Nombre de proyecto vacío (límite − 1) → HTTP 422" time="0.005" classname="02CajaNegraPc07NombreDeProyectoVacioLimite1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-08 Nombre de 120 caracteres (límite) → 201" id="b3225a7f-e0c7-4b14-af27-f5256c855015" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Responde en menos de 5000 ms" time="0.011" classname="02CajaNegraPc08NombreDe120CaracteresLimite201"/>
+    <testcase name="PC-08 [clase válida] Nombre de 120 caracteres (límite) → HTTP 201" time="0.011" classname="02CajaNegraPc08NombreDe120CaracteresLimite201"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-09 Nombre de 121 caracteres (límite + 1) → 422" id="9f8d8e47-d317-4eae-ab38-02fc73be69c1" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc09NombreDe121CaracteresLimite1422"/>
+    <testcase name="PC-09 [clase inválida] Nombre de 121 caracteres (límite + 1) → HTTP 422" time="0.005" classname="02CajaNegraPc09NombreDe121CaracteresLimite1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-10 3 vértices (mínimo) → 200" id="3c3dda9e-1221-4259-a7ac-ca91540bd305" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde en menos de 5000 ms" time="0.002" classname="02CajaNegraPc103VerticesMinimo200"/>
+    <testcase name="PC-10 [clase válida] 3 vértices (mínimo) → HTTP 200" time="0.002" classname="02CajaNegraPc103VerticesMinimo200"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-11 2 vértices (mínimo − 1) → 422" id="241af66c-7e1b-4c61-813d-a66864bcaf48" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde en menos de 5000 ms" time="0.003" classname="02CajaNegraPc112VerticesMinimo1422"/>
+    <testcase name="PC-11 [clase inválida] 2 vértices (mínimo − 1) → HTTP 422" time="0.003" classname="02CajaNegraPc112VerticesMinimo1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-12 Vértices de tipo texto → 422" id="0d2aa3b8-5395-41e0-8065-bda2ec7a908d" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde en menos de 5000 ms" time="0.002" classname="02CajaNegraPc12VerticesDeTipoTexto422"/>
+    <testcase name="PC-12 [clase inválida] Vértices de tipo texto → HTTP 422" time="0.002" classname="02CajaNegraPc12VerticesDeTipoTexto422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-13 Cuerpo sin vértices → 422" id="9627fac7-937f-4daa-9a8a-f39501578d4d" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc13CuerpoSinVertices422"/>
+    <testcase name="PC-13 [clase inválida] Cuerpo sin vértices → HTTP 422" time="0.005" classname="02CajaNegraPc13CuerpoSinVertices422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-14 Escala normalizada 1:50 → 200" id="8c853252-e89b-4e69-b357-bc0028231ef8" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde en menos de 5000 ms" time="0.003" classname="02CajaNegraPc14EscalaNormalizada150200"/>
+    <testcase name="PC-14 [clase válida] Escala normalizada 1:50 → HTTP 200" time="0.003" classname="02CajaNegraPc14EscalaNormalizada150200"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-15 Escala no normalizada 1:33 → 422" id="fbc0cc2e-74a5-4440-aaa5-1e72a5b40344" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde en menos de 5000 ms" time="0.002" classname="02CajaNegraPc15EscalaNoNormalizada133422"/>
+    <testcase name="PC-15 [clase inválida] Escala no normalizada 1:33 → HTTP 422" time="0.002" classname="02CajaNegraPc15EscalaNoNormalizada133422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-16 3 lecturas GPS (mínimo) → 200" id="cafd6f8f-f366-4144-8ca7-92d9d42ff8dc" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Responde en menos de 5000 ms" time="0.003" classname="02CajaNegraPc163LecturasGpsMinimo200"/>
+    <testcase name="PC-16 [clase válida] 3 lecturas GPS (mínimo) → HTTP 200" time="0.003" classname="02CajaNegraPc163LecturasGpsMinimo200"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-17 2 lecturas GPS (mínimo − 1) → 422" id="9e06a89a-a738-4726-b832-574c9d19bb1d" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Responde en menos de 5000 ms" time="0.004" classname="02CajaNegraPc172LecturasGpsMinimo1422"/>
+    <testcase name="PC-17 [clase inválida] 2 lecturas GPS (mínimo − 1) → HTTP 422" time="0.004" classname="02CajaNegraPc172LecturasGpsMinimo1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-18 Latitud 90,0001 (fuera de rango) → 422" id="b89e18c2-c103-45d4-bdc3-02969b43964e" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde en menos de 5000 ms" time="0.002" classname="02CajaNegraPc18Latitud900001FueraDeRango422"/>
+    <testcase name="PC-18 [clase inválida] Latitud 90,0001 (fuera de rango) → HTTP 422" time="0.002" classname="02CajaNegraPc18Latitud900001FueraDeRango422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-19 Precisión negativa → 422" id="ee7a8c1e-c4e6-43d9-9517-21491fc25919" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde en menos de 5000 ms" time="0.002" classname="02CajaNegraPc19PrecisionNegativa422"/>
+    <testcase name="PC-19 [clase inválida] Precisión negativa → HTTP 422" time="0.002" classname="02CajaNegraPc19PrecisionNegativa422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-20 Transporte desconocido → 422" id="4c8908c0-37e3-4a6b-844a-73de028b03cb" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Responde en menos de 5000 ms" time="0.002" classname="02CajaNegraPc20TransporteDesconocido422"/>
+    <testcase name="PC-20 [clase inválida] Transporte desconocido → HTTP 422" time="0.002" classname="02CajaNegraPc20TransporteDesconocido422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-21 Precisión máxima 0 → 422" id="04854d35-df27-45cd-8d5b-d220219a163d" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc21PrecisionMaxima0422"/>
+    <testcase name="PC-21 [clase inválida] Precisión máxima 0 → HTTP 422" time="0.005" classname="02CajaNegraPc21PrecisionMaxima0422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-22 Recorrido exterior con 2 lecturas → 422" id="a64fd547-0136-43a3-b3a9-05ed8e9eb24b" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Responde en menos de 5000 ms" time="0.007" classname="02CajaNegraPc22RecorridoExteriorCon2Lecturas422"/>
+    <testcase name="PC-22 [clase inválida] Recorrido exterior con 2 lecturas → HTTP 422" time="0.007" classname="02CajaNegraPc22RecorridoExteriorCon2Lecturas422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-23 Recorrido sin nombre → 422" id="2f768908-4b7e-4e5f-bb84-47f2b93a6245" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc23RecorridoSinNombre422"/>
+    <testcase name="PC-23 [clase inválida] Recorrido sin nombre → HTTP 422" time="0.006" classname="02CajaNegraPc23RecorridoSinNombre422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-24 Tipo de cerco desconocido → 422" id="1ec228f1-a73e-41ea-9a33-76f53f436c6e" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc24TipoDeCercoDesconocido422"/>
+    <testcase name="PC-24 [clase inválida] Tipo de cerco desconocido → HTTP 422" time="0.005" classname="02CajaNegraPc24TipoDeCercoDesconocido422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-25 Portón en un lado que no existe → 422" id="25f9d0ca-6376-4a52-9586-68a59d1f1c0b" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc25PortonEnUnLadoQueNoExiste422"/>
+    <testcase name="PC-25 [clase inválida] Portón en un lado que no existe → HTTP 422" time="0.006" classname="02CajaNegraPc25PortonEnUnLadoQueNoExiste422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-26 Precio negativo → 422" id="a1366155-622a-48bb-b3b9-548d7c953e15" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc26PrecioNegativo422"/>
+    <testcase name="PC-26 [clase inválida] Precio negativo → HTTP 422" time="0.006" classname="02CajaNegraPc26PrecioNegativo422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-27 Recorrido inexistente → 404" id="f9d2782f-7a7a-4181-b060-8c7fac65a25e" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc27RecorridoInexistente404"/>
+    <testcase name="PC-27 [clase inválida] Recorrido inexistente → HTTP 404" time="0.006" classname="02CajaNegraPc27RecorridoInexistente404"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-28 Altura 1,79 m (límite − 0,01) → 422" id="72a565f9-5f2f-4e65-8dae-886c1c979408" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Responde en menos de 5000 ms" time="0.009" classname="02CajaNegraPc28Altura179MLimite001422"/>
+    <testcase name="PC-28 [clase inválida] Altura 1,79 m (límite − 0,01) → HTTP 422" time="0.009" classname="02CajaNegraPc28Altura179MLimite001422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-29 Altura 1,80 m (límite) → 200" id="98503ebc-42c4-4c87-9e63-8dfe5c4facae" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Responde en menos de 5000 ms" time="0.008" classname="02CajaNegraPc29Altura180MLimite200"/>
+    <testcase name="PC-29 [clase válida] Altura 1,80 m (límite) → HTTP 200" time="0.008" classname="02CajaNegraPc29Altura180MLimite200"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-30 Altura 6,00 m (límite) → 200" id="7e223ad4-0ee3-4eca-aadd-f74e369e52ff" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Responde en menos de 5000 ms" time="0.008" classname="02CajaNegraPc30Altura600MLimite200"/>
+    <testcase name="PC-30 [clase válida] Altura 6,00 m (límite) → HTTP 200" time="0.008" classname="02CajaNegraPc30Altura600MLimite200"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-31 Altura 6,01 m (límite + 0,01) → 422" id="46b03070-402b-4a86-ac39-e4c1584366f6" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc31Altura601MLimite001422"/>
+    <testcase name="PC-31 [clase inválida] Altura 6,01 m (límite + 0,01) → HTTP 422" time="0.006" classname="02CajaNegraPc31Altura601MLimite001422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-32 Acabados en un terreno GPS → 422" id="3c603751-7c36-4f06-b092-cfd169d5682c" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc32AcabadosEnUnTerrenoGps422"/>
+    <testcase name="PC-32 [clase inválida] Acabados en un terreno GPS → HTTP 422" time="0.006" classname="02CajaNegraPc32AcabadosEnUnTerrenoGps422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-33 1 lectura de wincha (mínimo) → 200" id="11622264-137b-4cdb-ba95-86acaae3cf1a" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Responde en menos de 5000 ms" time="0.014" classname="02CajaNegraPc331LecturaDeWinchaMinimo200"/>
+    <testcase name="PC-33 [clase válida] 1 lectura de wincha (mínimo) → HTTP 200" time="0.014" classname="02CajaNegraPc331LecturaDeWinchaMinimo200"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-34 5 lecturas (máximo) → 200" id="280ecda0-6468-4caa-82cc-47e4001f25cb" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="Responde en menos de 5000 ms" time="0.015" classname="02CajaNegraPc345LecturasMaximo200"/>
+    <testcase name="PC-34 [clase válida] 5 lecturas (máximo) → HTTP 200" time="0.015" classname="02CajaNegraPc345LecturasMaximo200"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-35 6 lecturas (máximo + 1) → 422" id="e33a78a5-73ab-4624-ab8d-8394972e42a7" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc356LecturasMaximo1422"/>
+    <testcase name="PC-35 [clase inválida] 6 lecturas (máximo + 1) → HTTP 422" time="0.005" classname="02CajaNegraPc356LecturasMaximo1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-36 Sin lecturas → 422" id="3e6c5cca-1492-4b9c-bc3f-bc77426263d8" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc36SinLecturas422"/>
+    <testcase name="PC-36 [clase inválida] Sin lecturas → HTTP 422" time="0.006" classname="02CajaNegraPc36SinLecturas422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-37 Índice de muro −1 → 422" id="6ec68f4e-f531-4df6-9a76-9ac04476698f" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc37IndiceDeMuro1422"/>
+    <testcase name="PC-37 [clase inválida] Índice de muro −1 → HTTP 422" time="0.006" classname="02CajaNegraPc37IndiceDeMuro1422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-38 Área real 0 → 422" id="4c876166-075d-47d2-86d6-f6818fd6da76" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Responde en menos de 5000 ms" time="0.005" classname="02CajaNegraPc38AreaReal0422"/>
+    <testcase name="PC-38 [clase inválida] Área real 0 → HTTP 422" time="0.005" classname="02CajaNegraPc38AreaReal0422"/>
+  </testsuite>
+  <testsuite name="02 Caja negra / PC-39 Sin muros → 422" id="29a3a71e-6886-4bda-8279-7d1bf072df25" timestamp="2026-12-09T19:10:27.852Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="02CajaNegraPc39SinMuros422"/>
+    <testcase name="PC-39 [clase inválida] Sin muros → HTTP 422" time="0.006" classname="02CajaNegraPc39SinMuros422"/>
+  </testsuite>
+</testsuites>

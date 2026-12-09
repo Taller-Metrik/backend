@@ -7,12 +7,37 @@ desechable (`docker-compose.pruebas.yml`); nunca contra Cloud Run ni la base de 
 ```
 pruebas/
 ├── postman/
+│   ├── README.md                        ← escenario, datos técnicos y salidas
 │   ├── MetriK.postman_collection.json   ← importar en Postman (Import → archivo)
 │   ├── local.postman_environment.json   ← entorno: base_url = http://localhost:8000/api/v1
 │   ├── generar_coleccion.py             ← genera los dos JSON de arriba (fuente de verdad)
-│   └── package.json                     ← Newman y newman-reporter-htmlextra con versión fija
+│   ├── package.json                     ← Newman y newman-reporter-htmlextra con versión fija
+│   └── resultados/                      ← reportes originales de las corridas
 └── locust/
-    └── locustfile.py                    ← usuario virtual de la prueba de carga
+    ├── README.md                        ← escenario, datos técnicos y salidas
+    ├── locustfile.py                    ← usuario virtual de la prueba de carga
+    └── resultados/                      ← reportes originales de las corridas
+```
+
+## Documentación de cada tipo de prueba
+
+Cada tipo de prueba tiene su carpeta con tres cosas: un `README.md` (escenario, datos técnicos, código de prueba y
+salidas), el código de prueba y `resultados/` con los reportes originales de las corridas.
+
+| Tipo de prueba | Herramienta | Carpeta |
+| --- | --- | --- |
+| Unitarias | pytest | [`tests/unit/`](../tests/unit/README.md) |
+| Integración | pytest + PostgreSQL 16 | [`tests/integration/`](../tests/integration/README.md) |
+| Funcionales | pytest + PostgreSQL 16 | [`tests/functional/`](../tests/functional/README.md) |
+| API: integración, caja negra y extremo a extremo | Postman / Newman | [`pruebas/postman/`](postman/README.md) |
+| Carga | Locust | [`pruebas/locust/`](locust/README.md) |
+
+Las secciones de datos técnicos, código y salidas las genera `scripts/generar_readmes_pruebas.py`. Para
+actualizarlas después de una corrida nueva (desde `backend/`):
+
+```bash
+python scripts/generar_readmes_pruebas.py --copiar unitarias=../evidencias/corridas/<carpeta>
+python scripts/generar_readmes_pruebas.py
 ```
 
 ## Colección de Postman

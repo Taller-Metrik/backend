@@ -1,0 +1,7 @@
+fecha: 2026-12-08T21:32:49-05:00
+commit: 2b4afdb1357e06c5e8e670b1f8175bb7c362b3a0
+usuarios: 200 · aparición: 20 por segundo · duración: 3m
+locust: locustio/locust:2.37.10
+docker: Docker version 29.7.2, build a7dcaa6
+cpus: 16 · memoria: 12452511744 bytes
+servidor: docker-compose.pruebas.yml (uvicorn, 1 proceso) + postgres:16
