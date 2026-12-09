@@ -1,0 +1,1588 @@
+{
+  "info": {
+    "name": "MetriK API — pruebas",
+    "description": "Genera la colección de Postman de MetriK, su entorno local y los casos de caja negra.\n\nUso (desde backend/pruebas/postman/, solo biblioteca estándar):\n    python generar_coleccion.py\n\nEscribe:\n- MetriK.postman_collection.json  → importar en Postman (Import → archivo) o correr con Newman.\n- local.postman_environment.json  → base_url = http://localhost:8000/api/v1 (docker-compose.pruebas.yml).\n- casos_caja_negra.json            → datos de la carpeta «02 Caja negra» (newman -d).\n\nCarpetas de la colección:\n- 00 Preparación: usuario nuevo, sesión, proyecto, recorrido interior y exterior (sus ids quedan en variables).\n- 01 Integración (PI-xx): cada endpoint con datos válidos y lo que debe responder.\n- 02 Caja negra (PC-xx): clases de equivalencia y valores límite tomados de la especificación (esquemas de la API),\n  sin mirar el código; un caso por fila de casos_caja_negra.json.\n- 03 Extremo a extremo (PE-xx): el flujo completo de un usuario nuevo, de registrarse a borrar su proyecto.\n\nLos recorridos simulados usan semilla fija: la colección generada es siempre la misma.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Responde en menos de 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "project_id",
+      "value": ""
+    },
+    {
+      "key": "survey_int",
+      "value": ""
+    },
+    {
+      "key": "survey_ext",
+      "value": ""
+    },
+    {
+      "key": "e2e_email",
+      "value": ""
+    },
+    {
+      "key": "e2e_token",
+      "value": ""
+    },
+    {
+      "key": "e2e_project",
+      "value": ""
+    },
+    {
+      "key": "e2e_survey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "00 Preparación",
+      "description": "Crea un usuario nuevo, inicia sesión y deja un proyecto con un recorrido interior y uno exterior. Con datos de caja negra (newman -d) solo se ejecuta en la primera iteración.",
+      "item": [
+        {
+          "name": "Registrar usuario de prueba",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }",
+                  "const sufijo = Date.now() + '.' + Math.floor(Math.random() * 1e6);",
+                  "pm.collectionVariables.set('email', `postman.${sufijo}@pruebas.metrik.pe`);",
+                  "pm.collectionVariables.set('password', 'clave-postman-123');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{email}}\", \"full_name\": \"Usuario Postman\", \"password\": \"{{password}}\"}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Iniciar sesión",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().access_token);",
+                  "pm.test(\"Entrega un token bearer\", () => pm.expect(pm.response.json().token_type).to.eql(\"bearer\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/login",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{email}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Crear proyecto",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('project_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Proyecto Postman\", \"description\": \"Creado por la colección de pruebas\"}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Guardar recorrido interior (5 × 4 m)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const s = pm.response.json(); pm.collectionVariables.set('survey_int', s.id);",
+                  "pm.test(\"Área ≈ 20 m² (± 1,5)\", () => pm.expect(s.area_m2).to.be.within(18.5, 21.5));",
+                  "pm.test(\"Plano de 4 muros\", () => pm.expect(s.vertices.length).to.eql(4));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects/{{project_id}}/surveys",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sala Postman\", \"mode\": \"interior\", \"points\": [[0.0214, 0.0541], [0.0567, -0.0038], [0.0629, 0.0239], [0.1269, 0.0003], [0.1922, 0.0742], [0.2597, 0.0653], [0.2827, 0.1008], [0.2809, 0.1194], [0.3604, 0.2074], [0.4301, 0.1519], [0.5026, 0.1893], [0.5462, 0.1871], [0.5595, 0.2363], [0.6291, 0.2331], [0.6227, 0.2409], [0.6995, 0.2776], [0.7467, 0.3065], [0.7952, 0.2959], [0.8757, 0.284], [0.8865, 0.3067], [0.9965, 0.3597], [0.9987, 0.3833], [1.0417, 0.3296], [1.112, 0.3917], [1.1613, 0.381], [1.1494, 0.4585], [1.2753, 0.4226], [1.2315, 0.4468], [1.3345, 0.4908], [1.3813, 0.4712], [1.4146, 0.5505], [1.459, 0.4852], [1.4743, 0.5609], [1.5026, 0.544], [1.5709, 0.5676], [1.6374, 0.5965], [1.7295, 0.6429], [1.7775, 0.6424], [1.768, 0.6556], [1.7529, 0.6367], [1.8966, 0.6509], [1.9452, 0.6901], [1.9062, 0.687], [1.9981, 0.7106], [2.0502, 0.7861], [2.1175, 0.7698], [2.1909, 0.7396], [2.2543, 0.7861], [2.2792, 0.7936], [2.2788, 0.8168], [2.3955, 0.8942], [2.3821, 0.8579], [2.4111, 0.8765], [2.4666, 0.9208], [2.5023, 0.9001], [2.5678, 0.9117], [2.6499, 0.9685], [2.6824, 1.0143], [2.7716, 0.965], [2.8053, 0.9648], [2.7976, 1.0795], [2.8644, 1.0308], [2.9177, 1.0625], [2.9686, 1.0563], [3.0284, 1.1306], [3.0448, 1.1183], [3.109, 1.1645], [3.1519, 1.1694], [3.1985, 1.13], [3.2175, 1.2036], [3.315, 1.2112], [3.3168, 1.217], [3.4159, 1.2865], [3.4111, 1.2401], [3.4476, 1.2186], [3.5289, 1.2852], [3.585, 1.3453], [3.6278, 1.3625], [3.661, 1.2964], [3.6984, 1.4316], [3.7806, 1.3393], [3.798, 1.4279], [3.8153, 1.4143], [3.8694, 1.449], [3.9657, 1.4531], [4.0543, 1.4626], [4.0023, 1.5159], [4.0404, 1.5408], [4.1442, 1.4753], [4.1802, 1.5256], [4.2363, 1.5357], [4.3299, 1.5019], [4.3096, 1.5602], [4.4413, 1.5529], [4.4187, 1.5718], [4.4382, 1.6358], [4.5073, 1.6865], [4.5379, 1.6602], [4.6283, 1.7134], [4.6304, 1.7214], [4.6539, 1.7515], [4.6869, 1.7555], [4.6632, 1.8308], [4.6977, 1.8649], [4.6137, 1.9108], [4.6058, 1.8883], [4.6233, 1.9899], [4.6211, 2.0216], [4.4771, 2.0642], [4.5325, 2.1797], [4.5391, 2.1941], [4.5307, 2.2226], [4.5093, 2.2366], [4.499, 2.3035], [4.4393, 2.383], [4.4781, 2.3959], [4.4874, 2.4657], [4.4215, 2.5442], [4.3952, 2.563], [4.4151, 2.6463], [4.3877, 2.6029], [4.3064, 2.7219], [4.3375, 2.7188], [4.2902, 2.7755], [4.3034, 2.8557], [4.3074, 2.8719], [4.2868, 2.9277], [4.2105, 3.0245], [4.2232, 3.0225], [4.2006, 3.0596], [4.2153, 3.1744], [4.1867, 3.1792], [4.1814, 3.2221], [4.1428, 3.2766], [4.1026, 3.355], [4.1358, 3.4099], [4.0101, 3.4337], [4.0901, 3.443], [4.0363, 3.5274], [4.0559, 3.5787], [4.018, 3.5919], [4.0217, 3.6424], [3.9613, 3.6567], [3.9558, 3.7384], [4.0239, 3.762], [3.9433, 3.8267], [3.9064, 3.9126], [3.9313, 3.9267], [3.8759, 3.9212], [3.8457, 4.0468], [3.8287, 4.0765], [3.8422, 4.1248], [3.8409, 4.1612], [3.7808, 4.1587], [3.8049, 4.2466], [3.7406, 4.3146], [3.7004, 4.383], [3.7479, 4.3802], [3.6776, 4.4592], [3.6627, 4.452], [3.6705, 4.535], [3.6518, 4.5872], [3.6292, 4.616], [3.6501, 4.7013], [3.5737, 4.7608], [3.5299, 4.7461], [3.5787, 4.8454], [3.5598, 4.8484], [3.5541, 4.9056], [3.5612, 4.8764], [3.5203, 4.9807], [3.5031, 5.0767], [3.4919, 5.0891], [3.4658, 5.1348], [3.4404, 5.1853], [3.371, 5.2807], [3.4403, 5.2304], [3.4212, 5.2978], [3.364, 5.3561], [3.3299, 5.4232], [3.3361, 5.4247], [3.2795, 5.462], [3.2906, 5.4411], [3.1598, 5.3946], [3.1699, 5.3823], [3.0694, 5.3916], [3.0459, 5.3724], [2.9922, 5.3194], [2.947, 5.3244], [2.8937, 5.3237], [2.8703, 5.3189], [2.8362, 5.2607], [2.7268, 5.2748], [2.7187, 5.2501], [2.6421, 5.2116], [2.6165, 5.1814], [2.5762, 5.1467], [2.5221, 5.2119], [2.4637, 5.1565], [2.4, 5.1517], [2.4559, 5.1112], [2.3227, 5.1476], [2.3059, 5.0997], [2.1937, 5.0503], [2.2139, 5.1084], [2.1798, 5.0316], [2.1081, 4.9659], [2.02, 5.0277], [2.0253, 4.9511], [2.0222, 4.9393], [1.9597, 4.9597], [1.8765, 4.9614], [1.8212, 4.9602], [1.7837, 4.8955], [1.7291, 4.8399], [1.6563, 4.8909], [1.6479, 4.9009], [1.6615, 4.8842], [1.5726, 4.7871], [1.4686, 4.8613], [1.4673, 4.7864], [1.4322, 4.7175], [1.3469, 4.7052], [1.2419, 4.7333], [1.2921, 4.7214], [1.2362, 4.6745], [1.174, 4.7084], [1.1494, 4.7249], [1.0902, 4.6494], [1.0111, 4.6054], [0.9927, 4.6361], [0.9176, 4.6438], [0.9053, 4.5867], [0.834, 4.5627], [0.7765, 4.5081], [0.762, 4.5154], [0.6791, 4.5428], [0.6333, 4.5292], [0.5895, 4.5197], [0.5894, 4.4151], [0.5483, 4.4497], [0.4078, 4.4088], [0.435, 4.3738], [0.3476, 4.4007], [0.3515, 4.4211], [0.2994, 4.4014], [0.1668, 4.2942], [0.2153, 4.2492], [0.148, 4.339], [0.0705, 4.2702], [0.0152, 4.2617], [-0.0066, 4.2541], [-0.0853, 4.238], [-0.1189, 4.2438], [-0.1224, 4.1648], [-0.2349, 4.1735], [-0.2589, 4.1775], [-0.2649, 4.1609], [-0.3697, 4.084], [-0.3545, 4.0942], [-0.3962, 4.1096], [-0.4516, 4.0641], [-0.4948, 3.9821], [-0.5811, 4.0635], [-0.633, 3.9994], [-0.6655, 4.0166], [-0.74, 4.0089], [-0.8151, 3.9956], [-0.8354, 3.9264], [-0.8035, 3.9325], [-0.9456, 3.915], [-0.9597, 3.8718], [-1.0043, 3.8674], [-1.0561, 3.8395], [-1.0338, 3.859], [-1.0914, 3.8146], [-1.152, 3.7975], [-1.2466, 3.8233], [-1.2689, 3.7321], [-1.335, 3.7658], [-1.3417, 3.7365], [-1.36, 3.7105], [-1.3793, 3.6449], [-1.3446, 3.6217], [-1.3011, 3.565], [-1.3495, 3.496], [-1.2662, 3.4465], [-1.2498, 3.389], [-1.2331, 3.4033], [-1.192, 3.3274], [-1.1585, 3.3302], [-1.2053, 3.2283], [-1.2076, 3.1749], [-1.1387, 3.191], [-1.1221, 3.0463], [-1.1303, 3.0906], [-1.1035, 3.0444], [-1.07, 3.0125], [-1.0366, 2.9005], [-1.0566, 2.9422], [-1.0216, 2.7614], [-0.9538, 2.8052], [-1.0033, 2.7016], [-1.0254, 2.6822], [-0.9471, 2.6148], [-0.9481, 2.5678], [-0.8915, 2.543], [-0.8589, 2.4807], [-0.9016, 2.4233], [-0.8864, 2.3881], [-0.8386, 2.3939], [-0.8813, 2.3273], [-0.8345, 2.301], [-0.7999, 2.183], [-0.7708, 2.187], [-0.7827, 2.1102], [-0.752, 2.0774], [-0.7713, 1.9688], [-0.7193, 1.9813], [-0.6979, 1.8714], [-0.643, 1.8845], [-0.7128, 1.8666], [-0.6286, 1.8263], [-0.615, 1.763], [-0.6434, 1.6823], [-0.595, 1.666], [-0.5577, 1.5739], [-0.578, 1.5349], [-0.5438, 1.4769], [-0.5691, 1.4035], [-0.5043, 1.4124], [-0.4602, 1.3153], [-0.4997, 1.3364], [-0.5059, 1.2179], [-0.504, 1.2387], [-0.4208, 1.1588], [-0.4053, 1.1266], [-0.3798, 1.1229], [-0.354, 1.0527], [-0.3459, 1.0174], [-0.2903, 0.8999], [-0.316, 0.8985], [-0.3008, 0.8403], [-0.2979, 0.8119], [-0.2693, 0.7574], [-0.2739, 0.6583], [-0.2422, 0.5999], [-0.2282, 0.5816], [-0.236, 0.4907], [-0.1954, 0.4957], [-0.1186, 0.5165], [-0.1708, 0.4008], [-0.1572, 0.3433], [-0.1291, 0.3239], [-0.1286, 0.2987], [-0.0874, 0.2967], [-0.1123, 0.1936], [-0.0454, 0.0918], [-0.0258, 0.0446], [-0.046, 0.1239], [0.0214, 0.0541]]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Guardar recorrido exterior GPS (40 × 25 m)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const s = pm.response.json(); pm.collectionVariables.set('survey_ext', s.id);",
+                  "pm.test(\"Área ≈ 1000 m² (± 10 %)\", () => pm.expect(s.area_m2).to.be.within(900, 1100));",
+                  "pm.test(\"Trae incertidumbre U95\", () => pm.expect(s.uncertainty).to.be.an(\"object\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects/{{project_id}}/surveys",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Lote Postman\", \"mode\": \"exterior\", \"gps_points\": [{\"lat\": -8.13000596, \"lon\": -79.03997876, \"accuracy_m\": 3.0, \"timestamp_s\": 0.0}, {\"lat\": -8.12999868, \"lon\": -79.03997824, \"accuracy_m\": 3.0, \"timestamp_s\": 1.5}, {\"lat\": -8.13001261, \"lon\": -79.03995608, \"accuracy_m\": 3.0, \"timestamp_s\": 3.0}, {\"lat\": -8.13000676, \"lon\": -79.03994926, \"accuracy_m\": 3.0, \"timestamp_s\": 4.5}, {\"lat\": -8.13000759, \"lon\": -79.03993709, \"accuracy_m\": 3.0, \"timestamp_s\": 6.0}, {\"lat\": -8.13000258, \"lon\": -79.03991381, \"accuracy_m\": 3.0, \"timestamp_s\": 7.5}, {\"lat\": -8.1299962, \"lon\": -79.03989922, \"accuracy_m\": 3.0, \"timestamp_s\": 9.0}, {\"lat\": -8.13002876, \"lon\": -79.03987779, \"accuracy_m\": 3.0, \"timestamp_s\": 10.5}, {\"lat\": -8.13000352, \"lon\": -79.03984383, \"accuracy_m\": 3.0, \"timestamp_s\": 12.0}, {\"lat\": -8.12999759, \"lon\": -79.03984323, \"accuracy_m\": 3.0, \"timestamp_s\": 13.5}, {\"lat\": -8.12999953, \"lon\": -79.03981622, \"accuracy_m\": 3.0, \"timestamp_s\": 15.0}, {\"lat\": -8.12999828, \"lon\": -79.0398079, \"accuracy_m\": 3.0, \"timestamp_s\": 16.5}, {\"lat\": -8.12998702, \"lon\": -79.03979594, \"accuracy_m\": 3.0, \"timestamp_s\": 18.0}, {\"lat\": -8.13000186, \"lon\": -79.0397753, \"accuracy_m\": 3.0, \"timestamp_s\": 19.5}, {\"lat\": -8.12999803, \"lon\": -79.03974546, \"accuracy_m\": 3.0, \"timestamp_s\": 21.0}, {\"lat\": -8.12999566, \"lon\": -79.0397297, \"accuracy_m\": 3.0, \"timestamp_s\": 22.5}, {\"lat\": -8.1300021, \"lon\": -79.03974231, \"accuracy_m\": 3.0, \"timestamp_s\": 24.0}, {\"lat\": -8.13000507, \"lon\": -79.03969376, \"accuracy_m\": 3.0, \"timestamp_s\": 25.5}, {\"lat\": -8.13000995, \"lon\": -79.03966023, \"accuracy_m\": 3.0, \"timestamp_s\": 27.0}, {\"lat\": -8.13001949, \"lon\": -79.03965672, \"accuracy_m\": 3.0, \"timestamp_s\": 28.5}, {\"lat\": -8.13001583, \"lon\": -79.03963532, \"accuracy_m\": 3.0, \"timestamp_s\": 30.0}, {\"lat\": -8.12996114, \"lon\": -79.03965214, \"accuracy_m\": 3.0, \"timestamp_s\": 31.5}, {\"lat\": -8.12996379, \"lon\": -79.03963139, \"accuracy_m\": 3.0, \"timestamp_s\": 33.0}, {\"lat\": -8.12995804, \"lon\": -79.03963626, \"accuracy_m\": 3.0, \"timestamp_s\": 34.5}, {\"lat\": -8.1299224, \"lon\": -79.03964746, \"accuracy_m\": 3.0, \"timestamp_s\": 36.0}, {\"lat\": -8.12990504, \"lon\": -79.03965725, \"accuracy_m\": 3.0, \"timestamp_s\": 37.5}, {\"lat\": -8.12988767, \"lon\": -79.03965376, \"accuracy_m\": 3.0, \"timestamp_s\": 39.0}, {\"lat\": -8.12985406, \"lon\": -79.03964805, \"accuracy_m\": 3.0, \"timestamp_s\": 40.5}, {\"lat\": -8.12985601, \"lon\": -79.03962846, \"accuracy_m\": 3.0, \"timestamp_s\": 42.0}, {\"lat\": -8.12983973, \"lon\": -79.03965523, \"accuracy_m\": 3.0, \"timestamp_s\": 43.5}, {\"lat\": -8.12982289, \"lon\": -79.03963834, \"accuracy_m\": 3.0, \"timestamp_s\": 45.0}, {\"lat\": -8.12978606, \"lon\": -79.0396352, \"accuracy_m\": 3.0, \"timestamp_s\": 46.5}, {\"lat\": -8.12978032, \"lon\": -79.03963833, \"accuracy_m\": 3.0, \"timestamp_s\": 48.0}, {\"lat\": -8.12977905, \"lon\": -79.03964878, \"accuracy_m\": 3.0, \"timestamp_s\": 49.5}, {\"lat\": -8.12977926, \"lon\": -79.03966632, \"accuracy_m\": 3.0, \"timestamp_s\": 51.0}, {\"lat\": -8.1297789, \"lon\": -79.03967741, \"accuracy_m\": 3.0, \"timestamp_s\": 52.5}, {\"lat\": -8.12977546, \"lon\": -79.03972026, \"accuracy_m\": 3.0, \"timestamp_s\": 54.0}, {\"lat\": -8.12978492, \"lon\": -79.03973449, \"accuracy_m\": 3.0, \"timestamp_s\": 55.5}, {\"lat\": -8.12976949, \"lon\": -79.03974798, \"accuracy_m\": 3.0, \"timestamp_s\": 57.0}, {\"lat\": -8.12977674, \"lon\": -79.03978493, \"accuracy_m\": 3.0, \"timestamp_s\": 58.5}, {\"lat\": -8.12977766, \"lon\": -79.03978454, \"accuracy_m\": 3.0, \"timestamp_s\": 60.0}, {\"lat\": -8.12978825, \"lon\": -79.03979388, \"accuracy_m\": 3.0, \"timestamp_s\": 61.5}, {\"lat\": -8.12977838, \"lon\": -79.03981336, \"accuracy_m\": 3.0, \"timestamp_s\": 63.0}, {\"lat\": -8.1297783, \"lon\": -79.03983658, \"accuracy_m\": 3.0, \"timestamp_s\": 64.5}, {\"lat\": -8.12978106, \"lon\": -79.0398588, \"accuracy_m\": 3.0, \"timestamp_s\": 66.0}, {\"lat\": -8.12975701, \"lon\": -79.0398701, \"accuracy_m\": 3.0, \"timestamp_s\": 67.5}, {\"lat\": -8.1297684, \"lon\": -79.03988231, \"accuracy_m\": 3.0, \"timestamp_s\": 69.0}, {\"lat\": -8.12978052, \"lon\": -79.03990502, \"accuracy_m\": 3.0, \"timestamp_s\": 70.5}, {\"lat\": -8.1297572, \"lon\": -79.03992272, \"accuracy_m\": 3.0, \"timestamp_s\": 72.0}, {\"lat\": -8.12976852, \"lon\": -79.03995827, \"accuracy_m\": 3.0, \"timestamp_s\": 73.5}, {\"lat\": -8.12977347, \"lon\": -79.03995522, \"accuracy_m\": 3.0, \"timestamp_s\": 75.0}, {\"lat\": -8.12976331, \"lon\": -79.03997543, \"accuracy_m\": 3.0, \"timestamp_s\": 76.5}, {\"lat\": -8.12976404, \"lon\": -79.03998041, \"accuracy_m\": 3.0, \"timestamp_s\": 78.0}, {\"lat\": -8.1297916, \"lon\": -79.0399855, \"accuracy_m\": 3.0, \"timestamp_s\": 79.5}, {\"lat\": -8.12981173, \"lon\": -79.03999308, \"accuracy_m\": 3.0, \"timestamp_s\": 81.0}, {\"lat\": -8.12983622, \"lon\": -79.03999794, \"accuracy_m\": 3.0, \"timestamp_s\": 82.5}, {\"lat\": -8.1298375, \"lon\": -79.03999437, \"accuracy_m\": 3.0, \"timestamp_s\": 84.0}, {\"lat\": -8.12986709, \"lon\": -79.04000203, \"accuracy_m\": 3.0, \"timestamp_s\": 85.5}, {\"lat\": -8.12988791, \"lon\": -79.0399948, \"accuracy_m\": 3.0, \"timestamp_s\": 87.0}, {\"lat\": -8.12990445, \"lon\": -79.03999187, \"accuracy_m\": 3.0, \"timestamp_s\": 88.5}, {\"lat\": -8.12993487, \"lon\": -79.04001121, \"accuracy_m\": 3.0, \"timestamp_s\": 90.0}, {\"lat\": -8.12993847, \"lon\": -79.03999376, \"accuracy_m\": 3.0, \"timestamp_s\": 91.5}, {\"lat\": -8.12996064, \"lon\": -79.03999027, \"accuracy_m\": 3.0, \"timestamp_s\": 93.0}, {\"lat\": -8.12999595, \"lon\": -79.03999851, \"accuracy_m\": 3.0, \"timestamp_s\": 94.5}]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 Integración",
+      "description": "Cada endpoint con datos válidos contra el servidor real (API + PostgreSQL).",
+      "item": [
+        {
+          "name": "PI-01 Usuario de la sesión",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Es el usuario registrado\", () => pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get('email')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/auth/me",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-02 Sin token no hay acceso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects",
+            "description": "RNF de seguridad: toda ruta de datos exige el token.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PI-03 Contraseña incorrecta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/login",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{email}}"
+                },
+                {
+                  "key": "password",
+                  "value": "otra-clave-999"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PI-04 Listar proyectos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Incluye el proyecto creado\", () => pm.expect(pm.response.json().map(p => p.id)).to.include(Number(pm.collectionVariables.get('project_id'))));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-05 Recorridos del proyecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Dos recorridos\", () => pm.expect(pm.response.json().length).to.eql(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects/{{project_id}}/surveys",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-06 Detalle del recorrido interior",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tiene vértices\", () => pm.expect(pm.response.json().vertices.length).to.be.above(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{survey_int}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-07 Renombrar recorrido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Nombre nuevo\", () => pm.expect(pm.response.json().name).to.eql(\"Sala Postman renombrada\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sala Postman renombrada\"}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-08 Exportar DXF suavizado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tipo application/dxf\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"dxf\"));",
+                  "pm.test(\"Muros dibujados y sin trazo crudo\", () => { const t = pm.response.text(); pm.expect(t).to.include(\"MUROS\"); pm.expect(t).to.not.include(\"Crudo: Area\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{survey_int}}/export/dxf",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-09 Exportar DXF sin suavizar (crudo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Trae el trazo crudo\", () => pm.expect(pm.response.text()).to.include(\"Crudo: Area\"));",
+                  "pm.test(\"Archivo _crudo.dxf\", () => pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"_crudo.dxf\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{survey_int}}/export/dxf?etapa=crudo",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-10 Exportar DXF comparativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"MUROS, CRUDO y Diferencia\", () => { const t = pm.response.text(); [\"MUROS\", \"CRUDO\", \"Diferencia\"].forEach(x => pm.expect(t).to.include(x)); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{survey_int}}/export/dxf?etapa=comparar",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-11 Informe técnico PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Es un PDF\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"pdf\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{survey_int}}/report.pdf",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-12 Analizar polígono en L",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Área 24 m²\", () => pm.expect(g.area_m2).to.be.closeTo(24, 1e-6));",
+                  "pm.test(\"Perímetro 22 m\", () => pm.expect(g.perimeter_m).to.be.closeTo(22, 1e-6));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/analyze",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"vertices\": [[0, 0], [6, 0], [6, 3], [3, 3], [3, 5], [0, 5]]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-13 Suavizar trazo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"4 vértices\", () => pm.expect(pm.response.json().vertices.length).to.eql(4));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/smooth",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"points\": [[0.0214, 0.0541], [0.0567, -0.0038], [0.0629, 0.0239], [0.1269, 0.0003], [0.1922, 0.0742], [0.2597, 0.0653], [0.2827, 0.1008], [0.2809, 0.1194], [0.3604, 0.2074], [0.4301, 0.1519], [0.5026, 0.1893], [0.5462, 0.1871], [0.5595, 0.2363], [0.6291, 0.2331], [0.6227, 0.2409], [0.6995, 0.2776], [0.7467, 0.3065], [0.7952, 0.2959], [0.8757, 0.284], [0.8865, 0.3067], [0.9965, 0.3597], [0.9987, 0.3833], [1.0417, 0.3296], [1.112, 0.3917], [1.1613, 0.381], [1.1494, 0.4585], [1.2753, 0.4226], [1.2315, 0.4468], [1.3345, 0.4908], [1.3813, 0.4712], [1.4146, 0.5505], [1.459, 0.4852], [1.4743, 0.5609], [1.5026, 0.544], [1.5709, 0.5676], [1.6374, 0.5965], [1.7295, 0.6429], [1.7775, 0.6424], [1.768, 0.6556], [1.7529, 0.6367], [1.8966, 0.6509], [1.9452, 0.6901], [1.9062, 0.687], [1.9981, 0.7106], [2.0502, 0.7861], [2.1175, 0.7698], [2.1909, 0.7396], [2.2543, 0.7861], [2.2792, 0.7936], [2.2788, 0.8168], [2.3955, 0.8942], [2.3821, 0.8579], [2.4111, 0.8765], [2.4666, 0.9208], [2.5023, 0.9001], [2.5678, 0.9117], [2.6499, 0.9685], [2.6824, 1.0143], [2.7716, 0.965], [2.8053, 0.9648], [2.7976, 1.0795], [2.8644, 1.0308], [2.9177, 1.0625], [2.9686, 1.0563], [3.0284, 1.1306], [3.0448, 1.1183], [3.109, 1.1645], [3.1519, 1.1694], [3.1985, 1.13], [3.2175, 1.2036], [3.315, 1.2112], [3.3168, 1.217], [3.4159, 1.2865], [3.4111, 1.2401], [3.4476, 1.2186], [3.5289, 1.2852], [3.585, 1.3453], [3.6278, 1.3625], [3.661, 1.2964], [3.6984, 1.4316], [3.7806, 1.3393], [3.798, 1.4279], [3.8153, 1.4143], [3.8694, 1.449], [3.9657, 1.4531], [4.0543, 1.4626], [4.0023, 1.5159], [4.0404, 1.5408], [4.1442, 1.4753], [4.1802, 1.5256], [4.2363, 1.5357], [4.3299, 1.5019], [4.3096, 1.5602], [4.4413, 1.5529], [4.4187, 1.5718], [4.4382, 1.6358], [4.5073, 1.6865], [4.5379, 1.6602], [4.6283, 1.7134], [4.6304, 1.7214], [4.6539, 1.7515], [4.6869, 1.7555], [4.6632, 1.8308], [4.6977, 1.8649], [4.6137, 1.9108], [4.6058, 1.8883], [4.6233, 1.9899], [4.6211, 2.0216], [4.4771, 2.0642], [4.5325, 2.1797], [4.5391, 2.1941], [4.5307, 2.2226], [4.5093, 2.2366], [4.499, 2.3035], [4.4393, 2.383], [4.4781, 2.3959], [4.4874, 2.4657], [4.4215, 2.5442], [4.3952, 2.563], [4.4151, 2.6463], [4.3877, 2.6029], [4.3064, 2.7219], [4.3375, 2.7188], [4.2902, 2.7755], [4.3034, 2.8557], [4.3074, 2.8719], [4.2868, 2.9277], [4.2105, 3.0245], [4.2232, 3.0225], [4.2006, 3.0596], [4.2153, 3.1744], [4.1867, 3.1792], [4.1814, 3.2221], [4.1428, 3.2766], [4.1026, 3.355], [4.1358, 3.4099], [4.0101, 3.4337], [4.0901, 3.443], [4.0363, 3.5274], [4.0559, 3.5787], [4.018, 3.5919], [4.0217, 3.6424], [3.9613, 3.6567], [3.9558, 3.7384], [4.0239, 3.762], [3.9433, 3.8267], [3.9064, 3.9126], [3.9313, 3.9267], [3.8759, 3.9212], [3.8457, 4.0468], [3.8287, 4.0765], [3.8422, 4.1248], [3.8409, 4.1612], [3.7808, 4.1587], [3.8049, 4.2466], [3.7406, 4.3146], [3.7004, 4.383], [3.7479, 4.3802], [3.6776, 4.4592], [3.6627, 4.452], [3.6705, 4.535], [3.6518, 4.5872], [3.6292, 4.616], [3.6501, 4.7013], [3.5737, 4.7608], [3.5299, 4.7461], [3.5787, 4.8454], [3.5598, 4.8484], [3.5541, 4.9056], [3.5612, 4.8764], [3.5203, 4.9807], [3.5031, 5.0767], [3.4919, 5.0891], [3.4658, 5.1348], [3.4404, 5.1853], [3.371, 5.2807], [3.4403, 5.2304], [3.4212, 5.2978], [3.364, 5.3561], [3.3299, 5.4232], [3.3361, 5.4247], [3.2795, 5.462], [3.2906, 5.4411], [3.1598, 5.3946], [3.1699, 5.3823], [3.0694, 5.3916], [3.0459, 5.3724], [2.9922, 5.3194], [2.947, 5.3244], [2.8937, 5.3237], [2.8703, 5.3189], [2.8362, 5.2607], [2.7268, 5.2748], [2.7187, 5.2501], [2.6421, 5.2116], [2.6165, 5.1814], [2.5762, 5.1467], [2.5221, 5.2119], [2.4637, 5.1565], [2.4, 5.1517], [2.4559, 5.1112], [2.3227, 5.1476], [2.3059, 5.0997], [2.1937, 5.0503], [2.2139, 5.1084], [2.1798, 5.0316], [2.1081, 4.9659], [2.02, 5.0277], [2.0253, 4.9511], [2.0222, 4.9393], [1.9597, 4.9597], [1.8765, 4.9614], [1.8212, 4.9602], [1.7837, 4.8955], [1.7291, 4.8399], [1.6563, 4.8909], [1.6479, 4.9009], [1.6615, 4.8842], [1.5726, 4.7871], [1.4686, 4.8613], [1.4673, 4.7864], [1.4322, 4.7175], [1.3469, 4.7052], [1.2419, 4.7333], [1.2921, 4.7214], [1.2362, 4.6745], [1.174, 4.7084], [1.1494, 4.7249], [1.0902, 4.6494], [1.0111, 4.6054], [0.9927, 4.6361], [0.9176, 4.6438], [0.9053, 4.5867], [0.834, 4.5627], [0.7765, 4.5081], [0.762, 4.5154], [0.6791, 4.5428], [0.6333, 4.5292], [0.5895, 4.5197], [0.5894, 4.4151], [0.5483, 4.4497], [0.4078, 4.4088], [0.435, 4.3738], [0.3476, 4.4007], [0.3515, 4.4211], [0.2994, 4.4014], [0.1668, 4.2942], [0.2153, 4.2492], [0.148, 4.339], [0.0705, 4.2702], [0.0152, 4.2617], [-0.0066, 4.2541], [-0.0853, 4.238], [-0.1189, 4.2438], [-0.1224, 4.1648], [-0.2349, 4.1735], [-0.2589, 4.1775], [-0.2649, 4.1609], [-0.3697, 4.084], [-0.3545, 4.0942], [-0.3962, 4.1096], [-0.4516, 4.0641], [-0.4948, 3.9821], [-0.5811, 4.0635], [-0.633, 3.9994], [-0.6655, 4.0166], [-0.74, 4.0089], [-0.8151, 3.9956], [-0.8354, 3.9264], [-0.8035, 3.9325], [-0.9456, 3.915], [-0.9597, 3.8718], [-1.0043, 3.8674], [-1.0561, 3.8395], [-1.0338, 3.859], [-1.0914, 3.8146], [-1.152, 3.7975], [-1.2466, 3.8233], [-1.2689, 3.7321], [-1.335, 3.7658], [-1.3417, 3.7365], [-1.36, 3.7105], [-1.3793, 3.6449], [-1.3446, 3.6217], [-1.3011, 3.565], [-1.3495, 3.496], [-1.2662, 3.4465], [-1.2498, 3.389], [-1.2331, 3.4033], [-1.192, 3.3274], [-1.1585, 3.3302], [-1.2053, 3.2283], [-1.2076, 3.1749], [-1.1387, 3.191], [-1.1221, 3.0463], [-1.1303, 3.0906], [-1.1035, 3.0444], [-1.07, 3.0125], [-1.0366, 2.9005], [-1.0566, 2.9422], [-1.0216, 2.7614], [-0.9538, 2.8052], [-1.0033, 2.7016], [-1.0254, 2.6822], [-0.9471, 2.6148], [-0.9481, 2.5678], [-0.8915, 2.543], [-0.8589, 2.4807], [-0.9016, 2.4233], [-0.8864, 2.3881], [-0.8386, 2.3939], [-0.8813, 2.3273], [-0.8345, 2.301], [-0.7999, 2.183], [-0.7708, 2.187], [-0.7827, 2.1102], [-0.752, 2.0774], [-0.7713, 1.9688], [-0.7193, 1.9813], [-0.6979, 1.8714], [-0.643, 1.8845], [-0.7128, 1.8666], [-0.6286, 1.8263], [-0.615, 1.763], [-0.6434, 1.6823], [-0.595, 1.666], [-0.5577, 1.5739], [-0.578, 1.5349], [-0.5438, 1.4769], [-0.5691, 1.4035], [-0.5043, 1.4124], [-0.4602, 1.3153], [-0.4997, 1.3364], [-0.5059, 1.2179], [-0.504, 1.2387], [-0.4208, 1.1588], [-0.4053, 1.1266], [-0.3798, 1.1229], [-0.354, 1.0527], [-0.3459, 1.0174], [-0.2903, 0.8999], [-0.316, 0.8985], [-0.3008, 0.8403], [-0.2979, 0.8119], [-0.2693, 0.7574], [-0.2739, 0.6583], [-0.2422, 0.5999], [-0.2282, 0.5816], [-0.236, 0.4907], [-0.1954, 0.4957], [-0.1186, 0.5165], [-0.1708, 0.4008], [-0.1572, 0.3433], [-0.1291, 0.3239], [-0.1286, 0.2987], [-0.0874, 0.2967], [-0.1123, 0.1936], [-0.0454, 0.0918], [-0.0258, 0.0446], [-0.046, 0.1239], [0.0214, 0.0541]]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-14 Distancia entre dos puntos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"50 m\", () => pm.expect(JSON.stringify(pm.response.json())).to.include(\"50\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/distance",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"a\": [0, 0], \"b\": [30, 40]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-15 Área GPS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"≈ 1000 m² (± 10 %)\", () => pm.expect(pm.response.json().analysis.area_m2).to.be.within(900, 1100));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/gps/area",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"points\": [{\"lat\": -8.13000596, \"lon\": -79.03997876, \"accuracy_m\": 3.0, \"timestamp_s\": 0.0}, {\"lat\": -8.12999868, \"lon\": -79.03997824, \"accuracy_m\": 3.0, \"timestamp_s\": 1.5}, {\"lat\": -8.13001261, \"lon\": -79.03995608, \"accuracy_m\": 3.0, \"timestamp_s\": 3.0}, {\"lat\": -8.13000676, \"lon\": -79.03994926, \"accuracy_m\": 3.0, \"timestamp_s\": 4.5}, {\"lat\": -8.13000759, \"lon\": -79.03993709, \"accuracy_m\": 3.0, \"timestamp_s\": 6.0}, {\"lat\": -8.13000258, \"lon\": -79.03991381, \"accuracy_m\": 3.0, \"timestamp_s\": 7.5}, {\"lat\": -8.1299962, \"lon\": -79.03989922, \"accuracy_m\": 3.0, \"timestamp_s\": 9.0}, {\"lat\": -8.13002876, \"lon\": -79.03987779, \"accuracy_m\": 3.0, \"timestamp_s\": 10.5}, {\"lat\": -8.13000352, \"lon\": -79.03984383, \"accuracy_m\": 3.0, \"timestamp_s\": 12.0}, {\"lat\": -8.12999759, \"lon\": -79.03984323, \"accuracy_m\": 3.0, \"timestamp_s\": 13.5}, {\"lat\": -8.12999953, \"lon\": -79.03981622, \"accuracy_m\": 3.0, \"timestamp_s\": 15.0}, {\"lat\": -8.12999828, \"lon\": -79.0398079, \"accuracy_m\": 3.0, \"timestamp_s\": 16.5}, {\"lat\": -8.12998702, \"lon\": -79.03979594, \"accuracy_m\": 3.0, \"timestamp_s\": 18.0}, {\"lat\": -8.13000186, \"lon\": -79.0397753, \"accuracy_m\": 3.0, \"timestamp_s\": 19.5}, {\"lat\": -8.12999803, \"lon\": -79.03974546, \"accuracy_m\": 3.0, \"timestamp_s\": 21.0}, {\"lat\": -8.12999566, \"lon\": -79.0397297, \"accuracy_m\": 3.0, \"timestamp_s\": 22.5}, {\"lat\": -8.1300021, \"lon\": -79.03974231, \"accuracy_m\": 3.0, \"timestamp_s\": 24.0}, {\"lat\": -8.13000507, \"lon\": -79.03969376, \"accuracy_m\": 3.0, \"timestamp_s\": 25.5}, {\"lat\": -8.13000995, \"lon\": -79.03966023, \"accuracy_m\": 3.0, \"timestamp_s\": 27.0}, {\"lat\": -8.13001949, \"lon\": -79.03965672, \"accuracy_m\": 3.0, \"timestamp_s\": 28.5}, {\"lat\": -8.13001583, \"lon\": -79.03963532, \"accuracy_m\": 3.0, \"timestamp_s\": 30.0}, {\"lat\": -8.12996114, \"lon\": -79.03965214, \"accuracy_m\": 3.0, \"timestamp_s\": 31.5}, {\"lat\": -8.12996379, \"lon\": -79.03963139, \"accuracy_m\": 3.0, \"timestamp_s\": 33.0}, {\"lat\": -8.12995804, \"lon\": -79.03963626, \"accuracy_m\": 3.0, \"timestamp_s\": 34.5}, {\"lat\": -8.1299224, \"lon\": -79.03964746, \"accuracy_m\": 3.0, \"timestamp_s\": 36.0}, {\"lat\": -8.12990504, \"lon\": -79.03965725, \"accuracy_m\": 3.0, \"timestamp_s\": 37.5}, {\"lat\": -8.12988767, \"lon\": -79.03965376, \"accuracy_m\": 3.0, \"timestamp_s\": 39.0}, {\"lat\": -8.12985406, \"lon\": -79.03964805, \"accuracy_m\": 3.0, \"timestamp_s\": 40.5}, {\"lat\": -8.12985601, \"lon\": -79.03962846, \"accuracy_m\": 3.0, \"timestamp_s\": 42.0}, {\"lat\": -8.12983973, \"lon\": -79.03965523, \"accuracy_m\": 3.0, \"timestamp_s\": 43.5}, {\"lat\": -8.12982289, \"lon\": -79.03963834, \"accuracy_m\": 3.0, \"timestamp_s\": 45.0}, {\"lat\": -8.12978606, \"lon\": -79.0396352, \"accuracy_m\": 3.0, \"timestamp_s\": 46.5}, {\"lat\": -8.12978032, \"lon\": -79.03963833, \"accuracy_m\": 3.0, \"timestamp_s\": 48.0}, {\"lat\": -8.12977905, \"lon\": -79.03964878, \"accuracy_m\": 3.0, \"timestamp_s\": 49.5}, {\"lat\": -8.12977926, \"lon\": -79.03966632, \"accuracy_m\": 3.0, \"timestamp_s\": 51.0}, {\"lat\": -8.1297789, \"lon\": -79.03967741, \"accuracy_m\": 3.0, \"timestamp_s\": 52.5}, {\"lat\": -8.12977546, \"lon\": -79.03972026, \"accuracy_m\": 3.0, \"timestamp_s\": 54.0}, {\"lat\": -8.12978492, \"lon\": -79.03973449, \"accuracy_m\": 3.0, \"timestamp_s\": 55.5}, {\"lat\": -8.12976949, \"lon\": -79.03974798, \"accuracy_m\": 3.0, \"timestamp_s\": 57.0}, {\"lat\": -8.12977674, \"lon\": -79.03978493, \"accuracy_m\": 3.0, \"timestamp_s\": 58.5}, {\"lat\": -8.12977766, \"lon\": -79.03978454, \"accuracy_m\": 3.0, \"timestamp_s\": 60.0}, {\"lat\": -8.12978825, \"lon\": -79.03979388, \"accuracy_m\": 3.0, \"timestamp_s\": 61.5}, {\"lat\": -8.12977838, \"lon\": -79.03981336, \"accuracy_m\": 3.0, \"timestamp_s\": 63.0}, {\"lat\": -8.1297783, \"lon\": -79.03983658, \"accuracy_m\": 3.0, \"timestamp_s\": 64.5}, {\"lat\": -8.12978106, \"lon\": -79.0398588, \"accuracy_m\": 3.0, \"timestamp_s\": 66.0}, {\"lat\": -8.12975701, \"lon\": -79.0398701, \"accuracy_m\": 3.0, \"timestamp_s\": 67.5}, {\"lat\": -8.1297684, \"lon\": -79.03988231, \"accuracy_m\": 3.0, \"timestamp_s\": 69.0}, {\"lat\": -8.12978052, \"lon\": -79.03990502, \"accuracy_m\": 3.0, \"timestamp_s\": 70.5}, {\"lat\": -8.1297572, \"lon\": -79.03992272, \"accuracy_m\": 3.0, \"timestamp_s\": 72.0}, {\"lat\": -8.12976852, \"lon\": -79.03995827, \"accuracy_m\": 3.0, \"timestamp_s\": 73.5}, {\"lat\": -8.12977347, \"lon\": -79.03995522, \"accuracy_m\": 3.0, \"timestamp_s\": 75.0}, {\"lat\": -8.12976331, \"lon\": -79.03997543, \"accuracy_m\": 3.0, \"timestamp_s\": 76.5}, {\"lat\": -8.12976404, \"lon\": -79.03998041, \"accuracy_m\": 3.0, \"timestamp_s\": 78.0}, {\"lat\": -8.1297916, \"lon\": -79.0399855, \"accuracy_m\": 3.0, \"timestamp_s\": 79.5}, {\"lat\": -8.12981173, \"lon\": -79.03999308, \"accuracy_m\": 3.0, \"timestamp_s\": 81.0}, {\"lat\": -8.12983622, \"lon\": -79.03999794, \"accuracy_m\": 3.0, \"timestamp_s\": 82.5}, {\"lat\": -8.1298375, \"lon\": -79.03999437, \"accuracy_m\": 3.0, \"timestamp_s\": 84.0}, {\"lat\": -8.12986709, \"lon\": -79.04000203, \"accuracy_m\": 3.0, \"timestamp_s\": 85.5}, {\"lat\": -8.12988791, \"lon\": -79.0399948, \"accuracy_m\": 3.0, \"timestamp_s\": 87.0}, {\"lat\": -8.12990445, \"lon\": -79.03999187, \"accuracy_m\": 3.0, \"timestamp_s\": 88.5}, {\"lat\": -8.12993487, \"lon\": -79.04001121, \"accuracy_m\": 3.0, \"timestamp_s\": 90.0}, {\"lat\": -8.12993847, \"lon\": -79.03999376, \"accuracy_m\": 3.0, \"timestamp_s\": 91.5}, {\"lat\": -8.12996064, \"lon\": -79.03999027, \"accuracy_m\": 3.0, \"timestamp_s\": 93.0}, {\"lat\": -8.12999595, \"lon\": -79.03999851, \"accuracy_m\": 3.0, \"timestamp_s\": 94.5}]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-16 Cerco de alambre",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Con partidas\", () => pm.expect(pm.response.json().items.length).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_ext}}/fence",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"kind\": \"wire\"}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-17 Metrado de acabados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/finishes",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"height_m\": 2.5, \"openings\": [{\"wall\": 0, \"kind\": \"door\", \"width_m\": 0.9, \"height_m\": 2.1}]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-18 Catálogo de precios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Es una lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/prices",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-19 Medidas de wincha",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"walls\": [{\"wall_index\": 0, \"readings_m\": [5.0, 5.01, 4.99]}, {\"wall_index\": 1, \"readings_m\": [4.0]}, {\"wall_index\": 2, \"readings_m\": [5.0, 5.01, 4.99]}, {\"wall_index\": 3, \"readings_m\": [4.0]}]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-20 Margen de error del recorrido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{survey_int}}/validation",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PI-21 Plano de vivienda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects/{{project_id}}/floor-plan",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rooms\": [{{survey_int}}], \"joins\": []}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Caja negra",
+      "description": "Clases de equivalencia y valores límite según la especificación (esquemas de la API). Correr con newman -d casos_caja_negra.json --folder '00 Preparación' --folder '02 Caja negra'.",
+      "item": [
+        {
+          "name": "PC Caso de caja negra (POST)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Sin datos de caja negra (newman sin -d) o si el caso es de otro método, no se ejecuta",
+                  "if (!pm.iterationData.has('id') || pm.iterationData.get('metodo') !== 'POST') { pm.execution.skipRequest(); }",
+                  "const v = n => String(pm.collectionVariables.get(n));",
+                  "const nuevo = `negra.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`;",
+                  "const reemplazar = t => String(t).replaceAll('{project_id}', v('project_id')).replaceAll('{survey_int}', v('survey_int')).replaceAll('{survey_ext}', v('survey_ext')).replaceAll('{email_nuevo}', nuevo).replaceAll('{email}', v('email'));",
+                  "pm.variables.set('ruta_final', reemplazar(pm.iterationData.get('ruta')));",
+                  "pm.variables.set('cuerpo_final', reemplazar(pm.iterationData.get('cuerpo')));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.iterationData;",
+                  "pm.test(`${d.get('id')} [${d.get('clase')}] ${d.get('descripcion')} → HTTP ${d.get('esperado')}`, () =>",
+                  "  pm.response.to.have.status(Number(d.get('esperado'))));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}{{ruta_final}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_final}}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC Caso de caja negra (PUT)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Sin datos de caja negra (newman sin -d) o si el caso es de otro método, no se ejecuta",
+                  "if (!pm.iterationData.has('id') || pm.iterationData.get('metodo') !== 'PUT') { pm.execution.skipRequest(); }",
+                  "const v = n => String(pm.collectionVariables.get(n));",
+                  "const nuevo = `negra.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`;",
+                  "const reemplazar = t => String(t).replaceAll('{project_id}', v('project_id')).replaceAll('{survey_int}', v('survey_int')).replaceAll('{survey_ext}', v('survey_ext')).replaceAll('{email_nuevo}', nuevo).replaceAll('{email}', v('email'));",
+                  "pm.variables.set('ruta_final', reemplazar(pm.iterationData.get('ruta')));",
+                  "pm.variables.set('cuerpo_final', reemplazar(pm.iterationData.get('cuerpo')));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.iterationData;",
+                  "pm.test(`${d.get('id')} [${d.get('clase')}] ${d.get('descripcion')} → HTTP ${d.get('esperado')}`, () =>",
+                  "  pm.response.to.have.status(Number(d.get('esperado'))));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}{{ruta_final}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_final}}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Extremo a extremo",
+      "description": "Flujo completo de un usuario nuevo contra el servidor real.",
+      "item": [
+        {
+          "name": "PE-01 Registrarse",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('e2e_email', `e2e.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{e2e_email}}\", \"full_name\": \"Usuario E2E\", \"password\": \"clave-e2e-12345\"}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PE-02 Iniciar sesión",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('e2e_token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/login",
+            "description": "",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{e2e_email}}"
+                },
+                {
+                  "key": "password",
+                  "value": "clave-e2e-12345"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "PE-03 Crear proyecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('e2e_project', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Casa E2E\"}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-04 Medir la sala (recorrido interior)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const s = pm.response.json(); pm.collectionVariables.set('e2e_survey', s.id);",
+                  "pm.test(\"Área ≈ 20 m²\", () => pm.expect(s.area_m2).to.be.within(18.5, 21.5));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects/{{e2e_project}}/surveys",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sala E2E\", \"mode\": \"interior\", \"points\": [[0.0214, 0.0541], [0.0567, -0.0038], [0.0629, 0.0239], [0.1269, 0.0003], [0.1922, 0.0742], [0.2597, 0.0653], [0.2827, 0.1008], [0.2809, 0.1194], [0.3604, 0.2074], [0.4301, 0.1519], [0.5026, 0.1893], [0.5462, 0.1871], [0.5595, 0.2363], [0.6291, 0.2331], [0.6227, 0.2409], [0.6995, 0.2776], [0.7467, 0.3065], [0.7952, 0.2959], [0.8757, 0.284], [0.8865, 0.3067], [0.9965, 0.3597], [0.9987, 0.3833], [1.0417, 0.3296], [1.112, 0.3917], [1.1613, 0.381], [1.1494, 0.4585], [1.2753, 0.4226], [1.2315, 0.4468], [1.3345, 0.4908], [1.3813, 0.4712], [1.4146, 0.5505], [1.459, 0.4852], [1.4743, 0.5609], [1.5026, 0.544], [1.5709, 0.5676], [1.6374, 0.5965], [1.7295, 0.6429], [1.7775, 0.6424], [1.768, 0.6556], [1.7529, 0.6367], [1.8966, 0.6509], [1.9452, 0.6901], [1.9062, 0.687], [1.9981, 0.7106], [2.0502, 0.7861], [2.1175, 0.7698], [2.1909, 0.7396], [2.2543, 0.7861], [2.2792, 0.7936], [2.2788, 0.8168], [2.3955, 0.8942], [2.3821, 0.8579], [2.4111, 0.8765], [2.4666, 0.9208], [2.5023, 0.9001], [2.5678, 0.9117], [2.6499, 0.9685], [2.6824, 1.0143], [2.7716, 0.965], [2.8053, 0.9648], [2.7976, 1.0795], [2.8644, 1.0308], [2.9177, 1.0625], [2.9686, 1.0563], [3.0284, 1.1306], [3.0448, 1.1183], [3.109, 1.1645], [3.1519, 1.1694], [3.1985, 1.13], [3.2175, 1.2036], [3.315, 1.2112], [3.3168, 1.217], [3.4159, 1.2865], [3.4111, 1.2401], [3.4476, 1.2186], [3.5289, 1.2852], [3.585, 1.3453], [3.6278, 1.3625], [3.661, 1.2964], [3.6984, 1.4316], [3.7806, 1.3393], [3.798, 1.4279], [3.8153, 1.4143], [3.8694, 1.449], [3.9657, 1.4531], [4.0543, 1.4626], [4.0023, 1.5159], [4.0404, 1.5408], [4.1442, 1.4753], [4.1802, 1.5256], [4.2363, 1.5357], [4.3299, 1.5019], [4.3096, 1.5602], [4.4413, 1.5529], [4.4187, 1.5718], [4.4382, 1.6358], [4.5073, 1.6865], [4.5379, 1.6602], [4.6283, 1.7134], [4.6304, 1.7214], [4.6539, 1.7515], [4.6869, 1.7555], [4.6632, 1.8308], [4.6977, 1.8649], [4.6137, 1.9108], [4.6058, 1.8883], [4.6233, 1.9899], [4.6211, 2.0216], [4.4771, 2.0642], [4.5325, 2.1797], [4.5391, 2.1941], [4.5307, 2.2226], [4.5093, 2.2366], [4.499, 2.3035], [4.4393, 2.383], [4.4781, 2.3959], [4.4874, 2.4657], [4.4215, 2.5442], [4.3952, 2.563], [4.4151, 2.6463], [4.3877, 2.6029], [4.3064, 2.7219], [4.3375, 2.7188], [4.2902, 2.7755], [4.3034, 2.8557], [4.3074, 2.8719], [4.2868, 2.9277], [4.2105, 3.0245], [4.2232, 3.0225], [4.2006, 3.0596], [4.2153, 3.1744], [4.1867, 3.1792], [4.1814, 3.2221], [4.1428, 3.2766], [4.1026, 3.355], [4.1358, 3.4099], [4.0101, 3.4337], [4.0901, 3.443], [4.0363, 3.5274], [4.0559, 3.5787], [4.018, 3.5919], [4.0217, 3.6424], [3.9613, 3.6567], [3.9558, 3.7384], [4.0239, 3.762], [3.9433, 3.8267], [3.9064, 3.9126], [3.9313, 3.9267], [3.8759, 3.9212], [3.8457, 4.0468], [3.8287, 4.0765], [3.8422, 4.1248], [3.8409, 4.1612], [3.7808, 4.1587], [3.8049, 4.2466], [3.7406, 4.3146], [3.7004, 4.383], [3.7479, 4.3802], [3.6776, 4.4592], [3.6627, 4.452], [3.6705, 4.535], [3.6518, 4.5872], [3.6292, 4.616], [3.6501, 4.7013], [3.5737, 4.7608], [3.5299, 4.7461], [3.5787, 4.8454], [3.5598, 4.8484], [3.5541, 4.9056], [3.5612, 4.8764], [3.5203, 4.9807], [3.5031, 5.0767], [3.4919, 5.0891], [3.4658, 5.1348], [3.4404, 5.1853], [3.371, 5.2807], [3.4403, 5.2304], [3.4212, 5.2978], [3.364, 5.3561], [3.3299, 5.4232], [3.3361, 5.4247], [3.2795, 5.462], [3.2906, 5.4411], [3.1598, 5.3946], [3.1699, 5.3823], [3.0694, 5.3916], [3.0459, 5.3724], [2.9922, 5.3194], [2.947, 5.3244], [2.8937, 5.3237], [2.8703, 5.3189], [2.8362, 5.2607], [2.7268, 5.2748], [2.7187, 5.2501], [2.6421, 5.2116], [2.6165, 5.1814], [2.5762, 5.1467], [2.5221, 5.2119], [2.4637, 5.1565], [2.4, 5.1517], [2.4559, 5.1112], [2.3227, 5.1476], [2.3059, 5.0997], [2.1937, 5.0503], [2.2139, 5.1084], [2.1798, 5.0316], [2.1081, 4.9659], [2.02, 5.0277], [2.0253, 4.9511], [2.0222, 4.9393], [1.9597, 4.9597], [1.8765, 4.9614], [1.8212, 4.9602], [1.7837, 4.8955], [1.7291, 4.8399], [1.6563, 4.8909], [1.6479, 4.9009], [1.6615, 4.8842], [1.5726, 4.7871], [1.4686, 4.8613], [1.4673, 4.7864], [1.4322, 4.7175], [1.3469, 4.7052], [1.2419, 4.7333], [1.2921, 4.7214], [1.2362, 4.6745], [1.174, 4.7084], [1.1494, 4.7249], [1.0902, 4.6494], [1.0111, 4.6054], [0.9927, 4.6361], [0.9176, 4.6438], [0.9053, 4.5867], [0.834, 4.5627], [0.7765, 4.5081], [0.762, 4.5154], [0.6791, 4.5428], [0.6333, 4.5292], [0.5895, 4.5197], [0.5894, 4.4151], [0.5483, 4.4497], [0.4078, 4.4088], [0.435, 4.3738], [0.3476, 4.4007], [0.3515, 4.4211], [0.2994, 4.4014], [0.1668, 4.2942], [0.2153, 4.2492], [0.148, 4.339], [0.0705, 4.2702], [0.0152, 4.2617], [-0.0066, 4.2541], [-0.0853, 4.238], [-0.1189, 4.2438], [-0.1224, 4.1648], [-0.2349, 4.1735], [-0.2589, 4.1775], [-0.2649, 4.1609], [-0.3697, 4.084], [-0.3545, 4.0942], [-0.3962, 4.1096], [-0.4516, 4.0641], [-0.4948, 3.9821], [-0.5811, 4.0635], [-0.633, 3.9994], [-0.6655, 4.0166], [-0.74, 4.0089], [-0.8151, 3.9956], [-0.8354, 3.9264], [-0.8035, 3.9325], [-0.9456, 3.915], [-0.9597, 3.8718], [-1.0043, 3.8674], [-1.0561, 3.8395], [-1.0338, 3.859], [-1.0914, 3.8146], [-1.152, 3.7975], [-1.2466, 3.8233], [-1.2689, 3.7321], [-1.335, 3.7658], [-1.3417, 3.7365], [-1.36, 3.7105], [-1.3793, 3.6449], [-1.3446, 3.6217], [-1.3011, 3.565], [-1.3495, 3.496], [-1.2662, 3.4465], [-1.2498, 3.389], [-1.2331, 3.4033], [-1.192, 3.3274], [-1.1585, 3.3302], [-1.2053, 3.2283], [-1.2076, 3.1749], [-1.1387, 3.191], [-1.1221, 3.0463], [-1.1303, 3.0906], [-1.1035, 3.0444], [-1.07, 3.0125], [-1.0366, 2.9005], [-1.0566, 2.9422], [-1.0216, 2.7614], [-0.9538, 2.8052], [-1.0033, 2.7016], [-1.0254, 2.6822], [-0.9471, 2.6148], [-0.9481, 2.5678], [-0.8915, 2.543], [-0.8589, 2.4807], [-0.9016, 2.4233], [-0.8864, 2.3881], [-0.8386, 2.3939], [-0.8813, 2.3273], [-0.8345, 2.301], [-0.7999, 2.183], [-0.7708, 2.187], [-0.7827, 2.1102], [-0.752, 2.0774], [-0.7713, 1.9688], [-0.7193, 1.9813], [-0.6979, 1.8714], [-0.643, 1.8845], [-0.7128, 1.8666], [-0.6286, 1.8263], [-0.615, 1.763], [-0.6434, 1.6823], [-0.595, 1.666], [-0.5577, 1.5739], [-0.578, 1.5349], [-0.5438, 1.4769], [-0.5691, 1.4035], [-0.5043, 1.4124], [-0.4602, 1.3153], [-0.4997, 1.3364], [-0.5059, 1.2179], [-0.504, 1.2387], [-0.4208, 1.1588], [-0.4053, 1.1266], [-0.3798, 1.1229], [-0.354, 1.0527], [-0.3459, 1.0174], [-0.2903, 0.8999], [-0.316, 0.8985], [-0.3008, 0.8403], [-0.2979, 0.8119], [-0.2693, 0.7574], [-0.2739, 0.6583], [-0.2422, 0.5999], [-0.2282, 0.5816], [-0.236, 0.4907], [-0.1954, 0.4957], [-0.1186, 0.5165], [-0.1708, 0.4008], [-0.1572, 0.3433], [-0.1291, 0.3239], [-0.1286, 0.2987], [-0.0874, 0.2967], [-0.1123, 0.1936], [-0.0454, 0.0918], [-0.0258, 0.0446], [-0.046, 0.1239], [0.0214, 0.0541]]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-05 Descargar DXF comparativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Capa CRUDO\", () => pm.expect(pm.response.text()).to.include(\"CRUDO\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{e2e_survey}}/export/dxf?etapa=comparar",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-06 Cargar medidas de wincha",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{e2e_survey}}/references",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"walls\": [{\"wall_index\": 0, \"readings_m\": [5.0]}, {\"wall_index\": 1, \"readings_m\": [4.0]}, {\"wall_index\": 2, \"readings_m\": [5.0]}, {\"wall_index\": 3, \"readings_m\": [4.0]}]}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-07 Ver el margen de error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{e2e_survey}}/validation",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-08 Metrado de acabados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{e2e_survey}}/finishes",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"height_m\": 2.5}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-09 Informe técnico PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Es un PDF\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"pdf\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{e2e_survey}}/report.pdf",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-10 Borrar el proyecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/projects/{{e2e_project}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-11 El proyecto ya no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/projects/{{e2e_project}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{e2e_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PE-12 Otro usuario no ve el recorrido borrado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/surveys/{{e2e_survey}}",
+            "description": "Con el token del usuario de preparación: el recorrido de otro usuario (ya borrado) no existe.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

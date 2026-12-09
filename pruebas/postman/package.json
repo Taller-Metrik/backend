@@ -1,0 +1,12 @@
+{
+  "name": "metrik-pruebas-postman",
+  "private": true,
+  "description": "Pruebas de la API de MetriK con Postman (colección) y Newman (ejecución por script, N corridas).",
+  "scripts": {
+    "postman": "newman run MetriK.postman_collection.json -e local.postman_environment.json"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}

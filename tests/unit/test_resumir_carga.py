@@ -16,13 +16,17 @@ def _stats(carpeta, usuarios, k, *, pedidos, fallas, rps, p95, mediana=40, maxim
     run.mkdir(parents=True)
     filas = [
         CABECERA,
-        f'"GET","projects [GET]",{pedidos - 10},{fallas},{mediana},50,5,{maximo},120,{rps - 1},0,'
-        f"{mediana},50,60,70,90,{p95},150,200,300,400,{maximo}",
-        f'"POST","auth/register",10,0,300,310,250,400,150,1,0,300,310,320,330,350,380,390,400,400,400,400',
-        f'"","Aggregated",{pedidos},{fallas},{mediana},55,5,{maximo},121,{rps},{fallas / 180:.4f},'
-        f"{mediana},50,60,70,90,{p95},150,200,300,400,{maximo}",
+        (
+            f'"GET","projects [GET]",{pedidos - 10},{fallas},{mediana},50,5,{maximo},120,{rps - 1},0,'
+            f"{mediana},50,60,70,90,{p95},150,200,300,400,{maximo}"
+        ),
+        '"POST","auth/register",10,0,300,310,250,400,150,1,0,300,310,320,330,350,380,390,400,400,400,400',
+        (
+            f'"","Aggregated",{pedidos},{fallas},{mediana},55,5,{maximo},121,{rps},{fallas / 180:.4f},'
+            f"{mediana},50,60,70,90,{p95},150,200,300,400,{maximo}"
+        ),
     ]
-    (run / "stats.csv").write_text("\n".join(filas) + "\n", encoding="utf-8")
+    (run / "locust_stats.csv").write_text("\n".join(filas) + "\n", encoding="utf-8")
     return run
 
 
@@ -30,8 +34,8 @@ def _stats(carpeta, usuarios, k, *, pedidos, fallas, rps, p95, mediana=40, maxim
     id="BU-135",
     nombre="Leer el CSV original de Locust de una corrida de carga",
     requisito="RNF rendimiento (evidencias reales de carga)",
-    objetivo="Verificar que el resumen de carga sale de la fila «Aggregated» del stats.csv que escribe Locust.",
-    entrada="u50/run-1/stats.csv con 1000 pedidos, 20 fallas, 16,5 pedidos/s y p95 de 120 ms",
+    objetivo="Verificar que el resumen de carga sale de la fila «Aggregated» del locust_stats.csv que escribe Locust.",
+    entrada="u50/run-1/locust_stats.csv con 1000 pedidos, 20 fallas, 16,5 pedidos/s y p95 de 120 ms",
     esperado="50 usuarios, 1000 pedidos, 20 fallas (2 %), 16,5 pedidos/s, p95 120 ms",
 )
 def test_leer_corrida_de_carga(tmp_path, evidencia):
