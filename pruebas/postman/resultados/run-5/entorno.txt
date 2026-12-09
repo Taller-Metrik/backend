@@ -1,0 +1,6 @@
+fecha: 2026-12-09T14:11:16-05:00
+commit: 1bb2f7ebbc3bfd444187f2ddb5d3b7e1e3e38485
+node: v24.21.0
+newman: 6.2.3
+docker: Docker version 29.7.2, build a7dcaa6
+servidor: docker-compose.pruebas.yml (API de la imagen del Dockerfile + postgres:16)

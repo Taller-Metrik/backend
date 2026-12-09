@@ -1,0 +1,1 @@
+Copiado por scripts/generar_readmes_pruebas.py desde la corrida: 2026-12-09_143929_1bb2f7e_integracion_postgres

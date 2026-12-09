@@ -1,0 +1,4 @@
+corrida,total,aprobadas,fallidas,errores,omitidas,tiempo_s,cobertura_pct
+run-1,139,139,0,0,0,19.075,80.46
+run-2,139,139,0,0,0,23.536,80.46
+run-3,139,139,0,0,0,26.770,80.46
