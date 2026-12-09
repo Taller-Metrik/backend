@@ -13,7 +13,7 @@
 #
 # Cada corrida queda en <salida>/<fecha>_<commit>/run-<k>/ con dos ejecuciones de Newman:
 #   integracion-e2e  → carpetas 00 Preparación, 01 Integración y 03 Extremo a extremo
-#   caja-negra       → carpetas 00 Preparación y 02 Caja negra, con los datos de casos_caja_negra.json
+#   caja-negra       → carpetas 00 Preparación y 02 Caja negra (una consulta por caso)
 # y por cada una: junit-<nombre>.xml · <nombre>.html (htmlextra) · <nombre>.json · <nombre>.log (consola completa).
 # Al final scripts/resumir_corridas.py escribe resumen.md y resumen.csv desde los XML (incluidas las fallas).
 set -euo pipefail
@@ -78,7 +78,7 @@ for k in $(seq 1 "$N"); do
     echo "servidor: docker-compose.pruebas.yml (API de la imagen del Dockerfile + postgres:16)"
   } > "$RUN/entorno.txt"
   correr "$RUN" integracion-e2e --folder "00 Preparación" --folder "01 Integración" --folder "03 Extremo a extremo"
-  correr "$RUN" caja-negra -d "$POSTMAN/casos_caja_negra.json" --folder "00 Preparación" --folder "02 Caja negra"
+  correr "$RUN" caja-negra --folder "00 Preparación" --folder "02 Caja negra"
 done
 
 PYTHONIOENCODING=utf-8 python "$BACKEND/scripts/resumir_corridas.py" "$SALIDA"

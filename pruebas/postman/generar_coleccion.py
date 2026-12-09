@@ -6,13 +6,16 @@ Uso (desde backend/pruebas/postman/, solo biblioteca estándar):
 Escribe:
 - MetriK.postman_collection.json  → importar en Postman (Import → archivo) o correr con Newman.
 - local.postman_environment.json  → base_url = http://localhost:8000/api/v1 (docker-compose.pruebas.yml).
-- casos_caja_negra.json            → datos de la carpeta «02 Caja negra» (newman -d).
 
 Carpetas de la colección:
 - 00 Preparación: usuario nuevo, sesión, proyecto, recorrido interior y exterior (sus ids quedan en variables).
 - 01 Integración (PI-xx): cada endpoint con datos válidos y lo que debe responder.
 - 02 Caja negra (PC-xx): clases de equivalencia y valores límite tomados de la especificación (esquemas de la API),
-  sin mirar el código; un caso por fila de casos_caja_negra.json.
+  sin mirar el código; una consulta por caso, con su JSON de entrada a la vista y el código HTTP esperado.
+
+Los datos de entrada van en el cuerpo JSON de cada consulta. Los scripts solo comprueban la respuesta y guardan
+lo que devuelve la API (token, ids, correo) para las consultas siguientes; el correo único de cada corrida usa
+la variable dinámica {{$guid}} de Postman.
 - 03 Extremo a extremo (PE-xx): el flujo completo de un usuario nuevo, de registrarse a borrar su proyecto.
 
 Los recorridos simulados usan semilla fija: la colección generada es siempre la misma.
@@ -126,25 +129,25 @@ def folder(name: str, description: str, items: list[dict]) -> dict:
 
 
 def preparacion() -> dict:
-    solo_primera = ["if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"]
     return folder(
         "00 Preparación",
-        "Crea un usuario nuevo, inicia sesión y deja un proyecto con un recorrido interior y uno exterior. "
-        "Con datos de caja negra (newman -d) solo se ejecuta en la primera iteración.",
+        "Crea un usuario nuevo, inicia sesión y deja un proyecto con un recorrido interior y uno exterior.",
         [
             request(
                 "Registrar usuario de prueba",
                 "POST",
                 "/auth/register",
-                raw='{"email": "{{email}}", "full_name": "Usuario Postman", "password": "{{password}}"}',
+                body={
+                    "email": "postman.{{$guid}}@pruebas.metrik.pe",
+                    "full_name": "Usuario Postman",
+                    "password": "clave-postman-123",
+                },
                 auth=None,
-                prerequest=[
-                    *solo_primera,
-                    "const sufijo = Date.now() + '.' + Math.floor(Math.random() * 1e6);",
-                    "pm.collectionVariables.set('email', `postman.${sufijo}@pruebas.metrik.pe`);",
+                tests=[
+                    *status(201),
+                    "pm.collectionVariables.set('email', pm.response.json().email);",
                     "pm.collectionVariables.set('password', 'clave-postman-123');",
                 ],
-                tests=status(201),
             ),
             request(
                 "Iniciar sesión",
@@ -152,7 +155,6 @@ def preparacion() -> dict:
                 "/auth/login",
                 form={"username": "{{email}}", "password": "{{password}}"},
                 auth=None,
-                prerequest=solo_primera,
                 tests=[
                     *status(200),
                     "pm.collectionVariables.set('token', pm.response.json().access_token);",
@@ -164,7 +166,6 @@ def preparacion() -> dict:
                 "POST",
                 "/projects",
                 body={"name": "Proyecto Postman", "description": "Creado por la colección de pruebas"},
-                prerequest=solo_primera,
                 tests=[*status(201), "pm.collectionVariables.set('project_id', pm.response.json().id);"],
             ),
             request(
@@ -172,7 +173,6 @@ def preparacion() -> dict:
                 "POST",
                 "/projects/{{project_id}}/surveys",
                 body={"name": "Sala Postman", "mode": "interior", "points": INTERIOR},
-                prerequest=solo_primera,
                 tests=[
                     *status(201),
                     "const s = pm.response.json(); pm.collectionVariables.set('survey_int', s.id);",
@@ -185,7 +185,6 @@ def preparacion() -> dict:
                 "POST",
                 "/projects/{{project_id}}/surveys",
                 body={"name": "Lote Postman", "mode": "exterior", "gps_points": GPS},
-                prerequest=solo_primera,
                 tests=[
                     *status(201),
                     "const s = pm.response.json(); pm.collectionVariables.set('survey_ext', s.id);",
@@ -635,44 +634,38 @@ def casos_caja_negra() -> list[dict]:
 
 
 def caja_negra() -> dict:
-    def preparar(metodo: str) -> list[str]:
-        return [
-            "// Sin datos de caja negra (newman sin -d) o si el caso es de otro método, no se ejecuta",
-            (
-                f"if (!pm.iterationData.has('id') || pm.iterationData.get('metodo') !== '{metodo}') "
-                "{ pm.execution.skipRequest(); }"
-            ),
-            "const v = n => String(pm.collectionVariables.get(n));",
-            "const nuevo = `negra.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`;",
-            (
-                "const reemplazar = t => String(t).replaceAll('{project_id}', v('project_id'))"
-                ".replaceAll('{survey_int}', v('survey_int')).replaceAll('{survey_ext}', v('survey_ext'))"
-                ".replaceAll('{email_nuevo}', nuevo).replaceAll('{email}', v('email'));"
-            ),
-            "pm.variables.set('ruta_final', reemplazar(pm.iterationData.get('ruta')));",
-            "pm.variables.set('cuerpo_final', reemplazar(pm.iterationData.get('cuerpo')));",
-        ]
-
-    probar = [
-        "const d = pm.iterationData;",
-        "pm.test(`${d.get('id')} [${d.get('clase')}] ${d.get('descripcion')} → HTTP ${d.get('esperado')}`, () =>",
-        "  pm.response.to.have.status(Number(d.get('esperado'))));",
-    ]
-    items = [
-        request(
-            f"PC Caso de caja negra ({metodo})",
-            metodo,
-            "{{ruta_final}}",
-            raw="{{cuerpo_final}}",
-            prerequest=preparar(metodo),
-            tests=probar,
+    """Una consulta por caso, con el JSON de entrada a la vista (sin archivo de datos ni scripts que lo armen)."""
+    vars_ruta = {
+        "{project_id}": "{{project_id}}",
+        "{survey_int}": "{{survey_int}}",
+        "{survey_ext}": "{{survey_ext}}",
+    }
+    vars_cuerpo = {'"{email_nuevo}"': '"caja.{{$guid}}@pruebas.metrik.pe"', '"{email}"': '"{{email}}"'}
+    items = []
+    for c in casos_caja_negra():
+        ruta, cuerpo = c["ruta"], json.dumps(json.loads(c["cuerpo"]), ensure_ascii=False, indent=2)
+        for k, v in vars_ruta.items():
+            ruta = ruta.replace(k, v)
+        for k, v in vars_cuerpo.items():
+            cuerpo = cuerpo.replace(k, v)
+        clase = "válida" if c["clase"] == "V" else "inválida"
+        items.append(
+            request(
+                f"{c['id']} {c['descripcion']} → {c['esperado']}",
+                c["metodo"],
+                ruta,
+                raw=cuerpo,
+                tests=[
+                    f'pm.test("{c["id"]} [clase {clase}] {c["descripcion"]} → HTTP {c["esperado"]}", () => '
+                    f"pm.response.to.have.status({c['esperado']}));"
+                ],
+                description=f"Clase {clase}. {c['descripcion']}. Esperado: HTTP {c['esperado']}.",
+            )
         )
-        for metodo in ("POST", "PUT")
-    ]
     return folder(
         "02 Caja negra",
-        "Clases de equivalencia y valores límite según la especificación (esquemas de la API). Correr con "
-        "newman -d casos_caja_negra.json --folder '00 Preparación' --folder '02 Caja negra'.",
+        "Clases de equivalencia (válidas e inválidas) y valores límite según la especificación (esquemas de la "
+        "API), sin mirar el código. Requiere correr antes «00 Preparación».",
         items,
     )
 
@@ -687,15 +680,13 @@ def extremo_a_extremo() -> dict:
             "PE-01 Registrarse",
             "POST",
             "/auth/register",
-            raw='{"email": "{{e2e_email}}", "full_name": "Usuario E2E", "password": "clave-e2e-12345"}',
+            body={
+                "email": "e2e.{{$guid}}@pruebas.metrik.pe",
+                "full_name": "Usuario E2E",
+                "password": "clave-e2e-12345",
+            },
             auth=None,
-            prerequest=[
-                (
-                    "pm.collectionVariables.set('e2e_email', "
-                    "`e2e.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`);"
-                )
-            ],
-            tests=status(201),
+            tests=[*status(201), "pm.collectionVariables.set('e2e_email', pm.response.json().email);"],
         ),
         request(
             "PE-02 Iniciar sesión",
@@ -832,8 +823,7 @@ def main() -> None:
             "values": [{"key": "base_url", "value": "http://localhost:8000/api/v1", "enabled": True}],
         },
     )
-    escribir("casos_caja_negra.json", casos_caja_negra())
-    print("Colección, entorno y casos de caja negra generados en", AQUI)
+    print("Colección y entorno generados en", AQUI)
 
 
 if __name__ == "__main__":

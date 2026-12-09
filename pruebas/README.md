@@ -9,8 +9,7 @@ pruebas/
 ├── postman/
 │   ├── MetriK.postman_collection.json   ← importar en Postman (Import → archivo)
 │   ├── local.postman_environment.json   ← entorno: base_url = http://localhost:8000/api/v1
-│   ├── casos_caja_negra.json            ← datos de la carpeta «02 Caja negra» (39 casos)
-│   ├── generar_coleccion.py             ← genera los tres JSON de arriba (fuente de verdad)
+│   ├── generar_coleccion.py             ← genera los dos JSON de arriba (fuente de verdad)
 │   └── package.json                     ← Newman y newman-reporter-htmlextra con versión fija
 └── locust/
     └── locustfile.py                    ← usuario virtual de la prueba de carga
@@ -26,8 +25,13 @@ pruebas/
 | 03 Extremo a extremo | flujo completo de un usuario nuevo (registro → informe → borrar) | PE-01 a PE-12 |
 
 Para abrirla en Postman: levantar el servidor, importar la colección y el entorno, elegir el entorno
-«MetriK local» y usar *Run collection*. La carpeta de caja negra se corre en el *Collection Runner* cargando
-`casos_caja_negra.json` como archivo de datos.
+«MetriK local» y usar *Run collection* (primero «00 Preparación», que crea el usuario, el proyecto y los
+recorridos que usan las demás carpetas).
+
+Cada caso es una consulta con su **JSON de entrada a la vista** y el código HTTP esperado en el nombre (por
+ejemplo «PC-28 Altura 1,79 m (límite − 0,01) → 422»). Los scripts de la colección no arman datos: solo
+comprueban la respuesta y guardan lo que devuelve la API (token, ids) para las consultas siguientes. El correo
+de cada registro usa la variable dinámica `{{$guid}}` de Postman, porque no puede repetirse entre corridas.
 
 ## Ejecución por script (evidencias)
 

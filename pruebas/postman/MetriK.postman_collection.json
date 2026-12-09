@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "MetriK API — pruebas",
-    "description": "Genera la colección de Postman de MetriK, su entorno local y los casos de caja negra.\n\nUso (desde backend/pruebas/postman/, solo biblioteca estándar):\n    python generar_coleccion.py\n\nEscribe:\n- MetriK.postman_collection.json  → importar en Postman (Import → archivo) o correr con Newman.\n- local.postman_environment.json  → base_url = http://localhost:8000/api/v1 (docker-compose.pruebas.yml).\n- casos_caja_negra.json            → datos de la carpeta «02 Caja negra» (newman -d).\n\nCarpetas de la colección:\n- 00 Preparación: usuario nuevo, sesión, proyecto, recorrido interior y exterior (sus ids quedan en variables).\n- 01 Integración (PI-xx): cada endpoint con datos válidos y lo que debe responder.\n- 02 Caja negra (PC-xx): clases de equivalencia y valores límite tomados de la especificación (esquemas de la API),\n  sin mirar el código; un caso por fila de casos_caja_negra.json.\n- 03 Extremo a extremo (PE-xx): el flujo completo de un usuario nuevo, de registrarse a borrar su proyecto.\n\nLos recorridos simulados usan semilla fija: la colección generada es siempre la misma.",
+    "description": "Genera la colección de Postman de MetriK, su entorno local y los casos de caja negra.\n\nUso (desde backend/pruebas/postman/, solo biblioteca estándar):\n    python generar_coleccion.py\n\nEscribe:\n- MetriK.postman_collection.json  → importar en Postman (Import → archivo) o correr con Newman.\n- local.postman_environment.json  → base_url = http://localhost:8000/api/v1 (docker-compose.pruebas.yml).\n\nCarpetas de la colección:\n- 00 Preparación: usuario nuevo, sesión, proyecto, recorrido interior y exterior (sus ids quedan en variables).\n- 01 Integración (PI-xx): cada endpoint con datos válidos y lo que debe responder.\n- 02 Caja negra (PC-xx): clases de equivalencia y valores límite tomados de la especificación (esquemas de la API),\n  sin mirar el código; una consulta por caso, con su JSON de entrada a la vista y el código HTTP esperado.\n\nLos datos de entrada van en el cuerpo JSON de cada consulta. Los scripts solo comprueban la respuesta y guardan\nlo que devuelve la API (token, ids, correo) para las consultas siguientes; el correo único de cada corrida usa\nla variable dinámica {{$guid}} de Postman.\n- 03 Extremo a extremo (PE-xx): el flujo completo de un usuario nuevo, de registrarse a borrar su proyecto.\n\nLos recorridos simulados usan semilla fija: la colección generada es siempre la misma.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "event": [
@@ -60,29 +60,19 @@
   "item": [
     {
       "name": "00 Preparación",
-      "description": "Crea un usuario nuevo, inicia sesión y deja un proyecto con un recorrido interior y uno exterior. Con datos de caja negra (newman -d) solo se ejecuta en la primera iteración.",
+      "description": "Crea un usuario nuevo, inicia sesión y deja un proyecto con un recorrido interior y uno exterior.",
       "item": [
         {
           "name": "Registrar usuario de prueba",
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }",
-                  "const sufijo = Date.now() + '.' + Math.floor(Math.random() * 1e6);",
-                  "pm.collectionVariables.set('email', `postman.${sufijo}@pruebas.metrik.pe`);",
-                  "pm.collectionVariables.set('password', 'clave-postman-123');"
-                ]
-              }
-            },
-            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('email', pm.response.json().email);",
+                  "pm.collectionVariables.set('password', 'clave-postman-123');"
                 ]
               }
             }
@@ -99,7 +89,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\"email\": \"{{email}}\", \"full_name\": \"Usuario Postman\", \"password\": \"{{password}}\"}"
+              "raw": "{\"email\": \"postman.{{$guid}}@pruebas.metrik.pe\", \"full_name\": \"Usuario Postman\", \"password\": \"clave-postman-123\"}"
             },
             "auth": {
               "type": "noauth"
@@ -109,15 +99,6 @@
         {
           "name": "Iniciar sesión",
           "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
-                ]
-              }
-            },
             {
               "listen": "test",
               "script": {
@@ -156,15 +137,6 @@
         {
           "name": "Crear proyecto",
           "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
-                ]
-              }
-            },
             {
               "listen": "test",
               "script": {
@@ -205,15 +177,6 @@
         {
           "name": "Guardar recorrido interior (5 × 4 m)",
           "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
-                ]
-              }
-            },
             {
               "listen": "test",
               "script": {
@@ -256,15 +219,6 @@
         {
           "name": "Guardar recorrido exterior GPS (40 × 25 m)",
           "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.info.iteration > 0) { pm.execution.skipRequest(); }"
-                ]
-              }
-            },
             {
               "listen": "test",
               "script": {
@@ -1043,34 +997,17 @@
     },
     {
       "name": "02 Caja negra",
-      "description": "Clases de equivalencia y valores límite según la especificación (esquemas de la API). Correr con newman -d casos_caja_negra.json --folder '00 Preparación' --folder '02 Caja negra'.",
+      "description": "Clases de equivalencia (válidas e inválidas) y valores límite según la especificación (esquemas de la API), sin mirar el código. Requiere correr antes «00 Preparación».",
       "item": [
         {
-          "name": "PC Caso de caja negra (POST)",
+          "name": "PC-01 Contraseña de 7 (límite − 1) → 422",
           "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "// Sin datos de caja negra (newman sin -d) o si el caso es de otro método, no se ejecuta",
-                  "if (!pm.iterationData.has('id') || pm.iterationData.get('metodo') !== 'POST') { pm.execution.skipRequest(); }",
-                  "const v = n => String(pm.collectionVariables.get(n));",
-                  "const nuevo = `negra.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`;",
-                  "const reemplazar = t => String(t).replaceAll('{project_id}', v('project_id')).replaceAll('{survey_int}', v('survey_int')).replaceAll('{survey_ext}', v('survey_ext')).replaceAll('{email_nuevo}', nuevo).replaceAll('{email}', v('email'));",
-                  "pm.variables.set('ruta_final', reemplazar(pm.iterationData.get('ruta')));",
-                  "pm.variables.set('cuerpo_final', reemplazar(pm.iterationData.get('cuerpo')));"
-                ]
-              }
-            },
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const d = pm.iterationData;",
-                  "pm.test(`${d.get('id')} [${d.get('clase')}] ${d.get('descripcion')} → HTTP ${d.get('esperado')}`, () =>",
-                  "  pm.response.to.have.status(Number(d.get('esperado'))));"
+                  "pm.test(\"PC-01 [clase inválida] Contraseña de 7 (límite − 1) → HTTP 422\", () => pm.response.to.have.status(422));"
                 ]
               }
             }
@@ -1083,11 +1020,11 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{base_url}}{{ruta_final}}",
-            "description": "",
+            "url": "{{base_url}}/auth/register",
+            "description": "Clase inválida. Contraseña de 7 (límite − 1). Esperado: HTTP 422.",
             "body": {
               "mode": "raw",
-              "raw": "{{cuerpo_final}}"
+              "raw": "{\n  \"email\": \"caja.{{$guid}}@pruebas.metrik.pe\",\n  \"full_name\": \"Caja Negra\",\n  \"password\": \"aaaaaaa\"\n}"
             },
             "auth": {
               "type": "bearer",
@@ -1102,31 +1039,1223 @@
           }
         },
         {
-          "name": "PC Caso de caja negra (PUT)",
+          "name": "PC-02 Contraseña de 8 (límite) → 201",
           "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "// Sin datos de caja negra (newman sin -d) o si el caso es de otro método, no se ejecuta",
-                  "if (!pm.iterationData.has('id') || pm.iterationData.get('metodo') !== 'PUT') { pm.execution.skipRequest(); }",
-                  "const v = n => String(pm.collectionVariables.get(n));",
-                  "const nuevo = `negra.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`;",
-                  "const reemplazar = t => String(t).replaceAll('{project_id}', v('project_id')).replaceAll('{survey_int}', v('survey_int')).replaceAll('{survey_ext}', v('survey_ext')).replaceAll('{email_nuevo}', nuevo).replaceAll('{email}', v('email'));",
-                  "pm.variables.set('ruta_final', reemplazar(pm.iterationData.get('ruta')));",
-                  "pm.variables.set('cuerpo_final', reemplazar(pm.iterationData.get('cuerpo')));"
-                ]
-              }
-            },
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const d = pm.iterationData;",
-                  "pm.test(`${d.get('id')} [${d.get('clase')}] ${d.get('descripcion')} → HTTP ${d.get('esperado')}`, () =>",
-                  "  pm.response.to.have.status(Number(d.get('esperado'))));"
+                  "pm.test(\"PC-02 [clase válida] Contraseña de 8 (límite) → HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "description": "Clase válida. Contraseña de 8 (límite). Esperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"caja.{{$guid}}@pruebas.metrik.pe\",\n  \"full_name\": \"Caja Negra\",\n  \"password\": \"aaaaaaaa\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-03 Contraseña de 72 (límite) → 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-03 [clase válida] Contraseña de 72 (límite) → HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "description": "Clase válida. Contraseña de 72 (límite). Esperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"caja.{{$guid}}@pruebas.metrik.pe\",\n  \"full_name\": \"Caja Negra\",\n  \"password\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-04 Contraseña de 73 (límite + 1) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-04 [clase inválida] Contraseña de 73 (límite + 1) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "description": "Clase inválida. Contraseña de 73 (límite + 1). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"caja.{{$guid}}@pruebas.metrik.pe\",\n  \"full_name\": \"Caja Negra\",\n  \"password\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-05 Correo con formato inválido → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-05 [clase inválida] Correo con formato inválido → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "description": "Clase inválida. Correo con formato inválido. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"no-es-correo\",\n  \"full_name\": \"Caja Negra\",\n  \"password\": \"aaaaaaaa\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-06 Correo ya registrado → 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-06 [clase inválida] Correo ya registrado → HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/register",
+            "description": "Clase inválida. Correo ya registrado. Esperado: HTTP 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"full_name\": \"Otra\",\n  \"password\": \"aaaaaaaa\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-07 Nombre de proyecto vacío (límite − 1) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-07 [clase inválida] Nombre de proyecto vacío (límite − 1) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects",
+            "description": "Clase inválida. Nombre de proyecto vacío (límite − 1). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-08 Nombre de 120 caracteres (límite) → 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-08 [clase válida] Nombre de 120 caracteres (límite) → HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects",
+            "description": "Clase válida. Nombre de 120 caracteres (límite). Esperado: HTTP 201.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-09 Nombre de 121 caracteres (límite + 1) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-09 [clase inválida] Nombre de 121 caracteres (límite + 1) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects",
+            "description": "Clase inválida. Nombre de 121 caracteres (límite + 1). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-10 3 vértices (mínimo) → 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-10 [clase válida] 3 vértices (mínimo) → HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/analyze",
+            "description": "Clase válida. 3 vértices (mínimo). Esperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vertices\": [\n    [\n      0,\n      0\n    ],\n    [\n      4,\n      0\n    ],\n    [\n      0,\n      3\n    ]\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-11 2 vértices (mínimo − 1) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-11 [clase inválida] 2 vértices (mínimo − 1) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/analyze",
+            "description": "Clase inválida. 2 vértices (mínimo − 1). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vertices\": [\n    [\n      0,\n      0\n    ],\n    [\n      4,\n      0\n    ]\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-12 Vértices de tipo texto → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-12 [clase inválida] Vértices de tipo texto → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/analyze",
+            "description": "Clase inválida. Vértices de tipo texto. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vertices\": \"abc\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-13 Cuerpo sin vértices → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-13 [clase inválida] Cuerpo sin vértices → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/analyze",
+            "description": "Clase inválida. Cuerpo sin vértices. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-14 Escala normalizada 1:50 → 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-14 [clase válida] Escala normalizada 1:50 → HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/scale",
+            "description": "Clase válida. Escala normalizada 1:50. Esperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengths_m\": [\n    5\n  ],\n  \"denominator\": 50\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-15 Escala no normalizada 1:33 → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-15 [clase inválida] Escala no normalizada 1:33 → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/geometry/scale",
+            "description": "Clase inválida. Escala no normalizada 1:33. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengths_m\": [\n    5\n  ],\n  \"denominator\": 33\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-16 3 lecturas GPS (mínimo) → 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-16 [clase válida] 3 lecturas GPS (mínimo) → HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/gps/area",
+            "description": "Clase válida. 3 lecturas GPS (mínimo). Esperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"points\": [\n    {\n      \"lat\": -8.13000596,\n      \"lon\": -79.03997876,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 0.0\n    },\n    {\n      \"lat\": -8.12999868,\n      \"lon\": -79.03997824,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 1.5\n    },\n    {\n      \"lat\": -8.13001261,\n      \"lon\": -79.03995608,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 3.0\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-17 2 lecturas GPS (mínimo − 1) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-17 [clase inválida] 2 lecturas GPS (mínimo − 1) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/gps/area",
+            "description": "Clase inválida. 2 lecturas GPS (mínimo − 1). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"points\": [\n    {\n      \"lat\": -8.13000596,\n      \"lon\": -79.03997876,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 0.0\n    },\n    {\n      \"lat\": -8.12999868,\n      \"lon\": -79.03997824,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 1.5\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-18 Latitud 90,0001 (fuera de rango) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-18 [clase inválida] Latitud 90,0001 (fuera de rango) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/gps/area",
+            "description": "Clase inválida. Latitud 90,0001 (fuera de rango). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"points\": [\n    {\n      \"lat\": 90.0001,\n      \"lon\": -79.03997876,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 0.0\n    },\n    {\n      \"lat\": -8.12999868,\n      \"lon\": -79.03997824,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 1.5\n    },\n    {\n      \"lat\": -8.13001261,\n      \"lon\": -79.03995608,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 3.0\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-19 Precisión negativa → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-19 [clase inválida] Precisión negativa → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/gps/area",
+            "description": "Clase inválida. Precisión negativa. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"points\": [\n    {\n      \"lat\": -8.13000596,\n      \"lon\": -79.03997876,\n      \"accuracy_m\": -1,\n      \"timestamp_s\": 0.0\n    },\n    {\n      \"lat\": -8.12999868,\n      \"lon\": -79.03997824,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 1.5\n    },\n    {\n      \"lat\": -8.13001261,\n      \"lon\": -79.03995608,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 3.0\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-20 Transporte desconocido → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-20 [clase inválida] Transporte desconocido → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/gps/area",
+            "description": "Clase inválida. Transporte desconocido. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"points\": [\n    {\n      \"lat\": -8.13000596,\n      \"lon\": -79.03997876,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 0.0\n    },\n    {\n      \"lat\": -8.12999868,\n      \"lon\": -79.03997824,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 1.5\n    },\n    {\n      \"lat\": -8.13001261,\n      \"lon\": -79.03995608,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 3.0\n    }\n  ],\n  \"transport\": \"avion\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-21 Precisión máxima 0 → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-21 [clase inválida] Precisión máxima 0 → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/gps/area",
+            "description": "Clase inválida. Precisión máxima 0. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"points\": [\n    {\n      \"lat\": -8.13000596,\n      \"lon\": -79.03997876,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 0.0\n    },\n    {\n      \"lat\": -8.12999868,\n      \"lon\": -79.03997824,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 1.5\n    },\n    {\n      \"lat\": -8.13001261,\n      \"lon\": -79.03995608,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 3.0\n    }\n  ],\n  \"max_accuracy_m\": 0\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-22 Recorrido exterior con 2 lecturas → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-22 [clase inválida] Recorrido exterior con 2 lecturas → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects/{{project_id}}/surveys",
+            "description": "Clase inválida. Recorrido exterior con 2 lecturas. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lote\",\n  \"mode\": \"exterior\",\n  \"gps_points\": [\n    {\n      \"lat\": -8.13000596,\n      \"lon\": -79.03997876,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 0.0\n    },\n    {\n      \"lat\": -8.12999868,\n      \"lon\": -79.03997824,\n      \"accuracy_m\": 3.0,\n      \"timestamp_s\": 1.5\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-23 Recorrido sin nombre → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-23 [clase inválida] Recorrido sin nombre → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/projects/{{project_id}}/surveys",
+            "description": "Clase inválida. Recorrido sin nombre. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"mode\": \"interior\",\n  \"points\": [\n    [\n      0.0214,\n      0.0541\n    ],\n    [\n      0.0567,\n      -0.0038\n    ],\n    [\n      0.0629,\n      0.0239\n    ],\n    [\n      0.1269,\n      0.0003\n    ],\n    [\n      0.1922,\n      0.0742\n    ],\n    [\n      0.2597,\n      0.0653\n    ],\n    [\n      0.2827,\n      0.1008\n    ],\n    [\n      0.2809,\n      0.1194\n    ],\n    [\n      0.3604,\n      0.2074\n    ],\n    [\n      0.4301,\n      0.1519\n    ],\n    [\n      0.5026,\n      0.1893\n    ],\n    [\n      0.5462,\n      0.1871\n    ],\n    [\n      0.5595,\n      0.2363\n    ],\n    [\n      0.6291,\n      0.2331\n    ],\n    [\n      0.6227,\n      0.2409\n    ],\n    [\n      0.6995,\n      0.2776\n    ],\n    [\n      0.7467,\n      0.3065\n    ],\n    [\n      0.7952,\n      0.2959\n    ],\n    [\n      0.8757,\n      0.284\n    ],\n    [\n      0.8865,\n      0.3067\n    ],\n    [\n      0.9965,\n      0.3597\n    ],\n    [\n      0.9987,\n      0.3833\n    ],\n    [\n      1.0417,\n      0.3296\n    ],\n    [\n      1.112,\n      0.3917\n    ],\n    [\n      1.1613,\n      0.381\n    ],\n    [\n      1.1494,\n      0.4585\n    ],\n    [\n      1.2753,\n      0.4226\n    ],\n    [\n      1.2315,\n      0.4468\n    ],\n    [\n      1.3345,\n      0.4908\n    ],\n    [\n      1.3813,\n      0.4712\n    ],\n    [\n      1.4146,\n      0.5505\n    ],\n    [\n      1.459,\n      0.4852\n    ],\n    [\n      1.4743,\n      0.5609\n    ],\n    [\n      1.5026,\n      0.544\n    ],\n    [\n      1.5709,\n      0.5676\n    ],\n    [\n      1.6374,\n      0.5965\n    ],\n    [\n      1.7295,\n      0.6429\n    ],\n    [\n      1.7775,\n      0.6424\n    ],\n    [\n      1.768,\n      0.6556\n    ],\n    [\n      1.7529,\n      0.6367\n    ],\n    [\n      1.8966,\n      0.6509\n    ],\n    [\n      1.9452,\n      0.6901\n    ],\n    [\n      1.9062,\n      0.687\n    ],\n    [\n      1.9981,\n      0.7106\n    ],\n    [\n      2.0502,\n      0.7861\n    ],\n    [\n      2.1175,\n      0.7698\n    ],\n    [\n      2.1909,\n      0.7396\n    ],\n    [\n      2.2543,\n      0.7861\n    ],\n    [\n      2.2792,\n      0.7936\n    ],\n    [\n      2.2788,\n      0.8168\n    ]\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-24 Tipo de cerco desconocido → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-24 [clase inválida] Tipo de cerco desconocido → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_ext}}/fence",
+            "description": "Clase inválida. Tipo de cerco desconocido. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"madera\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-25 Portón en un lado que no existe → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-25 [clase inválida] Portón en un lado que no existe → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_ext}}/fence",
+            "description": "Clase inválida. Portón en un lado que no existe. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"wire\",\n  \"gates\": [\n    {\n      \"side\": 9,\n      \"width_m\": 3\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-26 Precio negativo → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-26 [clase inválida] Precio negativo → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_ext}}/fence",
+            "description": "Clase inválida. Precio negativo. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"wire\",\n  \"prices\": {\n    \"posts_total\": -1\n  }\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-27 Recorrido inexistente → 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-27 [clase inválida] Recorrido inexistente → HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/999999/fence",
+            "description": "Clase inválida. Recorrido inexistente. Esperado: HTTP 404.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"wire\"\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-28 Altura 1,79 m (límite − 0,01) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-28 [clase inválida] Altura 1,79 m (límite − 0,01) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/finishes",
+            "description": "Clase inválida. Altura 1,79 m (límite − 0,01). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height_m\": 1.79\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-29 Altura 1,80 m (límite) → 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-29 [clase válida] Altura 1,80 m (límite) → HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/finishes",
+            "description": "Clase válida. Altura 1,80 m (límite). Esperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height_m\": 1.8\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-30 Altura 6,00 m (límite) → 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-30 [clase válida] Altura 6,00 m (límite) → HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/finishes",
+            "description": "Clase válida. Altura 6,00 m (límite). Esperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height_m\": 6.0\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-31 Altura 6,01 m (límite + 0,01) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-31 [clase inválida] Altura 6,01 m (límite + 0,01) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/finishes",
+            "description": "Clase inválida. Altura 6,01 m (límite + 0,01). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height_m\": 6.01\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-32 Acabados en un terreno GPS → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-32 [clase inválida] Acabados en un terreno GPS → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_ext}}/finishes",
+            "description": "Clase inválida. Acabados en un terreno GPS. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height_m\": 2.5\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-33 1 lectura de wincha (mínimo) → 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-33 [clase válida] 1 lectura de wincha (mínimo) → HTTP 200\", () => pm.response.to.have.status(200));"
                 ]
               }
             }
@@ -1139,11 +2268,245 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{base_url}}{{ruta_final}}",
-            "description": "",
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "Clase válida. 1 lectura de wincha (mínimo). Esperado: HTTP 200.",
             "body": {
               "mode": "raw",
-              "raw": "{{cuerpo_final}}"
+              "raw": "{\n  \"walls\": [\n    {\n      \"wall_index\": 0,\n      \"readings_m\": [\n        5.0\n      ]\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-34 5 lecturas (máximo) → 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-34 [clase válida] 5 lecturas (máximo) → HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "Clase válida. 5 lecturas (máximo). Esperado: HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": [\n    {\n      \"wall_index\": 0,\n      \"readings_m\": [\n        5.0,\n        5.0,\n        5.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-35 6 lecturas (máximo + 1) → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-35 [clase inválida] 6 lecturas (máximo + 1) → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "Clase inválida. 6 lecturas (máximo + 1). Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": [\n    {\n      \"wall_index\": 0,\n      \"readings_m\": [\n        5.0,\n        5.0,\n        5.0,\n        5.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-36 Sin lecturas → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-36 [clase inválida] Sin lecturas → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "Clase inválida. Sin lecturas. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": [\n    {\n      \"wall_index\": 0,\n      \"readings_m\": []\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-37 Índice de muro −1 → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-37 [clase inválida] Índice de muro −1 → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "Clase inválida. Índice de muro −1. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": [\n    {\n      \"wall_index\": -1,\n      \"readings_m\": [\n        5.0\n      ]\n    }\n  ]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-38 Área real 0 → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-38 [clase inválida] Área real 0 → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "Clase inválida. Área real 0. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": [\n    {\n      \"wall_index\": 0,\n      \"readings_m\": [\n        5.0\n      ]\n    }\n  ],\n  \"real_area_m2\": 0\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PC-39 Sin muros → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PC-39 [clase inválida] Sin muros → HTTP 422\", () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/surveys/{{survey_int}}/references",
+            "description": "Clase inválida. Sin muros. Esperado: HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": []\n}"
             },
             "auth": {
               "type": "bearer",
@@ -1167,20 +2530,12 @@
           "name": "PE-01 Registrarse",
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('e2e_email', `e2e.${Date.now()}.${Math.floor(Math.random() * 1e6)}@pruebas.metrik.pe`);"
-                ]
-              }
-            },
-            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('e2e_email', pm.response.json().email);"
                 ]
               }
             }
@@ -1197,7 +2552,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\"email\": \"{{e2e_email}}\", \"full_name\": \"Usuario E2E\", \"password\": \"clave-e2e-12345\"}"
+              "raw": "{\"email\": \"e2e.{{$guid}}@pruebas.metrik.pe\", \"full_name\": \"Usuario E2E\", \"password\": \"clave-e2e-12345\"}"
             },
             "auth": {
               "type": "noauth"
