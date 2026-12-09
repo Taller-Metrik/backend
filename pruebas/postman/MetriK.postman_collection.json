@@ -21,10 +21,6 @@
       "value": ""
     },
     {
-      "key": "password",
-      "value": ""
-    },
-    {
       "key": "token",
       "value": ""
     },
@@ -71,8 +67,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('email', pm.response.json().email);",
-                  "pm.collectionVariables.set('password', 'clave-postman-123');"
+                  "pm.collectionVariables.set('email', pm.response.json().email);"
                 ]
               }
             }
@@ -113,21 +108,17 @@
           ],
           "request": {
             "method": "POST",
-            "header": [],
-            "url": "{{base_url}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login/json",
             "description": "",
             "body": {
-              "mode": "urlencoded",
-              "urlencoded": [
-                {
-                  "key": "username",
-                  "value": "{{email}}"
-                },
-                {
-                  "key": "password",
-                  "value": "{{password}}"
-                }
-              ]
+              "mode": "raw",
+              "raw": "{\"email\": \"{{email}}\", \"password\": \"clave-postman-123\"}"
             },
             "auth": {
               "type": "noauth"
@@ -333,21 +324,17 @@
           ],
           "request": {
             "method": "POST",
-            "header": [],
-            "url": "{{base_url}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login/json",
             "description": "",
             "body": {
-              "mode": "urlencoded",
-              "urlencoded": [
-                {
-                  "key": "username",
-                  "value": "{{email}}"
-                },
-                {
-                  "key": "password",
-                  "value": "otra-clave-999"
-                }
-              ]
+              "mode": "raw",
+              "raw": "{\"email\": \"{{email}}\", \"password\": \"otra-clave-999\"}"
             },
             "auth": {
               "type": "noauth"
@@ -2575,21 +2562,17 @@
           ],
           "request": {
             "method": "POST",
-            "header": [],
-            "url": "{{base_url}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login/json",
             "description": "",
             "body": {
-              "mode": "urlencoded",
-              "urlencoded": [
-                {
-                  "key": "username",
-                  "value": "{{e2e_email}}"
-                },
-                {
-                  "key": "password",
-                  "value": "clave-e2e-12345"
-                }
-              ]
+              "mode": "raw",
+              "raw": "{\"email\": \"{{e2e_email}}\", \"password\": \"clave-e2e-12345\"}"
             },
             "auth": {
               "type": "noauth"

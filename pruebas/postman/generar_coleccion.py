@@ -146,14 +146,13 @@ def preparacion() -> dict:
                 tests=[
                     *status(201),
                     "pm.collectionVariables.set('email', pm.response.json().email);",
-                    "pm.collectionVariables.set('password', 'clave-postman-123');",
                 ],
             ),
             request(
                 "Iniciar sesión",
                 "POST",
-                "/auth/login",
-                form={"username": "{{email}}", "password": "{{password}}"},
+                "/auth/login/json",
+                body={"email": "{{email}}", "password": "clave-postman-123"},
                 auth=None,
                 tests=[
                     *status(200),
@@ -224,8 +223,8 @@ def integracion() -> dict:
         request(
             "PI-03 Contraseña incorrecta",
             "POST",
-            "/auth/login",
-            form={"username": "{{email}}", "password": "otra-clave-999"},
+            "/auth/login/json",
+            body={"email": "{{email}}", "password": "otra-clave-999"},
             auth=None,
             tests=status(401),
         ),
@@ -693,8 +692,8 @@ def extremo_a_extremo() -> dict:
         request(
             "PE-02 Iniciar sesión",
             "POST",
-            "/auth/login",
-            form={"username": "{{e2e_email}}", "password": "clave-e2e-12345"},
+            "/auth/login/json",
+            body={"email": "{{e2e_email}}", "password": "clave-e2e-12345"},
             auth=None,
             tests=[*status(200), "pm.collectionVariables.set('e2e_token', pm.response.json().access_token);"],
         ),
@@ -786,7 +785,7 @@ def extremo_a_extremo() -> dict:
 
 
 def coleccion() -> dict:
-    variables = ["email", "password", "token", "project_id", "survey_int", "survey_ext",
+    variables = ["email", "token", "project_id", "survey_int", "survey_ext",
                  "e2e_email", "e2e_token", "e2e_project", "e2e_survey"]  # fmt: skip
     return {
         "info": {
