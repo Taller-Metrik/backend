@@ -1,0 +1,185 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 216 items
+
+tests/functional/test_flujo_dxf.py .                                     [  0%]
+tests/functional/test_flujo_exterior.py ..                               [  1%]
+tests/functional/test_flujo_ml.py .                                      [  1%]
+tests/functional/test_flujo_plano.py ..                                  [  2%]
+tests/functional/test_flujo_recorrido.py .                               [  3%]
+tests/functional/test_flujo_usuario.py .                                 [  3%]
+tests/functional/test_flujo_validacion.py .                              [  4%]
+tests/functional/test_flujo_validacion_experimental.py .                 [  4%]
+tests/integration/test_auth_api.py ........                              [  8%]
+tests/integration/test_dxf_api.py .......                                [ 11%]
+tests/integration/test_dxf_import_api.py ..                              [ 12%]
+tests/integration/test_fence_api.py .......                              [ 15%]
+tests/integration/test_field_import_db.py ..                             [ 16%]
+tests/integration/test_finishes_api.py F.                                [ 17%]
+tests/integration/test_floor_plan_api.py ...                             [ 18%]
+tests/integration/test_geometry_api.py .....                             [ 21%]
+tests/integration/test_gps_api.py ....                                   [ 23%]
+tests/integration/test_gps_precision_api.py ....                         [ 25%]
+tests/integration/test_gps_reference_api.py ....                         [ 26%]
+tests/integration/test_ml_api.py ...                                     [ 28%]
+tests/integration/test_prices_api.py ...                                 [ 29%]
+tests/integration/test_projects_api.py .....                             [ 31%]
+tests/integration/test_report_api.py ....                                [ 33%]
+tests/integration/test_validation_api.py ....                            [ 35%]
+tests/unit/test_app_routes.py .                                          [ 36%]
+tests/unit/test_config.py .                                              [ 36%]
+tests/unit/test_dxf_export.py ......                                     [ 39%]
+tests/unit/test_dxf_import.py .......                                    [ 42%]
+tests/unit/test_experimental_validation.py .......                       [ 45%]
+tests/unit/test_fence.py ............                                    [ 51%]
+tests/unit/test_field_import.py ...                                      [ 52%]
+tests/unit/test_finishes.py ...                                          [ 54%]
+tests/unit/test_floor_plan.py ........                                   [ 57%]
+tests/unit/test_geometry.py ........                                     [ 61%]
+tests/unit/test_gps.py ........                                          [ 65%]
+tests/unit/test_gps_precision.py ............                            [ 70%]
+tests/unit/test_ml.py ......                                             [ 73%]
+tests/unit/test_price_catalog.py ....                                    [ 75%]
+tests/unit/test_raw_trace.py ......                                      [ 78%]
+tests/unit/test_report_pdf.py .........                                  [ 82%]
+tests/unit/test_resumir_carga.py ...                                     [ 83%]
+tests/unit/test_resumir_corridas.py ...                                  [ 85%]
+tests/unit/test_scale.py .....                                           [ 87%]
+tests/unit/test_security.py .......                                      [ 90%]
+tests/unit/test_smoothing.py .........                                   [ 94%]
+tests/unit/test_survey_processing.py .....                               [ 97%]
+tests/unit/test_validation.py ......                                     [100%]
+
+=================================== FAILURES ===================================
+________________________ test_acabados_con_presupuesto _________________________
+
+auth_client = <httpx.AsyncClient object at 0x780828f25220>
+project = {'id': 1, 'name': 'Pabellón A', 'description': 'Aulas del 2.º piso', 'created_at': '2026-12-09T16:35:44.321445Z'}
+api = '/api/v1'
+db_session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x780828e3ce90>
+evidencia = {}
+
+    @pytest.mark.evidencia(
+        id="BI-48",
+        nombre="POST /surveys/{id}/finishes: presupuesto solo de materiales con el catálogo",
+        requisito="RF-22 / RF-23 / RF-24",
+        objetivo="Verificar que el presupuesto lleva solo materiales (tienda o precio propio) y que la mano de obra queda como desglose.",
+        precondiciones="Catálogo actualizado (tienda simulada a S/ 30,90); usuario con su precio propio de cemento S/ 28,00",
+        entrada="Aula 5×4 m, altura 2,50 m, puerta y ventana; labor_prices de piso S/ 25 (app anterior, se ignora)",
+        esperado="HTTP 200; porcelanato y pegamento a S/ 30,90 (tienda), cemento a S/ 28,00 (usuario); partidas de mano de obra informativas y fuera del presupuesto",
+    )
+    async def test_acabados_con_presupuesto(auth_client, project, api, db_session, evidencia):
+        await refresh_prices(db_session, _store, delay_s=0)
+        await auth_client.put(f"{api}/prices/cement_bag", json={"price": 28.0})
+>       sid = await _recorrido(auth_client, project, api)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_finishes_api.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+auth_client = <httpx.AsyncClient object at 0x780828f25220>
+project = {'id': 1, 'name': 'Pabellón A', 'description': 'Aulas del 2.º piso', 'created_at': '2026-12-09T16:35:44.321445Z'}
+api = '/api/v1', mode = 'interior'
+
+    async def _recorrido(auth_client, project, api, mode="interior") -> int:
+        if mode == "exterior":
+            body = {"name": "Terreno", "mode": "exterior", "gps_points": simulate_stop_and_go(TERRENO_100x60, seed=1)}
+        else:
+            body = {"name": "Aula 201", "mode": "interior", "corners": [[0, 0], [5, 0], [5, 4], [0, 4]]}
+        resp = await auth_client.post(f"{api}/projects/{project['id']}/surveys", json=body)
+>       assert resp.status_code == 201, resp.text
+E       AssertionError: {"detail":"Credenciales inválidas"}
+E       assert 401 == 201
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests/integration/test_finishes_api.py:31: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+[BI-48] POST /surveys/{id}/finishes: presupuesto solo de materiales con el catálogo
+  Requisito : RF-22 / RF-23 / RF-24
+  Entrada   : Aula 5×4 m, altura 2,50 m, puerta y ventana; labor_prices de piso S/ 25 (app anterior, se ignora)
+  Esperado  : HTTP 200; porcelanato y pegamento a S/ 30,90 (tienda), cemento a S/ 28,00 (usuario); partidas de mano de obra informativas y fuera del presupuesto
+  Obtenido  : -
+---------------------- generated xml file: /out/junit.xml ----------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                      Stmts   Miss  Cover
+-------------------------------------------------------------
+app/__init__.py                               0      0   100%
+app/core/__init__.py                          0      0   100%
+app/core/config.py                           47      1    98%
+app/core/database.py                         18      6    67%
+app/core/deps.py                             21      3    86%
+app/core/security.py                         31      1    97%
+app/models/__init__.py                        7      0   100%
+app/models/field_data.py                     45      0   100%
+app/models/price.py                          24      0   100%
+app/models/project.py                        13      0   100%
+app/models/reference.py                      16      0   100%
+app/models/survey.py                         48      0   100%
+app/models/user.py                           12      0   100%
+app/routes/__init__.py                        0      0   100%
+app/routes/auth.py                           28      3    89%
+app/routes/fence.py                          38     23    39%
+app/routes/field.py                          96     27    72%
+app/routes/finishes.py                       43     26    40%
+app/routes/floor_plan.py                     44     24    45%
+app/routes/geometry.py                       52      6    88%
+app/routes/gps.py                            32      5    84%
+app/routes/ml.py                             44     10    77%
+app/routes/prices.py                         26      3    88%
+app/routes/projects.py                       90     39    57%
+app/routes/report.py                         12      2    83%
+app/routes/validation.py                     48     21    56%
+app/schemas/__init__.py                       0      0   100%
+app/schemas/auth.py                          19      0   100%
+app/schemas/fence.py                         60      0   100%
+app/schemas/finishes.py                      25      0   100%
+app/schemas/floor_plan.py                    23      0   100%
+app/schemas/geometry.py                      67      0   100%
+app/schemas/gps.py                           43      0   100%
+app/schemas/prices.py                        19      0   100%
+app/schemas/project.py                       87      0   100%
+app/schemas/validation.py                    39      0   100%
+app/services/__init__.py                      0      0   100%
+app/services/budget.py                       60      0   100%
+app/services/dxf_export.py                   91      1    99%
+app/services/dxf_import.py                  100      9    91%
+app/services/experimental_validation.py     262     19    93%
+app/services/fence.py                       165      2    99%
+app/services/fence_prices.py                 33      0   100%
+app/services/field_import.py                104      4    96%
+app/services/field_importer.py              127     18    86%
+app/services/finishes.py                     73      1    99%
+app/services/floor_plan.py                  184     10    95%
+app/services/geometry.py                     86      0   100%
+app/services/gps.py                         219      8    96%
+app/services/gps_core.py                     28      1    96%
+app/services/gps_precision.py               113      5    96%
+app/services/gps_reference.py                42     13    69%
+app/services/ml_features.py                  21      0   100%
+app/services/ml_service.py                   62      0   100%
+app/services/price_catalog.py                81      7    91%
+app/services/price_scraper.py                 8      8     0%
+app/services/price_service.py                65     23    65%
+app/services/project_service.py              98     21    79%
+app/services/raw_trace.py                    28      0   100%
+app/services/report_pdf.py                  177      4    98%
+app/services/report_service.py               56     15    73%
+app/services/scale.py                        29      3    90%
+app/services/smoothing.py                   181      7    96%
+app/services/uncertainty.py                  55      3    95%
+app/services/user_service.py                 28      7    75%
+app/services/validation.py                   61      0   100%
+app/services/validation_service.py           50     23    54%
+-------------------------------------------------------------
+TOTAL                                      3904    412    89%
+Coverage HTML written to dir /out/htmlcov
+Coverage XML written to file /out/coverage.xml
+=========================== short test summary info ============================
+FAILED tests/integration/test_finishes_api.py::test_acabados_con_presupuesto
+================== 1 failed, 215 passed in 155.44s (0:02:35) ===================

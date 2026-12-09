@@ -1,0 +1,724 @@
+{
+  "fuente": "junit-integracion-e2e.xml",
+  "total": 102,
+  "aprobada": 102,
+  "fallida": 0,
+  "error": 0,
+  "omitida": 0,
+  "pruebas": [
+    {
+      "clase": "00PreparacionRegistrarUsuarioDePrueba",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.442,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionRegistrarUsuarioDePrueba",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.442,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionIniciarSesion",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.425,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionIniciarSesion",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.425,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionIniciarSesion",
+      "prueba": "Entrega un token bearer",
+      "resultado": "aprobada",
+      "tiempo_s": 0.425,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionCrearProyecto",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.017,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionCrearProyecto",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.017,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.026,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.026,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "Área ≈ 20 m² (± 1,5)",
+      "resultado": "aprobada",
+      "tiempo_s": 0.026,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "Plano de 4 muros",
+      "resultado": "aprobada",
+      "tiempo_s": 0.026,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.022,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.022,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "Área ≈ 1000 m² (± 10 %)",
+      "resultado": "aprobada",
+      "tiempo_s": 0.022,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "Trae incertidumbre U95",
+      "resultado": "aprobada",
+      "tiempo_s": 0.022,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi01UsuarioDeLaSesion",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi01UsuarioDeLaSesion",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi01UsuarioDeLaSesion",
+      "prueba": "Es el usuario registrado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi02SinTokenNoHayAcceso",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.006,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi02SinTokenNoHayAcceso",
+      "prueba": "HTTP 401",
+      "resultado": "aprobada",
+      "tiempo_s": 0.006,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi03ContrasenaIncorrecta",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.409,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi03ContrasenaIncorrecta",
+      "prueba": "HTTP 401",
+      "resultado": "aprobada",
+      "tiempo_s": 0.409,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi04ListarProyectos",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.012,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi04ListarProyectos",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.012,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi04ListarProyectos",
+      "prueba": "Incluye el proyecto creado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.012,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi05RecorridosDelProyecto",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi05RecorridosDelProyecto",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi05RecorridosDelProyecto",
+      "prueba": "Dos recorridos",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi06DetalleDelRecorridoInterior",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.017,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi06DetalleDelRecorridoInterior",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.017,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi06DetalleDelRecorridoInterior",
+      "prueba": "Tiene vértices",
+      "resultado": "aprobada",
+      "tiempo_s": 0.017,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi07RenombrarRecorrido",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.021,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi07RenombrarRecorrido",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.021,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi07RenombrarRecorrido",
+      "prueba": "Nombre nuevo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.021,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi08ExportarDxfSuavizado",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.057,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi08ExportarDxfSuavizado",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.057,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi08ExportarDxfSuavizado",
+      "prueba": "Tipo application/dxf",
+      "resultado": "aprobada",
+      "tiempo_s": 0.057,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi08ExportarDxfSuavizado",
+      "prueba": "Muros dibujados y sin trazo crudo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.057,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi09ExportarDxfSinSuavizarCrudo",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.044,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi09ExportarDxfSinSuavizarCrudo",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.044,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi09ExportarDxfSinSuavizarCrudo",
+      "prueba": "Trae el trazo crudo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.044,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi09ExportarDxfSinSuavizarCrudo",
+      "prueba": "Archivo _crudo.dxf",
+      "resultado": "aprobada",
+      "tiempo_s": 0.044,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi10ExportarDxfComparativo",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.064,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi10ExportarDxfComparativo",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.064,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi10ExportarDxfComparativo",
+      "prueba": "MUROS, CRUDO y Diferencia",
+      "resultado": "aprobada",
+      "tiempo_s": 0.064,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi11InformeTecnicoPdf",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.032,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi11InformeTecnicoPdf",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.032,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi11InformeTecnicoPdf",
+      "prueba": "Es un PDF",
+      "resultado": "aprobada",
+      "tiempo_s": 0.032,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi12AnalizarPoligonoEnL",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi12AnalizarPoligonoEnL",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi12AnalizarPoligonoEnL",
+      "prueba": "Área 24 m²",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi12AnalizarPoligonoEnL",
+      "prueba": "Perímetro 22 m",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi13SuavizarTrazo",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi13SuavizarTrazo",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi13SuavizarTrazo",
+      "prueba": "4 vértices",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi14DistanciaEntreDosPuntos",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi14DistanciaEntreDosPuntos",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi14DistanciaEntreDosPuntos",
+      "prueba": "50 m",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi15AreaGps",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.006,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi15AreaGps",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.006,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi15AreaGps",
+      "prueba": "≈ 1000 m² (± 10 %)",
+      "resultado": "aprobada",
+      "tiempo_s": 0.006,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi16CercoDeAlambre",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi16CercoDeAlambre",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi16CercoDeAlambre",
+      "prueba": "Con partidas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi17MetradoDeAcabados",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi17MetradoDeAcabados",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi18CatalogoDePrecios",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi18CatalogoDePrecios",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi18CatalogoDePrecios",
+      "prueba": "Es una lista",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi19MedidasDeWincha",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.024,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi19MedidasDeWincha",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.024,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi20MargenDeErrorDelRecorrido",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi20MargenDeErrorDelRecorrido",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi21PlanoDeVivienda",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "01IntegracionPi21PlanoDeVivienda",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe01Registrarse",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.412,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe01Registrarse",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.412,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe02IniciarSesion",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.401,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe02IniciarSesion",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.401,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe03CrearProyecto",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe03CrearProyecto",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe04MedirLaSalaRecorridoInterior",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.026,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe04MedirLaSalaRecorridoInterior",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.026,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe04MedirLaSalaRecorridoInterior",
+      "prueba": "Área ≈ 20 m²",
+      "resultado": "aprobada",
+      "tiempo_s": 0.026,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe05DescargarDxfComparativo",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.069,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe05DescargarDxfComparativo",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.069,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe05DescargarDxfComparativo",
+      "prueba": "Capa CRUDO",
+      "resultado": "aprobada",
+      "tiempo_s": 0.069,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe06CargarMedidasDeWincha",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.028,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe06CargarMedidasDeWincha",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.028,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe07VerElMargenDeError",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe07VerElMargenDeError",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe08MetradoDeAcabados",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.012,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe08MetradoDeAcabados",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.012,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe09InformeTecnicoPdf",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.034,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe09InformeTecnicoPdf",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.034,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe09InformeTecnicoPdf",
+      "prueba": "Es un PDF",
+      "resultado": "aprobada",
+      "tiempo_s": 0.034,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe10BorrarElProyecto",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.014,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe10BorrarElProyecto",
+      "prueba": "HTTP 204",
+      "resultado": "aprobada",
+      "tiempo_s": 0.014,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe11ElProyectoYaNoExiste",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe11ElProyectoYaNoExiste",
+      "prueba": "HTTP 404",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe12OtroUsuarioNoVeElRecorridoBorrado",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "03ExtremoAExtremoPe12OtroUsuarioNoVeElRecorridoBorrado",
+      "prueba": "HTTP 404",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    }
+  ]
+}
