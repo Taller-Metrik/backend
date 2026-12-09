@@ -2,7 +2,7 @@
 
 import re
 import unicodedata
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Response, status
 
@@ -11,6 +11,7 @@ from app.services.dxf_export import DxfMetadata, build_dxf
 from app.schemas.project import ProjectCreate, ProjectOut, ProjectUpdate, SurveyCreate, SurveyOut, SurveySummary, SurveyUpdate
 from app.services.geometry import GeometryError
 from app.services.project_service import NotFoundError, ProjectService, SurveyService
+from app.services.raw_trace import raw_trace
 
 router = APIRouter(tags=["Proyectos y recorridos"])
 
@@ -90,12 +91,30 @@ async def export_dxf(
     db: DbDep,
     user: CurrentUserDep,
     scale: Annotated[int | None, Query(description="Denominador de escala; por defecto la del recorrido")] = None,
+    etapa: Annotated[
+        Literal["suavizado", "crudo", "comparar"],
+        Query(description="suavizado: el plano final; crudo: el trazo antes del suavizado; comparar: ambos superpuestos"),
+    ] = "suavizado",
 ) -> Response:
-    """Exporta el plano del recorrido a DXF para editarlo en CAD (RF-04, RF-10, RF-12)."""
+    """Exporta el plano del recorrido a DXF para editarlo en CAD (RF-04, RF-10, RF-12).
+
+    Con `etapa=crudo` o `etapa=comparar` incluye el trazo sin suavizar (capa CRUDO) para la validación
+    experimental: medirlo en AutoCAD/LibreCAD y compararlo con el plano suavizado y con la wincha (OE3).
+    """
     service = SurveyService(db, user)
     try:
         survey = await service.get(survey_id)
         project = await service.projects.get(survey.project_id)
+        trace = None
+        if etapa != "suavizado":
+            origin = (survey.uncertainty or {}).get("origin_latlon")
+            trace = raw_trace(
+                survey.mode.value,
+                raw_points=survey.raw_points,
+                corners=survey.corners,
+                gps_points=survey.gps_points,
+                origin=tuple(origin) if origin else None,
+            )
         content = build_dxf(
             [tuple(v) for v in survey.vertices],
             DxfMetadata(
@@ -105,13 +124,16 @@ async def export_dxf(
                 scale_denominator=scale or survey.scale_denominator,
                 survey_date=survey.created_at.date() if survey.created_at else None,
             ),
+            raw_trace=trace,
+            only_raw=etapa == "crudo",
         )
     except NotFoundError:
         raise _NOT_FOUND from None
-    except GeometryError as exc:
+    except (GeometryError, ValueError) as exc:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)) from None
     slug = re.sub(r"[^a-zA-Z0-9]+", "_", unicodedata.normalize("NFKD", survey.name).encode("ascii", "ignore").decode())
-    filename = f"metrik_{slug.strip('_').lower() or 'plano'}_1-{scale or survey.scale_denominator}.dxf"
+    suffix = "" if etapa == "suavizado" else f"_{etapa}"
+    filename = f"metrik_{slug.strip('_').lower() or 'plano'}_1-{scale or survey.scale_denominator}{suffix}.dxf"
     return Response(
         content=content.encode("utf-8"),
         media_type="application/dxf",

@@ -90,3 +90,66 @@ def test_token_alterado(evidencia):
     with pytest.raises(InvalidTokenError) as exc:
         decode_access_token(alterado)
     evidencia["obtenido"] = f"InvalidTokenError: {exc.value}"
+
+
+async def _max_gap_while(coro_factory, n: int) -> tuple[float, list]:
+    """Ejecuta n corutinas a la vez y mide el mayor hueco entre «latidos» del bucle de eventos (cada 5 ms)."""
+    import asyncio
+
+    gaps, last, done = [], time.perf_counter(), False
+
+    async def latido():
+        nonlocal last
+        while not done:
+            await asyncio.sleep(0.005)
+            now = time.perf_counter()
+            gaps.append(now - last)
+            last = now
+
+    tarea = asyncio.create_task(latido())
+    resultados = await asyncio.gather(*(coro_factory() for _ in range(n)))
+    done = True
+    await tarea
+    return max(gaps), resultados
+
+
+@pytest.mark.evidencia(
+    id="BU-138",
+    nombre="Cifrar contraseñas sin bloquear el servidor",
+    requisito="RNF rendimiento (prueba de carga: register/login frenaban al resto de pedidos)",
+    objetivo="Verificar que el hash bcrypt corre fuera del bucle de eventos: mientras se cifran 4 contraseñas, "
+    "el servidor sigue atendiendo (el bucle late cada pocos milisegundos).",
+    entrada="4 hash_password_async a la vez (bcrypt costo 12, ~0,2 s cada uno) y un latido cada 5 ms",
+    esperado="hashes válidos ($2b$) y ningún hueco del bucle mayor a 100 ms",
+)
+async def test_hash_no_bloquea_el_bucle(evidencia):
+    from app.core.security import hash_password_async
+
+    hueco, hashes = await _max_gap_while(lambda: hash_password_async("clave-segura-123"), 4)
+    evidencia["obtenido"] = f"hueco máximo={hueco * 1000:.1f} ms, hashes={len(hashes)}"
+    assert all(h.startswith("$2b$") for h in hashes)
+    assert hueco < 0.100
+
+
+@pytest.mark.evidencia(
+    id="BU-139",
+    nombre="Verificar contraseñas sin bloquear el servidor",
+    requisito="RNF rendimiento y RNF-07",
+    objetivo="Verificar que el inicio de sesión valida la contraseña fuera del bucle de eventos y con el mismo "
+    "resultado que la versión directa (correcta, incorrecta y hash dañado).",
+    entrada="4 verify_password_async a la vez con la clave correcta; una incorrecta; un hash inválido",
+    esperado="True ×4, False, False y ningún hueco del bucle mayor a 100 ms",
+)
+async def test_verificar_no_bloquea_el_bucle(evidencia):
+    from app.core.security import verify_password_async
+
+    hashed = hash_password("clave-segura-123")
+    hueco, oks = await _max_gap_while(lambda: verify_password_async("clave-segura-123", hashed), 4)
+    mala = await verify_password_async("otra-clave", hashed)
+    dañado = await verify_password_async("clave-segura-123", "no-es-un-hash")
+    evidencia["obtenido"] = (
+        f"hueco máximo={hueco * 1000:.1f} ms, correctas={oks}, incorrecta={mala}, dañado={dañado}"
+    )
+    assert oks == [True] * 4
+    assert (mala, dañado) == (False, False)
+    assert hueco < 0.100

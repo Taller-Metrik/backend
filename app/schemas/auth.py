@@ -19,6 +19,13 @@ class UserResponse(BaseModel):
     created_at: datetime
 
 
+class LoginJson(BaseModel):
+    """Credenciales en JSON para /auth/login/json (clientes como Postman; la app usa el formulario OAuth2)."""
+
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=72)
+
+
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"

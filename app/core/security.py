@@ -4,6 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import bcrypt
 import jwt
+from anyio import to_thread
 
 from app.core.config import settings
 
@@ -21,6 +22,17 @@ def verify_password(password: str, hashed: str) -> bool:
         return bcrypt.checkpw(password.encode("utf-8"), hashed.encode("utf-8"))
     except ValueError:
         return False
+
+
+# bcrypt es lento a propósito (~0,2 s con costo 12) y libera el GIL: se corre en un hilo para no detener el bucle
+# de eventos. Sin esto, cada registro o inicio de sesión frenaba todos los demás pedidos del servidor
+# (prueba de carga con Locust, 50 usuarios: p95 de 8,2 s).
+async def hash_password_async(password: str) -> str:
+    return await to_thread.run_sync(hash_password, password)
+
+
+async def verify_password_async(password: str, hashed: str) -> bool:
+    return await to_thread.run_sync(verify_password, password, hashed)
 
 
 def create_access_token(subject: str | int, expires_minutes: int | None = None) -> str:
