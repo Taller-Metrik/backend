@@ -1,0 +1,8 @@
+fecha_inicio: 2026-12-09T14:37:44-05:00
+commit: 1bb2f7e ()
+grupo: unitarias (tests/unit)
+base: sqlite
+corridas: 3
+imagen: metrik-backend-test sha256:e6a2686239b44cb6d8eb48049acf867d78befbbccb0a0fdab2d30076f6a6d323
+comando: pytest tests/unit -p no:cacheprovider --junitxml --cov --cov-report=xml --cov-report=html
+fecha_fin: 2026-12-09T14:39:26-05:00

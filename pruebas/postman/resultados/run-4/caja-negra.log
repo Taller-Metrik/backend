@@ -1,0 +1,252 @@
+(node:14652) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+MetriK API — pruebas
+
+□ 00 Preparación
+└ Registrar usuario de prueba
+  POST http://localhost:8000/api/v1/auth/register [201 Created, 318B, 290ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+
+└ Iniciar sesión
+  POST http://localhost:8000/api/v1/auth/login/json [200 OK, 325B, 221ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Entrega un token bearer
+
+└ Crear proyecto
+  POST http://localhost:8000/api/v1/projects [201 Created, 276B, 10ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+
+└ Guardar recorrido interior (5 × 4 m)
+  POST http://localhost:8000/api/v1/projects/165/surveys [201 Created, 750B, 26ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+  √  Área ≈ 20 m² (± 1,5)
+  √  Plano de 4 muros
+
+└ Guardar recorrido exterior GPS (40 × 25 m)
+  POST http://localhost:8000/api/v1/projects/165/surveys [201 Created, 1.24kB, 23ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+  √  Área ≈ 1000 m² (± 10 %)
+  √  Trae incertidumbre U95
+
+□ 02 Caja negra
+└ PC-01 Contraseña de 7 (límite − 1) → 422
+  POST http://localhost:8000/api/v1/auth/register [422 Unprocessable Entity, 314B, 4ms]
+  √  Responde en menos de 5000 ms
+  √  PC-01 [clase inválida] Contraseña de 7 (límite − 1) → HTTP 422
+
+└ PC-02 Contraseña de 8 (límite) → 201
+  POST http://localhost:8000/api/v1/auth/register [201 Created, 310B, 216ms]
+  √  Responde en menos de 5000 ms
+  √  PC-02 [clase válida] Contraseña de 8 (límite) → HTTP 201
+
+└ PC-03 Contraseña de 72 (límite) → 201
+  POST http://localhost:8000/api/v1/auth/register [201 Created, 310B, 245ms]
+  √  Responde en menos de 5000 ms
+  √  PC-03 [clase válida] Contraseña de 72 (límite) → HTTP 201
+
+└ PC-04 Contraseña de 73 (límite + 1) → 422
+  POST http://localhost:8000/api/v1/auth/register [422 Unprocessable Entity, 380B, 3ms]
+  √  Responde en menos de 5000 ms
+  √  PC-04 [clase inválida] Contraseña de 73 (límite + 1) → HTTP 422
+
+└ PC-05 Correo con formato inválido → 422
+  POST http://localhost:8000/api/v1/auth/register [422 Unprocessable Entity, 378B, 6ms]
+  √  Responde en menos de 5000 ms
+  √  PC-05 [clase inválida] Correo con formato inválido → HTTP 422
+
+└ PC-06 Correo ya registrado → 409
+  POST http://localhost:8000/api/v1/auth/register [409 Conflict, 187B, 213ms]
+  √  Responde en menos de 5000 ms
+  √  PC-06 [clase inválida] Correo ya registrado → HTTP 409
+
+└ PC-07 Nombre de proyecto vacío (límite − 1) → 422
+  POST http://localhost:8000/api/v1/projects [422 Unprocessable Entity, 302B, 7ms]
+  √  Responde en menos de 5000 ms
+  √  PC-07 [clase inválida] Nombre de proyecto vacío (límite − 1) → HTTP 422
+
+└ PC-08 Nombre de 120 caracteres (límite) → 201
+  POST http://localhost:8000/api/v1/projects [201 Created, 347B, 10ms]
+  √  Responde en menos de 5000 ms
+  √  PC-08 [clase válida] Nombre de 120 caracteres (límite) → HTTP 201
+
+└ PC-09 Nombre de 121 caracteres (límite + 1) → 422
+  POST http://localhost:8000/api/v1/projects [422 Unprocessable Entity, 426B, 8ms]
+  √  Responde en menos de 5000 ms
+  √  PC-09 [clase inválida] Nombre de 121 caracteres (límite + 1) → HTTP 422
+
+└ PC-10 3 vértices (mínimo) → 200
+  POST http://localhost:8000/api/v1/geometry/analyze [200 OK, 450B, 2ms]
+  √  Responde en menos de 5000 ms
+  √  PC-10 [clase válida] 3 vértices (mínimo) → HTTP 200
+
+└ PC-11 2 vértices (mínimo − 1) → 422
+  POST http://localhost:8000/api/v1/geometry/analyze [422 Unprocessable Entity, 366B, 4ms]
+  √  Responde en menos de 5000 ms
+  √  PC-11 [clase inválida] 2 vértices (mínimo − 1) → HTTP 422
+
+└ PC-12 Vértices de tipo texto → 422
+  POST http://localhost:8000/api/v1/geometry/analyze [422 Unprocessable Entity, 268B, 3ms]
+  √  Responde en menos de 5000 ms
+  √  PC-12 [clase inválida] Vértices de tipo texto → HTTP 422
+
+└ PC-13 Cuerpo sin vértices → 422
+  POST http://localhost:8000/api/v1/geometry/analyze [422 Unprocessable Entity, 248B, 6ms]
+  √  Responde en menos de 5000 ms
+  √  PC-13 [clase inválida] Cuerpo sin vértices → HTTP 422
+
+└ PC-14 Escala normalizada 1:50 → 200
+  POST http://localhost:8000/api/v1/geometry/scale [200 OK, 192B, 4ms]
+  √  Responde en menos de 5000 ms
+  √  PC-14 [clase válida] Escala normalizada 1:50 → HTTP 200
+
+└ PC-15 Escala no normalizada 1:33 → 422
+  POST http://localhost:8000/api/v1/geometry/scale [422 Unprocessable Entity, 255B, 2ms]
+  √  Responde en menos de 5000 ms
+  √  PC-15 [clase inválida] Escala no normalizada 1:33 → HTTP 422
+
+└ PC-16 3 lecturas GPS (mínimo) → 200
+  POST http://localhost:8000/api/v1/gps/area [200 OK, 1.15kB, 6ms]
+  √  Responde en menos de 5000 ms
+  √  PC-16 [clase válida] 3 lecturas GPS (mínimo) → HTTP 200
+
+└ PC-17 2 lecturas GPS (mínimo − 1) → 422
+  POST http://localhost:8000/api/v1/gps/area [422 Unprocessable Entity, 500B, 3ms]
+  √  Responde en menos de 5000 ms
+  √  PC-17 [clase inválida] 2 lecturas GPS (mínimo − 1) → HTTP 422
+
+└ PC-18 Latitud 90,0001 (fuera de rango) → 422
+  POST http://localhost:8000/api/v1/gps/area [422 Unprocessable Entity, 312B, 3ms]
+  √  Responde en menos de 5000 ms
+  √  PC-18 [clase inválida] Latitud 90,0001 (fuera de rango) → HTTP 422
+
+└ PC-19 Precisión negativa → 422
+  POST http://localhost:8000/api/v1/gps/area [422 Unprocessable Entity, 318B, 3ms]
+  √  Responde en menos de 5000 ms
+  √  PC-19 [clase inválida] Precisión negativa → HTTP 422
+
+└ PC-20 Transporte desconocido → 422
+  POST http://localhost:8000/api/v1/gps/area [422 Unprocessable Entity, 347B, 3ms]
+  √  Responde en menos de 5000 ms
+  √  PC-20 [clase inválida] Transporte desconocido → HTTP 422
+
+└ PC-21 Precisión máxima 0 → 422
+  POST http://localhost:8000/api/v1/gps/area [422 Unprocessable Entity, 292B, 3ms]
+  √  Responde en menos de 5000 ms
+  √  PC-21 [clase inválida] Precisión máxima 0 → HTTP 422
+
+└ PC-22 Recorrido exterior con 2 lecturas → 422
+  POST http://localhost:8000/api/v1/projects/165/surveys [422 Unprocessable Entity, 503B, 12ms]
+  √  Responde en menos de 5000 ms
+  √  PC-22 [clase inválida] Recorrido exterior con 2 lecturas → HTTP 422
+
+└ PC-23 Recorrido sin nombre → 422
+  POST http://localhost:8000/api/v1/projects/165/surveys [422 Unprocessable Entity, 302B, 7ms]
+  √  Responde en menos de 5000 ms
+  √  PC-23 [clase inválida] Recorrido sin nombre → HTTP 422
+
+└ PC-24 Tipo de cerco desconocido → 422
+  POST http://localhost:8000/api/v1/surveys/4775/fence [422 Unprocessable Entity, 315B, 7ms]
+  √  Responde en menos de 5000 ms
+  √  PC-24 [clase inválida] Tipo de cerco desconocido → HTTP 422
+
+└ PC-25 Portón en un lado que no existe → 422
+  POST http://localhost:8000/api/v1/surveys/4775/fence [422 Unprocessable Entity, 231B, 14ms]
+  √  Responde en menos de 5000 ms
+  √  PC-25 [clase inválida] Portón en un lado que no existe → HTTP 422
+
+└ PC-26 Precio negativo → 422
+  POST http://localhost:8000/api/v1/surveys/4775/fence [422 Unprocessable Entity, 317B, 5ms]
+  √  Responde en menos de 5000 ms
+  √  PC-26 [clase inválida] Precio negativo → HTTP 422
+
+└ PC-27 Recorrido inexistente → 404
+  POST http://localhost:8000/api/v1/surveys/999999/fence [404 Not Found, 180B, 9ms]
+  √  Responde en menos de 5000 ms
+  √  PC-27 [clase inválida] Recorrido inexistente → HTTP 404
+
+└ PC-28 Altura 1,79 m (límite − 0,01) → 422
+  POST http://localhost:8000/api/v1/surveys/4774/finishes [422 Unprocessable Entity, 309B, 6ms]
+  √  Responde en menos de 5000 ms
+  √  PC-28 [clase inválida] Altura 1,79 m (límite − 0,01) → HTTP 422
+
+└ PC-29 Altura 1,80 m (límite) → 200
+  POST http://localhost:8000/api/v1/surveys/4774/finishes [200 OK, 3.01kB, 8ms]
+  √  Responde en menos de 5000 ms
+  √  PC-29 [clase válida] Altura 1,80 m (límite) → HTTP 200
+
+└ PC-30 Altura 6,00 m (límite) → 200
+  POST http://localhost:8000/api/v1/surveys/4774/finishes [200 OK, 3.02kB, 11ms]
+  √  Responde en menos de 5000 ms
+  √  PC-30 [clase válida] Altura 6,00 m (límite) → HTTP 200
+
+└ PC-31 Altura 6,01 m (límite + 0,01) → 422
+  POST http://localhost:8000/api/v1/surveys/4774/finishes [422 Unprocessable Entity, 301B, 6ms]
+  √  Responde en menos de 5000 ms
+  √  PC-31 [clase inválida] Altura 6,01 m (límite + 0,01) → HTTP 422
+
+└ PC-32 Acabados en un terreno GPS → 422
+  POST http://localhost:8000/api/v1/surveys/4775/finishes [422 Unprocessable Entity, 264B, 7ms]
+  √  Responde en menos de 5000 ms
+  √  PC-32 [clase inválida] Acabados en un terreno GPS → HTTP 422
+
+└ PC-33 1 lectura de wincha (mínimo) → 200
+  PUT http://localhost:8000/api/v1/surveys/4774/references [200 OK, 718B, 15ms]
+  √  Responde en menos de 5000 ms
+  √  PC-33 [clase válida] 1 lectura de wincha (mínimo) → HTTP 200
+
+└ PC-34 5 lecturas (máximo) → 200
+  PUT http://localhost:8000/api/v1/surveys/4774/references [200 OK, 734B, 24ms]
+  √  Responde en menos de 5000 ms
+  √  PC-34 [clase válida] 5 lecturas (máximo) → HTTP 200
+
+└ PC-35 6 lecturas (máximo + 1) → 422
+  PUT http://localhost:8000/api/v1/surveys/4774/references [422 Unprocessable Entity, 388B, 7ms]
+  √  Responde en menos de 5000 ms
+  √  PC-35 [clase inválida] 6 lecturas (máximo + 1) → HTTP 422
+
+└ PC-36 Sin lecturas → 422
+  PUT http://localhost:8000/api/v1/surveys/4774/references [422 Unprocessable Entity, 366B, 8ms]
+  √  Responde en menos de 5000 ms
+  √  PC-36 [clase inválida] Sin lecturas → HTTP 422
+
+└ PC-37 Índice de muro −1 → 422
+  PUT http://localhost:8000/api/v1/surveys/4774/references [422 Unprocessable Entity, 315B, 5ms]
+  √  Responde en menos de 5000 ms
+  √  PC-37 [clase inválida] Índice de muro −1 → HTTP 422
+
+└ PC-38 Área real 0 → 422
+  PUT http://localhost:8000/api/v1/surveys/4774/references [422 Unprocessable Entity, 290B, 5ms]
+  √  Responde en menos de 5000 ms
+  √  PC-38 [clase inválida] Área real 0 → HTTP 422
+
+└ PC-39 Sin muros → 422
+  PUT http://localhost:8000/api/v1/surveys/4774/references [422 Unprocessable Entity, 351B, 7ms]
+  √  Responde en menos de 5000 ms
+  √  PC-39 [clase inválida] Sin muros → HTTP 422
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                44 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                88 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                93 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 5.1s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 15.78kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 33ms [min: 2ms, max: 290ms, s.d.: 73ms] │
+└────────────────────────────────────────────────────────────────┘
