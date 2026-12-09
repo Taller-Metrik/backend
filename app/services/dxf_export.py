@@ -2,7 +2,7 @@
 
 - Coordenadas en metros reales ($INSUNITS = 6); la escala se aplica al imprimir y se
   usa para dimensionar textos, flechas y el rótulo como se verían en el papel.
-- Capas: MUROS, COTAS, TEXTO, ROTULO.
+- Capas: MUROS, COTAS, TEXTO, ROTULO y, si se pide, CRUDO (trazo sin suavizar, para la validación OE3).
 """
 
 import io
@@ -14,6 +14,7 @@ from ezdxf import bbox
 from ezdxf.enums import TextEntityAlignment
 
 from app.services.geometry import Point, analyze
+from app.services.raw_trace import trace_metrics
 from app.services.scale import validate_scale
 
 LAYERS = {
@@ -21,6 +22,7 @@ LAYERS = {
     "COTAS": {"color": 1, "lineweight": 18},
     "TEXTO": {"color": 3, "lineweight": 18},
     "ROTULO": {"color": 5, "lineweight": 25},
+    "CRUDO": {"color": 6, "lineweight": 13},  # magenta fino: se distingue de MUROS al superponerlos
 }
 TEXT_HEIGHT_MM = 2.5  # altura de texto en el papel
 TITLE_TEXT_HEIGHT_MM = 4.0
@@ -41,8 +43,21 @@ def _paper(mm: float, denominator: int) -> float:
     return mm * denominator / 1000.0
 
 
-def build_dxf(vertices: list[Point], meta: DxfMetadata) -> str:
-    """Genera el DXF del plano y lo devuelve como texto."""
+def build_dxf(
+    vertices: list[Point],
+    meta: DxfMetadata,
+    *,
+    raw_trace: list[Point] | None = None,
+    only_raw: bool = False,
+) -> str:
+    """Genera el DXF del plano y lo devuelve como texto.
+
+    - `raw_trace`: trazo sin suavizar (ver `app.services.raw_trace`); se dibuja en la capa CRUDO con su
+      área, su perímetro y la diferencia respecto al plano suavizado.
+    - `only_raw`: dibuja solo el trazo crudo (sin MUROS ni cotas), para medirlo aparte en CAD.
+    """
+    if only_raw and raw_trace is None:
+        raise ValueError("only_raw requiere raw_trace")
     denominator = validate_scale(meta.scale_denominator)
     analysis = analyze(vertices)
     poly = analysis.vertices
@@ -67,14 +82,19 @@ def build_dxf(vertices: list[Point], meta: DxfMetadata) -> str:
     dimstyle.dxf.dimpost = "<> m"
 
     msp = doc.modelspace()
+    n = len(poly)
+
+    # Trazo crudo (antes del suavizado)
+    if raw_trace is not None:
+        msp.add_lwpolyline(raw_trace, close=True, dxfattribs={"layer": "CRUDO"})
 
     # Muros
-    msp.add_lwpolyline(poly, close=True, dxfattribs={"layer": "MUROS"})
+    if not only_raw:
+        msp.add_lwpolyline(poly, close=True, dxfattribs={"layer": "MUROS"})
 
     # Cotas alineadas por muro, desplazadas hacia afuera del ambiente
     offset = _paper(DIM_OFFSET_MM, denominator)
-    n = len(poly)
-    for i in range(n):
+    for i in range(0 if only_raw else n):
         p1, p2 = poly[i], poly[(i + 1) % n]
         # ezdxf coloca la cota a la izquierda de p1→p2 con distancia positiva.
         # En sentido antihorario el exterior está a la derecha → distancia negativa.
@@ -87,17 +107,27 @@ def build_dxf(vertices: list[Point], meta: DxfMetadata) -> str:
     # Área y perímetro en el centro del ambiente
     cx = sum(p[0] for p in poly) / n
     cy = sum(p[1] for p in poly) / n
-    for k, line in enumerate(
-        (f"Area: {analysis.area_m2:.2f} m2", f"Perimetro: {analysis.perimeter_m:.2f} m")
-    ):
+    summary: list[str] = []
+    if not only_raw:
+        summary += [f"Area: {analysis.area_m2:.2f} m2", f"Perimetro: {analysis.perimeter_m:.2f} m"]
+    if raw_trace is not None:
+        raw_area, raw_perimeter = trace_metrics(raw_trace)
+        summary += [f"Crudo: Area: {raw_area:.2f} m2", f"Crudo: Perimetro: {raw_perimeter:.2f} m"]
+        if not only_raw:
+            summary.append(
+                f"Diferencia suavizado - crudo: Area {analysis.area_m2 - raw_area:+.2f} m2, "
+                f"Perimetro {analysis.perimeter_m - raw_perimeter:+.2f} m"
+            )
+    for k, line in enumerate(summary):
         msp.add_text(line, height=text_h, dxfattribs={"layer": "TEXTO"}).set_placement(
             (cx, cy - k * text_h * 1.8), align=TextEntityAlignment.MIDDLE_CENTER
         )
 
     # Rótulo debajo del plano
-    min_x = min(p[0] for p in poly)
-    max_x = max(p[0] for p in poly)
-    min_y = min(p[1] for p in poly)
+    drawn = [*poly, *(raw_trace or [])] if not only_raw else list(raw_trace or [])
+    min_x = min(p[0] for p in drawn)
+    max_x = max(p[0] for p in drawn)
+    min_y = min(p[1] for p in drawn)
     width = max(max_x - min_x, _paper(120, denominator))
     height = _paper(28, denominator)
     top = min_y - _paper(20, denominator)

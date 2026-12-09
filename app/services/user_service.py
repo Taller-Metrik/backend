@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import create_access_token, hash_password, verify_password
+from app.core.security import create_access_token, hash_password_async, verify_password_async
 from app.models.user import User
 from app.schemas.auth import UserCreate
 
@@ -25,7 +25,7 @@ class UserService:
         user = User(
             email=payload.email.lower(),
             full_name=payload.full_name.strip(),
-            hashed_password=hash_password(payload.password),
+            hashed_password=await hash_password_async(payload.password),
         )
         self.db.add(user)
         try:
@@ -39,6 +39,10 @@ class UserService:
     async def authenticate(self, email: str, password: str) -> str | None:
         """Devuelve un token JWT si las credenciales son correctas."""
         user = await self.get_by_email(email)
-        if user is None or not user.is_active or not verify_password(password, user.hashed_password):
+        if (
+            user is None
+            or not user.is_active
+            or not await verify_password_async(password, user.hashed_password)
+        ):
             return None
         return create_access_token(user.id)

@@ -65,7 +65,9 @@ async def test_login_valido(client, registered_user, api, evidencia):
     esperado="HTTP 401",
 )
 async def test_login_invalido(client, registered_user, api, evidencia):
-    resp = await client.post(f"{api}/auth/login", data={"username": USUARIO["email"], "password": "incorrecta"})
+    resp = await client.post(
+        f"{api}/auth/login", data={"username": USUARIO["email"], "password": "incorrecta"}
+    )
     evidencia["obtenido"] = f"HTTP {resp.status_code}: {resp.json()['detail']}"
     assert resp.status_code == 401
 
@@ -82,3 +84,62 @@ async def test_me_sin_token(client, api, evidencia):
     resp = await client.get(f"{api}/auth/me")
     evidencia["obtenido"] = f"HTTP {resp.status_code}"
     assert resp.status_code == 401
+
+
+@pytest.mark.evidencia(
+    id="BI-65",
+    nombre="Inicio de sesión con cuerpo JSON",
+    requisito="RF-16",
+    objetivo="Verificar que POST /auth/login/json acepta {email, password} en JSON y entrega un token que sirve "
+    "para las rutas protegidas (igual que /auth/login con formulario).",
+    entrada=f'{{"email": "{USUARIO["email"]}", "password": "<contraseña correcta>"}}',
+    esperado="HTTP 200, token_type bearer y GET /auth/me con ese token devuelve el mismo usuario",
+)
+async def test_login_json(client, registered_user, api, evidencia):
+    resp = await client.post(
+        f"{api}/auth/login/json", json={"email": USUARIO["email"], "password": USUARIO["password"]}
+    )
+    token = resp.json().get("access_token", "")
+    me = await client.get(f"{api}/auth/me", headers={"Authorization": f"Bearer {token}"})
+    evidencia["obtenido"] = (
+        f"HTTP {resp.status_code}, token_type={resp.json().get('token_type')}, me={me.status_code}"
+    )
+    assert resp.status_code == 200
+    assert resp.json()["token_type"] == "bearer"
+    assert me.status_code == 200 and me.json()["email"] == USUARIO["email"]
+
+
+@pytest.mark.evidencia(
+    id="BI-66",
+    nombre="Inicio de sesión JSON con credenciales incorrectas",
+    requisito="RF-16, RNF-07",
+    objetivo="Verificar que /auth/login/json rechaza la contraseña incorrecta y el correo inexistente igual que "
+    "el inicio de sesión con formulario.",
+    entrada="Contraseña incorrecta; correo no registrado",
+    esperado="HTTP 401 en ambos casos, con WWW-Authenticate: Bearer",
+)
+async def test_login_json_incorrecto(client, registered_user, api, evidencia):
+    r1 = await client.post(
+        f"{api}/auth/login/json", json={"email": USUARIO["email"], "password": "otra-clave-999"}
+    )
+    r2 = await client.post(
+        f"{api}/auth/login/json", json={"email": "nadie@metrik.pe", "password": "clave-123456"}
+    )
+    evidencia["obtenido"] = f"{r1.status_code}, {r2.status_code}"
+    assert (r1.status_code, r2.status_code) == (401, 401)
+    assert r1.headers.get("www-authenticate") == "Bearer"
+
+
+@pytest.mark.evidencia(
+    id="BI-67",
+    nombre="Inicio de sesión JSON con cuerpo inválido",
+    requisito="RF-16",
+    objetivo="Verificar que /auth/login/json valida el cuerpo: correo con formato inválido o sin contraseña.",
+    entrada='{"email": "no-es-correo", "password": "x"}; {"email": "<correo válido>"}',
+    esperado="HTTP 422 en ambos casos",
+)
+async def test_login_json_invalido(client, api, evidencia):
+    r1 = await client.post(f"{api}/auth/login/json", json={"email": "no-es-correo", "password": "x"})
+    r2 = await client.post(f"{api}/auth/login/json", json={"email": USUARIO["email"]})
+    evidencia["obtenido"] = f"{r1.status_code}, {r2.status_code}"
+    assert (r1.status_code, r2.status_code) == (422, 422)

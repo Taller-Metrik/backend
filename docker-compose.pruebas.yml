@@ -1,0 +1,41 @@
+# Servidor local SOLO para pruebas (Postman/Newman, Locust): la misma imagen de producción (Dockerfile) con un
+# PostgreSQL 16 desechable. No toca la base de producción ni Cloud Run.
+#
+#   docker compose -f docker-compose.pruebas.yml up -d --build --wait   # API en http://localhost:8000/api/v1
+#   docker compose -f docker-compose.pruebas.yml down -v                # apagar y borrar los datos de prueba
+#
+# Las tablas se crean al arrancar (lifespan → Base.metadata.create_all).
+# Nombre fijo: la red queda como metrik-pruebas_default (Locust se une a ella en scripts/correr_carga.sh).
+name: metrik-pruebas
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      # Credenciales desechables de un PostgreSQL efímero, solo para pruebas (no son secretos)
+      POSTGRES_USER: metrik
+      POSTGRES_PASSWORD: metrik
+      POSTGRES_DB: metrik_pruebas
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U metrik -d metrik_pruebas"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://metrik:metrik@db:5432/metrik_pruebas
+      # Clave de prueba (como la del CI), no la de producción
+      SECRET_KEY: clave-solo-para-pruebas-de-carga-de-al-menos-32-caracteres
+      PORT: "8080"
+    ports:
+      - "8000:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/docs')"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
