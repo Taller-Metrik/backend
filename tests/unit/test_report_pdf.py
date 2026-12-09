@@ -70,21 +70,39 @@ def test_informe_interior_sin_validacion(evidencia):
 )
 def test_informe_exterior_con_incertidumbre(evidencia):
     u = {
-        "method": "stop_and_go", "area_sigma_m2": 150.0, "area_u95_m2": 300.0, "area_u95_pct": 5.0,
-        "perimeter_sigma_m": 2.0, "perimeter_u95_m": 4.0, "perimeter_u95_pct": 1.25, "k": 2.0,
-        "vertex_sigma_m": [1.2, 1.2, 1.2, 1.2], "closure_m": 1.8, "closure_consistent": True,
+        "method": "stop_and_go",
+        "area_sigma_m2": 150.0,
+        "area_u95_m2": 300.0,
+        "area_u95_pct": 5.0,
+        "perimeter_sigma_m": 2.0,
+        "perimeter_u95_m": 4.0,
+        "perimeter_u95_pct": 1.25,
+        "k": 2.0,
+        "vertex_sigma_m": [1.2, 1.2, 1.2, 1.2],
+        "closure_m": 1.8,
+        "closure_consistent": True,
     }
     latlon = [(-8.13, -79.04), (-8.13, -79.0391), (-8.1295, -79.0391), (-8.1295, -79.04)]
     datos = _data(
-        mode="exterior", odometry=None, transport="walk", scale_denominator=500,
-        vertices=[(0, 0), (100, 0), (100, 60), (0, 60)], wall_lengths_m=[100, 60, 100, 60],
-        area_m2=6000.0, perimeter_m=320.0, closure_error_m=0.0, uncertainty=u,
-        origin_latlon=(-8.13, -79.04), vertices_latlon=latlon,
+        mode="exterior",
+        odometry=None,
+        transport="walk",
+        scale_denominator=500,
+        vertices=[(0, 0), (100, 0), (100, 60), (0, 60)],
+        wall_lengths_m=[100, 60, 100, 60],
+        area_m2=6000.0,
+        perimeter_m=320.0,
+        closure_error_m=0.0,
+        uncertainty=u,
+        origin_latlon=(-8.13, -79.04),
+        vertices_latlon=latlon,
     )
     secciones = report_sections(datos)
     texto = _text(secciones)
     coords = next(s for s in secciones if s.title.startswith("6."))
-    evidencia["obtenido"] = f"área='{next(v for k, v in secciones[3].rows if k == 'Área')}', filas de coordenadas={len(coords.rows)}"
+    evidencia["obtenido"] = (
+        f"área='{next(v for k, v in secciones[3].rows if k == 'Área')}', filas de coordenadas={len(coords.rows)}"
+    )
     assert "6000,00 ± 300,00 m² (5,0 %)" in texto
     assert "esquinas fijadas" in texto
     assert "1,80 m" in texto
@@ -100,8 +118,17 @@ def test_informe_exterior_con_incertidumbre(evidencia):
     esperado="Filas MAE 0,010 m, RMSE 0,015 m, 4 muros y 'Cumple la meta (≤ 3 %)'",
 )
 def test_informe_con_validacion(evidencia):
-    val = ReportValidation(n=4, mae_m=0.010, rmse_m=0.015, bias_m=0.005, mean_rel_error_pct=0.2,
-                           max_abs_error_m=0.03, meets_target=True, target_pct=3.0, area_error_pct=None)
+    val = ReportValidation(
+        n=4,
+        mae_m=0.010,
+        rmse_m=0.015,
+        bias_m=0.005,
+        mean_rel_error_pct=0.2,
+        max_abs_error_m=0.03,
+        meets_target=True,
+        target_pct=3.0,
+        area_error_pct=None,
+    )
     texto = _text(report_sections(_data(validation=val)))
     evidencia["obtenido"] = "MAE/RMSE/meta presentes" if "0,010 m" in texto else texto[:200]
     assert "0,010 m" in texto and "0,015 m" in texto
@@ -150,10 +177,17 @@ def test_from_enu_inversa(evidencia):
     esperado="Área sin '±', PDF válido y el emoji reemplazado por '?'",
 )
 def test_informe_robusto(evidencia):
-    datos = _data(mode="exterior", odometry=None, uncertainty={"method": "continuous"}, survey_name="Terreno 🌳 & <norte>")
+    datos = _data(
+        mode="exterior",
+        odometry=None,
+        uncertainty={"method": "continuous"},
+        survey_name="Terreno 🌳 & <norte>",
+    )
     texto = _text(report_sections(datos))
     pdf = render_pdf(datos)
-    evidencia["obtenido"] = f"área sin ±: {'±' not in texto.split('Área: ')[1].splitlines()[0]}, {len(pdf)} bytes"
+    evidencia["obtenido"] = (
+        f"área sin ±: {'±' not in texto.split('Área: ')[1].splitlines()[0]}, {len(pdf)} bytes"
+    )
     assert "20,00 m²" in texto and "±" not in texto.split("Área: ")[1].splitlines()[0]
     assert pdf.startswith(b"%PDF")
     assert b"Terreno ?" in pdf
@@ -173,7 +207,9 @@ def test_coordenadas_origen_guardado(evidencia):
 
     origen, verts = coordinates([(300.0, 400.0)], {"origin_latlon": list(ORIGEN_TRUJILLO)}, None, "walk")
     esperado = from_enu((300.0, 400.0), ORIGEN_TRUJILLO)
-    sin_coords = coordinates([(0.0, 0.0)] * 7, {"method": "stop_and_go"}, simulate_stop_and_go(TERRENO_100x60, seed=5), "walk")
+    sin_coords = coordinates(
+        [(0.0, 0.0)] * 7, {"method": "stop_and_go"}, simulate_stop_and_go(TERRENO_100x60, seed=5), "walk"
+    )
     evidencia["obtenido"] = f"origen={origen}, vértice={verts[0]}, recorrido no coincidente → {sin_coords}"
     assert origen == ORIGEN_TRUJILLO
     assert verts[0] == pytest.approx(esperado)
@@ -198,7 +234,15 @@ def _angulos_de_lados(puntos):
 
 def _area(puntos):
     n = len(puntos)
-    return abs(sum(puntos[i][0] * puntos[(i + 1) % n][1] - puntos[(i + 1) % n][0] * puntos[i][1] for i in range(n))) / 2
+    return (
+        abs(
+            sum(
+                puntos[i][0] * puntos[(i + 1) % n][1] - puntos[(i + 1) % n][0] * puntos[i][1]
+                for i in range(n)
+            )
+        )
+        / 2
+    )
 
 
 @pytest.mark.evidencia(
@@ -222,8 +266,12 @@ def test_plano_derecho(evidencia):
         assert max(_angulos_de_lados(derecho)) < 0.01
         assert _area(derecho) == pytest.approx(_area(poly))
         largos = [math.dist(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]
-        assert [math.dist(derecho[i], derecho[(i + 1) % len(derecho)]) for i in range(len(derecho))] == pytest.approx(largos)
-    evidencia["obtenido"] = f"desviación máxima de los lados: sala={resultados[0]:.4f}°, L={resultados[1]:.4f}°"
+        assert [
+            math.dist(derecho[i], derecho[(i + 1) % len(derecho)]) for i in range(len(derecho))
+        ] == pytest.approx(largos)
+    evidencia["obtenido"] = (
+        f"desviación máxima de los lados: sala={resultados[0]:.4f}°, L={resultados[1]:.4f}°"
+    )
 
 
 @pytest.mark.evidencia(
@@ -241,7 +289,9 @@ def test_dibujo_usa_plano_derecho(evidencia):
     from app.services.report_pdf import _plan_drawing, upright
 
     cuadrado = [(0.0, 0.0), (4.0, 0.0), (4.0, 4.0), (0.0, 4.0)]
-    assert upright(cuadrado) == pytest.approx(cuadrado, abs=1e-9)
+    assert [c for v in upright(cuadrado) for c in v] == pytest.approx(
+        [c for v in cuadrado for c in v], abs=1e-9
+    )
     sala = _girar([(0, 0), (5, 0), (5, 4), (0, 4)], 20)
     dibujo = _plan_drawing(sala, [5, 4, 5, 4])
     poligono = next(c for c in dibujo.contents if isinstance(c, Polygon))
