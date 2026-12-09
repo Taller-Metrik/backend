@@ -178,3 +178,74 @@ def test_coordenadas_origen_guardado(evidencia):
     assert origen == ORIGEN_TRUJILLO
     assert verts[0] == pytest.approx(esperado)
     assert sin_coords == (None, None)
+
+
+def _girar(puntos, grados):
+    a = math.radians(grados)
+    return [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in puntos]
+
+
+def _angulos_de_lados(puntos):
+    """Ángulo de cada lado respecto del eje x, módulo 90° (0 = horizontal o vertical)."""
+    n = len(puntos)
+    out = []
+    for i in range(n):
+        (x1, y1), (x2, y2) = puntos[i], puntos[(i + 1) % n]
+        ang = math.degrees(math.atan2(y2 - y1, x2 - x1)) % 90
+        out.append(min(ang, 90 - ang))
+    return out
+
+
+def _area(puntos):
+    n = len(puntos)
+    return abs(sum(puntos[i][0] * puntos[(i + 1) % n][1] - puntos[(i + 1) % n][0] * puntos[i][1] for i in range(n))) / 2
+
+
+@pytest.mark.evidencia(
+    id="BU-140",
+    nombre="El plano del informe sale derecho aunque el recorrido esté girado",
+    requisito="RF-28 (informe técnico legible)",
+    objetivo="Verificar que el esquema del informe gira el plano según su orientación dominante: sus muros quedan "
+    "horizontales y verticales, sin cambiar largos ni área.",
+    entrada="Sala de 5 × 4 m recorrida girada 20°; ambiente en L de 6 × 5 m girado −35°",
+    esperado="todos los lados a 0° o 90° (± 0,01°), mismos largos de lados y misma área",
+)
+def test_plano_derecho(evidencia):
+    from app.services.report_pdf import upright
+
+    sala = _girar([(0, 0), (5, 0), (5, 4), (0, 4)], 20)
+    ele = _girar([(0, 0), (6, 0), (6, 3), (3, 3), (3, 5), (0, 5)], -35)
+    resultados = []
+    for poly in (sala, ele):
+        derecho = upright(poly)
+        resultados.append(max(_angulos_de_lados(derecho)))
+        assert max(_angulos_de_lados(derecho)) < 0.01
+        assert _area(derecho) == pytest.approx(_area(poly))
+        largos = [math.dist(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]
+        assert [math.dist(derecho[i], derecho[(i + 1) % len(derecho)]) for i in range(len(derecho))] == pytest.approx(largos)
+    evidencia["obtenido"] = f"desviación máxima de los lados: sala={resultados[0]:.4f}°, L={resultados[1]:.4f}°"
+
+
+@pytest.mark.evidencia(
+    id="BU-141",
+    nombre="Un plano ya derecho no se gira y el dibujo del informe usa el plano derecho",
+    requisito="RF-28",
+    objetivo="Verificar que un plano alineado a los ejes queda igual y que el polígono dibujado en el PDF tiene "
+    "sus lados horizontales y verticales aunque el recorrido venga girado.",
+    entrada="Cuadrado de 4 m alineado a los ejes; sala de 5 × 4 m girada 20° dibujada con _plan_drawing",
+    esperado="cuadrado sin cambios (± 1e-9 m); polígono del dibujo con lados a 0° o 90°",
+)
+def test_dibujo_usa_plano_derecho(evidencia):
+    from reportlab.graphics.shapes import Polygon
+
+    from app.services.report_pdf import _plan_drawing, upright
+
+    cuadrado = [(0.0, 0.0), (4.0, 0.0), (4.0, 4.0), (0.0, 4.0)]
+    assert upright(cuadrado) == pytest.approx(cuadrado, abs=1e-9)
+    sala = _girar([(0, 0), (5, 0), (5, 4), (0, 4)], 20)
+    dibujo = _plan_drawing(sala, [5, 4, 5, 4])
+    poligono = next(c for c in dibujo.contents if isinstance(c, Polygon))
+    pts = list(zip(poligono.points[::2], poligono.points[1::2], strict=True))
+    desvio = max(_angulos_de_lados(pts))
+    evidencia["obtenido"] = f"cuadrado sin cambios; desviación máxima en el dibujo: {desvio:.4f}°"
+    assert desvio < 0.01
