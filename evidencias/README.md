@@ -23,9 +23,10 @@ Los JSON de pytest y Locust se derivan de sus reportes originales (`junit.xml`, 
 ## Resultados
 
 ### pytest (216 pruebas por corrida)
-Resultado sin maquillar: **ninguna de las 5 corridas salió limpia**; cada una tuvo 1 falla o error y la prueba que
-falla cambia entre corridas (4 pruebas de integración inestables). En `test_informe_ambiente_validado` el fallo es un
-`401 Credenciales inválidas` en el registro o login; en las otras 3 aún no se revisó el log. Causa en investigación.
+Resultado sin maquillar: **ninguna de las 5 corridas salió limpia**; cada una tuvo 1 falla o error y la prueba que falla
+cambia entre corridas (4 pruebas de integración). Las 5 fallas son el mismo `401 Credenciales inválidas` en la primera
+petición autenticada tras un login correcto (token con `iat` posterior a la hora de verificación, probablemente un salto
+del reloj de la VM de Docker). Diagnóstico completo y mecanismo reproducido en [`docs/PRUEBAS.md`](../docs/PRUEBAS.md#corridas-conjuntas-unitarias--integración--funcionales-postgresql-16).
 
 ### Resumen de 5 corridas
 
