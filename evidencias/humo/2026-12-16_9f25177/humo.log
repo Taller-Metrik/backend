@@ -1,0 +1,13 @@
+prueba de humo · 2026-12-16T00:13:29-05:00
+commit del repo: 9f25177 · python 3.12.10 · Windows-11-10.0.26300-SP0
+servidor: https://metrik-api-6loikcfm6a-uk.a.run.app · rondas: 3 · timeout: 60 s
+
+2026-12-16T00:13:29-05:00  ronda 1  GET /health          → HTTP 200  0.883 s  [primera petición]
+2026-12-16T00:13:30-05:00  ronda 1  GET /api/v1/ml/info  → HTTP 200  0.468 s
+2026-12-16T00:13:30-05:00  ronda 2  GET /health          → HTTP 200  0.469 s
+2026-12-16T00:13:31-05:00  ronda 2  GET /api/v1/ml/info  → HTTP 200  0.310 s
+2026-12-16T00:13:31-05:00  ronda 3  GET /health          → HTTP 200  0.476 s
+2026-12-16T00:13:31-05:00  ronda 3  GET /api/v1/ml/info  → HTTP 200  0.312 s
+
+Nota: la primera petición tardó 0.883 s (mediana del resto 0.468 s): no se observó arranque en frío con el criterio (> 2 s y ≥ 3× la mediana).
+Resultado: 6/6 respuestas HTTP 200 · tiempo mín/mediana/máx: 0.310/0.469/0.883 s · OK

@@ -1,0 +1,72 @@
+{
+  "servidor": "https://metrik-api-6loikcfm6a-uk.a.run.app",
+  "posible_arranque_en_frio": false,
+  "peticiones": [
+    {
+      "fecha": "2026-12-16T00:13:29-05:00",
+      "url": "https://metrik-api-6loikcfm6a-uk.a.run.app/health",
+      "codigo": 200,
+      "tiempo_s": 0.883,
+      "cuerpo": "{\"status\":\"ok\",\"version\":\"0.1.0\"}",
+      "error": null,
+      "ronda": 1,
+      "ruta": "/health",
+      "primera": true
+    },
+    {
+      "fecha": "2026-12-16T00:13:30-05:00",
+      "url": "https://metrik-api-6loikcfm6a-uk.a.run.app/api/v1/ml/info",
+      "codigo": 200,
+      "tiempo_s": 0.468,
+      "cuerpo": "{\"corrector_muros\":{\"tarea\":\"regresión\",\"objetivo\":\"error_m (longitud corregida = medida − error predicho)\",\"modelo_elegido\":\"Random Forest\",\"variables\":[\"measured_length_m\",\"wall_index\",\"cumulative_d",
+      "error": null,
+      "ronda": 1,
+      "ruta": "/api/v1/ml/info",
+      "primera": false
+    },
+    {
+      "fecha": "2026-12-16T00:13:30-05:00",
+      "url": "https://metrik-api-6loikcfm6a-uk.a.run.app/health",
+      "codigo": 200,
+      "tiempo_s": 0.469,
+      "cuerpo": "{\"status\":\"ok\",\"version\":\"0.1.0\"}",
+      "error": null,
+      "ronda": 2,
+      "ruta": "/health",
+      "primera": false
+    },
+    {
+      "fecha": "2026-12-16T00:13:31-05:00",
+      "url": "https://metrik-api-6loikcfm6a-uk.a.run.app/api/v1/ml/info",
+      "codigo": 200,
+      "tiempo_s": 0.31,
+      "cuerpo": "{\"corrector_muros\":{\"tarea\":\"regresión\",\"objetivo\":\"error_m (longitud corregida = medida − error predicho)\",\"modelo_elegido\":\"Random Forest\",\"variables\":[\"measured_length_m\",\"wall_index\",\"cumulative_d",
+      "error": null,
+      "ronda": 2,
+      "ruta": "/api/v1/ml/info",
+      "primera": false
+    },
+    {
+      "fecha": "2026-12-16T00:13:31-05:00",
+      "url": "https://metrik-api-6loikcfm6a-uk.a.run.app/health",
+      "codigo": 200,
+      "tiempo_s": 0.476,
+      "cuerpo": "{\"status\":\"ok\",\"version\":\"0.1.0\"}",
+      "error": null,
+      "ronda": 3,
+      "ruta": "/health",
+      "primera": false
+    },
+    {
+      "fecha": "2026-12-16T00:13:31-05:00",
+      "url": "https://metrik-api-6loikcfm6a-uk.a.run.app/api/v1/ml/info",
+      "codigo": 200,
+      "tiempo_s": 0.312,
+      "cuerpo": "{\"corrector_muros\":{\"tarea\":\"regresión\",\"objetivo\":\"error_m (longitud corregida = medida − error predicho)\",\"modelo_elegido\":\"Random Forest\",\"variables\":[\"measured_length_m\",\"wall_index\",\"cumulative_d",
+      "error": null,
+      "ronda": 3,
+      "ruta": "/api/v1/ml/info",
+      "primera": false
+    }
+  ]
+}
