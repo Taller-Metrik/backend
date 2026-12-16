@@ -1,10 +1,14 @@
 """Pruebas unitarias de seguridad: hash de contraseñas y tokens JWT."""
 
 import time
+from datetime import UTC, datetime, timedelta
 
+import jwt
 import pytest
 
+from app.core.config import settings
 from app.core.security import (
+    TOKEN_CLOCK_LEEWAY_S,
     InvalidTokenError,
     create_access_token,
     decode_access_token,
@@ -153,3 +157,37 @@ async def test_verificar_no_bloquea_el_bucle(evidencia):
     assert oks == [True] * 4
     assert (mala, dañado) == (False, False)
     assert hueco < 0.100
+
+
+def _token_con_iat_adelantado(segundos: int) -> str:
+    ahora = datetime.now(UTC)
+    payload = {"sub": "7", "iat": ahora + timedelta(seconds=segundos), "exp": ahora + timedelta(minutes=5)}
+    return jwt.encode(payload, settings.secret_key, algorithm=settings.jwt_algorithm)
+
+
+@pytest.mark.evidencia(
+    id="BU-142",
+    nombre="Token con la hora de emisión ligeramente adelantada es válido",
+    requisito="RNF-07",
+    objetivo="Un salto del reloj hacia atrás entre emitir y verificar el token no debe dar 401 (causa de las pruebas inestables).",
+    entrada=f"Token con iat adelantado 3 s (tolerancia = {TOKEN_CLOCK_LEEWAY_S} s)",
+    esperado="decode_access_token devuelve el sujeto '7'",
+)
+def test_token_con_iat_adelantado_dentro_de_tolerancia(evidencia):
+    sujeto = decode_access_token(_token_con_iat_adelantado(3))
+    evidencia["obtenido"] = f"sujeto={sujeto}"
+    assert sujeto == "7"
+
+
+@pytest.mark.evidencia(
+    id="BU-143",
+    nombre="Token con la hora de emisión muy adelantada se rechaza",
+    requisito="RNF-07",
+    objetivo="La tolerancia es limitada: un token emitido en el futuro lejano sigue siendo inválido.",
+    entrada=f"Token con iat adelantado {TOKEN_CLOCK_LEEWAY_S + 60} s",
+    esperado="InvalidTokenError",
+)
+def test_token_con_iat_muy_adelantado_se_rechaza(evidencia):
+    with pytest.raises(InvalidTokenError) as exc:
+        decode_access_token(_token_con_iat_adelantado(TOKEN_CLOCK_LEEWAY_S + 60))
+    evidencia["obtenido"] = f"InvalidTokenError: {exc.value}"

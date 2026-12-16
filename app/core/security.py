@@ -9,6 +9,11 @@ from anyio import to_thread
 from app.core.config import settings
 
 
+# Tolerancia (s) entre el reloj que emite el token y el que lo verifica. Sin ella, un reloj que retrocede
+# unos instantes (p. ej. la VM de Docker Desktop) hace que PyJWT rechace por "iat" un token recién emitido.
+TOKEN_CLOCK_LEEWAY_S = 10
+
+
 class InvalidTokenError(Exception):
     """El token es inválido, expiró o no tiene sujeto."""
 
@@ -45,7 +50,9 @@ def create_access_token(subject: str | int, expires_minutes: int | None = None) 
 def decode_access_token(token: str) -> str:
     """Devuelve el sujeto (id de usuario) del token o lanza InvalidTokenError."""
     try:
-        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])
+        payload = jwt.decode(
+            token, settings.secret_key, algorithms=[settings.jwt_algorithm], leeway=TOKEN_CLOCK_LEEWAY_S
+        )
     except jwt.PyJWTError as exc:
         raise InvalidTokenError(str(exc)) from exc
     subject = payload.get("sub")
