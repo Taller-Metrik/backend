@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences
+POST,projects/{id}/surveys [POST interior],CatchResponseError('HTTP 401'),6
+GET,projects [GET],HTTPError('401 Client Error: Unauthorized for url: projects [GET]'),3

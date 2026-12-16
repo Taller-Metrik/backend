@@ -40,6 +40,7 @@ capas y unidades.
 | Archivo | Pruebas | Qué cubre (docstring del módulo) |
 | --- | --- | --- |
 | [`test_app_routes.py`](test_app_routes.py) | 1 | Pruebas del registro de routers de la API. |
+| [`test_caja_blanca.py`](test_caja_blanca.py) | 23 | Pruebas unitarias de caja blanca (BB-01 a BB-23): ramas sin cubrir en escala, suavizado, GPS y DXF; ver [`evidencias/caja-blanca`](../../evidencias/caja-blanca/README.md). |
 | [`test_config.py`](test_config.py) | 1 | Pruebas unitarias de la configuración de la base de datos. |
 | [`test_dxf_export.py`](test_dxf_export.py) | 6 | Pruebas unitarias de la exportación DXF (RF-04, RF-12). |
 | [`test_dxf_import.py`](test_dxf_import.py) | 7 | Pruebas unitarias de la importación de planos DXF de LibreCAD/AutoCAD (RF-11, observación del profesor). |
@@ -62,7 +63,7 @@ capas y unidades.
 | [`test_smoothing.py`](test_smoothing.py) | 9 | Pruebas unitarias del suavizado de trazos (RF-02, RF-05). |
 | [`test_survey_processing.py`](test_survey_processing.py) | 5 | Pruebas unitarias del procesamiento de recorridos (sin base de datos). |
 | [`test_validation.py`](test_validation.py) | 6 | Pruebas unitarias del cálculo del margen de error (RF-13, RF-14). |
-| **Total** | **139** |  |
+| **Total** | **162** |  |
 <!-- /AUTO-GENERATED:codigo -->
 
 ## 4. Salidas

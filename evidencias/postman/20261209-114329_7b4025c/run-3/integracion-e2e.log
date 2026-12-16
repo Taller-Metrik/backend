@@ -1,0 +1,242 @@
+newman
+
+MetriK API — pruebas
+
+□ 00 Preparación
+└ Registrar usuario de prueba
+  POST http://localhost:8000/api/v1/auth/register [201 Created, 317B, 442ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+
+└ Iniciar sesión
+  POST http://localhost:8000/api/v1/auth/login/json [200 OK, 324B, 405ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Entrega un token bearer
+
+└ Crear proyecto
+  POST http://localhost:8000/api/v1/projects [201 Created, 274B, 16ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+
+└ Guardar recorrido interior (5 × 4 m)
+  POST http://localhost:8000/api/v1/projects/9/surveys [201 Created, 746B, 22ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+  √  Área ≈ 20 m² (± 1,5)
+  √  Plano de 4 muros
+
+└ Guardar recorrido exterior GPS (40 × 25 m)
+  POST http://localhost:8000/api/v1/projects/9/surveys [201 Created, 1.23kB, 22ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+  √  Área ≈ 1000 m² (± 10 %)
+  √  Trae incertidumbre U95
+
+□ 01 Integración
+└ PI-01 Usuario de la sesión
+  GET http://localhost:8000/api/v1/auth/me [200 OK, 312B, 9ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Es el usuario registrado
+
+└ PI-02 Sin token no hay acceso
+  GET http://localhost:8000/api/v1/projects [401 Unauthorized, 205B, 7ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 401
+
+└ PI-03 Contraseña incorrecta
+  POST http://localhost:8000/api/v1/auth/login/json [401 Unauthorized, 220B, 409ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 401
+
+└ PI-04 Listar proyectos
+  GET http://localhost:8000/api/v1/projects [200 OK, 271B, 12ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Incluye el proyecto creado
+
+└ PI-05 Recorridos del proyecto
+  GET http://localhost:8000/api/v1/projects/9/surveys [200 OK, 553B, 11ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Dos recorridos
+
+└ PI-06 Detalle del recorrido interior
+  GET http://localhost:8000/api/v1/surveys/10 [200 OK, 741B, 15ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Tiene vértices
+
+└ PI-07 Renombrar recorrido
+  PATCH http://localhost:8000/api/v1/surveys/10 [200 OK, 752B, 18ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Nombre nuevo
+
+└ PI-08 Exportar DXF suavizado
+  GET http://localhost:8000/api/v1/surveys/10/export/dxf [200 OK, 47.22kB, 51ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Tipo application/dxf
+  √  Muros dibujados y sin trazo crudo
+
+└ PI-09 Exportar DXF sin suavizar (crudo)
+  GET http://localhost:8000/api/v1/surveys/10/export/dxf?etapa=crudo [200 OK, 46.77kB, 49ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Trae el trazo crudo
+  √  Archivo _crudo.dxf
+
+└ PI-10 Exportar DXF comparativo
+  GET http://localhost:8000/api/v1/surveys/10/export/dxf?etapa=comparar [200 OK, 55.97kB, 124ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  MUROS, CRUDO y Diferencia
+
+└ PI-11 Informe técnico PDF
+  GET http://localhost:8000/api/v1/surveys/10/report.pdf [200 OK, 10.01kB, 36ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Es un PDF
+
+└ PI-12 Analizar polígono en L
+  POST http://localhost:8000/api/v1/geometry/analyze [200 OK, 485B, 5ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Área 24 m²
+  √  Perímetro 22 m
+
+└ PI-13 Suavizar trazo
+  POST http://localhost:8000/api/v1/geometry/smooth [200 OK, 898B, 13ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  4 vértices
+
+└ PI-14 Distancia entre dos puntos
+  POST http://localhost:8000/api/v1/geometry/distance [200 OK, 198B, 6ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  50 m
+
+└ PI-15 Área GPS
+  POST http://localhost:8000/api/v1/gps/area [200 OK, 1.29kB, 6ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  ≈ 1000 m² (± 10 %)
+
+└ PI-16 Cerco de alambre
+  POST http://localhost:8000/api/v1/surveys/11/fence [200 OK, 2.88kB, 12ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Con partidas
+
+└ PI-17 Metrado de acabados
+  POST http://localhost:8000/api/v1/surveys/10/finishes [200 OK, 3kB, 14ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+└ PI-18 Catálogo de precios
+  GET http://localhost:8000/api/v1/prices [200 OK, 3.52kB, 10ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Es una lista
+
+└ PI-19 Medidas de wincha
+  PUT http://localhost:8000/api/v1/surveys/10/references [200 OK, 1.4kB, 54ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+└ PI-20 Margen de error del recorrido
+  GET http://localhost:8000/api/v1/surveys/10/validation [200 OK, 1.4kB, 14ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+└ PI-21 Plano de vivienda
+  POST http://localhost:8000/api/v1/projects/9/floor-plan [200 OK, 385B, 13ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+□ 03 Extremo a extremo
+└ PE-01 Registrarse
+  POST http://localhost:8000/api/v1/auth/register [201 Created, 309B, 415ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+
+└ PE-02 Iniciar sesión
+  POST http://localhost:8000/api/v1/auth/login/json [200 OK, 324B, 399ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+└ PE-03 Crear proyecto
+  POST http://localhost:8000/api/v1/projects [201 Created, 233B, 14ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+
+└ PE-04 Medir la sala (recorrido interior)
+  POST http://localhost:8000/api/v1/projects/10/surveys [201 Created, 743B, 23ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 201
+  √  Área ≈ 20 m²
+
+└ PE-05 Descargar DXF comparativo
+  GET http://localhost:8000/api/v1/surveys/12/export/dxf?etapa=comparar [200 OK, 55.92kB, 65ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Capa CRUDO
+
+└ PE-06 Cargar medidas de wincha
+  PUT http://localhost:8000/api/v1/surveys/12/references [200 OK, 1.36kB, 22ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+└ PE-07 Ver el margen de error
+  GET http://localhost:8000/api/v1/surveys/12/validation [200 OK, 1.36kB, 13ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+└ PE-08 Metrado de acabados
+  POST http://localhost:8000/api/v1/surveys/12/finishes [200 OK, 3.01kB, 13ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+
+└ PE-09 Informe técnico PDF
+  GET http://localhost:8000/api/v1/surveys/12/report.pdf [200 OK, 11.32kB, 31ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 200
+  √  Es un PDF
+
+└ PE-10 Borrar el proyecto
+  DELETE http://localhost:8000/api/v1/projects/10 [204 No Content, 95B, 12ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 204
+
+└ PE-11 El proyecto ya no existe
+  GET http://localhost:8000/api/v1/projects/10 [404 Not Found, 180B, 9ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 404
+
+└ PE-12 Otro usuario no ve el recorrido borrado
+  GET http://localhost:8000/api/v1/surveys/12 [404 Not Found, 180B, 8ms]
+  √  Responde en menos de 5000 ms
+  √  HTTP 404
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                38 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                76 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │               102 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 6.1s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 250.5kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 74ms [min: 5ms, max: 442ms, s.d.: 134ms] │
+└─────────────────────────────────────────────────────────────────┘

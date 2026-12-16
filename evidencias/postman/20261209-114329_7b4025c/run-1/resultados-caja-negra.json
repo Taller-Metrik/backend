@@ -1,0 +1,661 @@
+{
+  "fuente": "junit-caja-negra.xml",
+  "total": 93,
+  "aprobada": 93,
+  "fallida": 0,
+  "error": 0,
+  "omitida": 0,
+  "pruebas": [
+    {
+      "clase": "00PreparacionRegistrarUsuarioDePrueba",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.496,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionRegistrarUsuarioDePrueba",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.496,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionIniciarSesion",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.412,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionIniciarSesion",
+      "prueba": "HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.412,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionIniciarSesion",
+      "prueba": "Entrega un token bearer",
+      "resultado": "aprobada",
+      "tiempo_s": 0.412,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionCrearProyecto",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionCrearProyecto",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.025,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.025,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "Área ≈ 20 m² (± 1,5)",
+      "resultado": "aprobada",
+      "tiempo_s": 0.025,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoInterior54M",
+      "prueba": "Plano de 4 muros",
+      "resultado": "aprobada",
+      "tiempo_s": 0.025,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.023,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.023,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "Área ≈ 1000 m² (± 10 %)",
+      "resultado": "aprobada",
+      "tiempo_s": 0.023,
+      "mensaje": null
+    },
+    {
+      "clase": "00PreparacionGuardarRecorridoExteriorGps4025M",
+      "prueba": "Trae incertidumbre U95",
+      "resultado": "aprobada",
+      "tiempo_s": 0.023,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc01ContrasenaDe7Limite1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc01ContrasenaDe7Limite1422",
+      "prueba": "PC-01 [clase inválida] Contraseña de 7 (límite − 1) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc02ContrasenaDe8Limite201",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.49,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc02ContrasenaDe8Limite201",
+      "prueba": "PC-02 [clase válida] Contraseña de 8 (límite) → HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.49,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc03ContrasenaDe72Limite201",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.404,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc03ContrasenaDe72Limite201",
+      "prueba": "PC-03 [clase válida] Contraseña de 72 (límite) → HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.404,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc04ContrasenaDe73Limite1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc04ContrasenaDe73Limite1422",
+      "prueba": "PC-04 [clase inválida] Contraseña de 73 (límite + 1) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc05CorreoConFormatoInvalido422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc05CorreoConFormatoInvalido422",
+      "prueba": "PC-05 [clase inválida] Correo con formato inválido → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc06CorreoYaRegistrado409",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.406,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc06CorreoYaRegistrado409",
+      "prueba": "PC-06 [clase inválida] Correo ya registrado → HTTP 409",
+      "resultado": "aprobada",
+      "tiempo_s": 0.406,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc07NombreDeProyectoVacioLimite1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.007,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc07NombreDeProyectoVacioLimite1422",
+      "prueba": "PC-07 [clase inválida] Nombre de proyecto vacío (límite − 1) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.007,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc08NombreDe120CaracteresLimite201",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc08NombreDe120CaracteresLimite201",
+      "prueba": "PC-08 [clase válida] Nombre de 120 caracteres (límite) → HTTP 201",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc09NombreDe121CaracteresLimite1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc09NombreDe121CaracteresLimite1422",
+      "prueba": "PC-09 [clase inválida] Nombre de 121 caracteres (límite + 1) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc103VerticesMinimo200",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc103VerticesMinimo200",
+      "prueba": "PC-10 [clase válida] 3 vértices (mínimo) → HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc112VerticesMinimo1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc112VerticesMinimo1422",
+      "prueba": "PC-11 [clase inválida] 2 vértices (mínimo − 1) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc12VerticesDeTipoTexto422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.006,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc12VerticesDeTipoTexto422",
+      "prueba": "PC-12 [clase inválida] Vértices de tipo texto → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.006,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc13CuerpoSinVertices422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc13CuerpoSinVertices422",
+      "prueba": "PC-13 [clase inválida] Cuerpo sin vértices → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc14EscalaNormalizada150200",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc14EscalaNormalizada150200",
+      "prueba": "PC-14 [clase válida] Escala normalizada 1:50 → HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc15EscalaNoNormalizada133422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc15EscalaNoNormalizada133422",
+      "prueba": "PC-15 [clase inválida] Escala no normalizada 1:33 → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc163LecturasGpsMinimo200",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc163LecturasGpsMinimo200",
+      "prueba": "PC-16 [clase válida] 3 lecturas GPS (mínimo) → HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc172LecturasGpsMinimo1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc172LecturasGpsMinimo1422",
+      "prueba": "PC-17 [clase inválida] 2 lecturas GPS (mínimo − 1) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc18Latitud900001FueraDeRango422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc18Latitud900001FueraDeRango422",
+      "prueba": "PC-18 [clase inválida] Latitud 90,0001 (fuera de rango) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc19PrecisionNegativa422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc19PrecisionNegativa422",
+      "prueba": "PC-19 [clase inválida] Precisión negativa → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc20TransporteDesconocido422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc20TransporteDesconocido422",
+      "prueba": "PC-20 [clase inválida] Transporte desconocido → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc21PrecisionMaxima0422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc21PrecisionMaxima0422",
+      "prueba": "PC-21 [clase inválida] Precisión máxima 0 → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc22RecorridoExteriorCon2Lecturas422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc22RecorridoExteriorCon2Lecturas422",
+      "prueba": "PC-22 [clase inválida] Recorrido exterior con 2 lecturas → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc23RecorridoSinNombre422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc23RecorridoSinNombre422",
+      "prueba": "PC-23 [clase inválida] Recorrido sin nombre → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc24TipoDeCercoDesconocido422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc24TipoDeCercoDesconocido422",
+      "prueba": "PC-24 [clase inválida] Tipo de cerco desconocido → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc25PortonEnUnLadoQueNoExiste422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc25PortonEnUnLadoQueNoExiste422",
+      "prueba": "PC-25 [clase inválida] Portón en un lado que no existe → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc26PrecioNegativo422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc26PrecioNegativo422",
+      "prueba": "PC-26 [clase inválida] Precio negativo → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc27RecorridoInexistente404",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc27RecorridoInexistente404",
+      "prueba": "PC-27 [clase inválida] Recorrido inexistente → HTTP 404",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc28Altura179MLimite001422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc28Altura179MLimite001422",
+      "prueba": "PC-28 [clase inválida] Altura 1,79 m (límite − 0,01) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc29Altura180MLimite200",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc29Altura180MLimite200",
+      "prueba": "PC-29 [clase válida] Altura 1,80 m (límite) → HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc30Altura600MLimite200",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc30Altura600MLimite200",
+      "prueba": "PC-30 [clase válida] Altura 6,00 m (límite) → HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc31Altura601MLimite001422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc31Altura601MLimite001422",
+      "prueba": "PC-31 [clase inválida] Altura 6,01 m (límite + 0,01) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc32AcabadosEnUnTerrenoGps422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc32AcabadosEnUnTerrenoGps422",
+      "prueba": "PC-32 [clase inválida] Acabados en un terreno GPS → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.015,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc331LecturaDeWinchaMinimo200",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.03,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc331LecturaDeWinchaMinimo200",
+      "prueba": "PC-33 [clase válida] 1 lectura de wincha (mínimo) → HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.03,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc345LecturasMaximo200",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.029,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc345LecturasMaximo200",
+      "prueba": "PC-34 [clase válida] 5 lecturas (máximo) → HTTP 200",
+      "resultado": "aprobada",
+      "tiempo_s": 0.029,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc356LecturasMaximo1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc356LecturasMaximo1422",
+      "prueba": "PC-35 [clase inválida] 6 lecturas (máximo + 1) → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc36SinLecturas422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc36SinLecturas422",
+      "prueba": "PC-36 [clase inválida] Sin lecturas → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc37IndiceDeMuro1422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.007,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc37IndiceDeMuro1422",
+      "prueba": "PC-37 [clase inválida] Índice de muro −1 → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.007,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc38AreaReal0422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc38AreaReal0422",
+      "prueba": "PC-38 [clase inválida] Área real 0 → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc39SinMuros422",
+      "prueba": "Responde en menos de 5000 ms",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "02CajaNegraPc39SinMuros422",
+      "prueba": "PC-39 [clase inválida] Sin muros → HTTP 422",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    }
+  ]
+}

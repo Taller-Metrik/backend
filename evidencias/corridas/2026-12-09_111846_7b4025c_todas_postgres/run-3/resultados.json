@@ -1,0 +1,1522 @@
+{
+  "fuente": "junit.xml",
+  "total": 216,
+  "aprobada": 215,
+  "fallida": 0,
+  "error": 1,
+  "omitida": 0,
+  "pruebas": [
+    {
+      "clase": "tests.functional.test_flujo_dxf",
+      "prueba": "test_recorrido_a_cad",
+      "resultado": "aprobada",
+      "tiempo_s": 15.399,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_exterior",
+      "prueba": "test_medicion_exterior_completa",
+      "resultado": "aprobada",
+      "tiempo_s": 2.001,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_exterior",
+      "prueba": "test_esquinas_fijadas_reducen_incertidumbre",
+      "resultado": "aprobada",
+      "tiempo_s": 2.369,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_ml",
+      "prueba": "test_ml_reduce_error",
+      "resultado": "aprobada",
+      "tiempo_s": 6.109,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_plano",
+      "prueba": "test_recorrido_a_plano_escala",
+      "resultado": "aprobada",
+      "tiempo_s": 0.789,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_plano",
+      "prueba": "test_medicion_plano_importado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.893,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_recorrido",
+      "prueba": "test_levantamiento_interior",
+      "resultado": "aprobada",
+      "tiempo_s": 1.671,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_usuario",
+      "prueba": "test_flujo_cuenta_completo",
+      "resultado": "aprobada",
+      "tiempo_s": 1.747,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_validacion",
+      "prueba": "test_margen_de_error_proyecto",
+      "resultado": "aprobada",
+      "tiempo_s": 1.682,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.functional.test_flujo_validacion_experimental",
+      "prueba": "test_validacion_experimental",
+      "resultado": "aprobada",
+      "tiempo_s": 17.376,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_registro_persiste",
+      "resultado": "aprobada",
+      "tiempo_s": 0.769,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_registro_duplicado",
+      "resultado": "aprobada",
+      "tiempo_s": 1.203,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_login_valido",
+      "resultado": "aprobada",
+      "tiempo_s": 1.219,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_login_invalido",
+      "resultado": "aprobada",
+      "tiempo_s": 1.237,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_me_sin_token",
+      "resultado": "aprobada",
+      "tiempo_s": 0.282,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_login_json",
+      "resultado": "aprobada",
+      "tiempo_s": 1.228,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_login_json_incorrecto",
+      "resultado": "aprobada",
+      "tiempo_s": 1.206,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_auth_api",
+      "prueba": "test_login_json_invalido",
+      "resultado": "aprobada",
+      "tiempo_s": 0.315,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_api",
+      "prueba": "test_descarga_dxf",
+      "resultado": "aprobada",
+      "tiempo_s": 1.661,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_api",
+      "prueba": "test_dxf_otra_escala",
+      "resultado": "aprobada",
+      "tiempo_s": 1.582,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_api",
+      "prueba": "test_dxf_inexistente",
+      "resultado": "aprobada",
+      "tiempo_s": 1.312,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_api",
+      "prueba": "test_dxf_trazo_crudo",
+      "resultado": "error",
+      "tiempo_s": 1.277,
+      "mensaje": "failed on setup with \"AssertionError: {\"detail\":\"Credenciales inválidas\"}\nassert 401 == 201\n +  where 401 = <Response [401 Unauthorized]>.status_code\""
+    },
+    {
+      "clase": "tests.integration.test_dxf_api",
+      "prueba": "test_dxf_comparar",
+      "resultado": "aprobada",
+      "tiempo_s": 1.671,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_api",
+      "prueba": "test_dxf_crudo_exterior",
+      "resultado": "aprobada",
+      "tiempo_s": 1.612,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_api",
+      "prueba": "test_dxf_etapa_invalida",
+      "resultado": "aprobada",
+      "tiempo_s": 1.595,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_import_api",
+      "prueba": "test_importar_dxf",
+      "resultado": "aprobada",
+      "tiempo_s": 0.441,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_dxf_import_api",
+      "prueba": "test_importar_dxf_invalido",
+      "resultado": "aprobada",
+      "tiempo_s": 0.371,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_fence_api",
+      "prueba": "test_cerco_alambre_api",
+      "resultado": "aprobada",
+      "tiempo_s": 1.499,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_fence_api",
+      "prueba": "test_cerco_ladrillo_api",
+      "resultado": "aprobada",
+      "tiempo_s": 1.951,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_fence_api",
+      "prueba": "test_cerco_errores",
+      "resultado": "aprobada",
+      "tiempo_s": 1.551,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_fence_api",
+      "prueba": "test_cerco_con_catalogo",
+      "resultado": "aprobada",
+      "tiempo_s": 1.669,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_fence_api",
+      "prueba": "test_cerco_ladrillo_con_catalogo",
+      "resultado": "aprobada",
+      "tiempo_s": 1.628,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_fence_api",
+      "prueba": "test_cerco_alambre_solo_materiales",
+      "resultado": "aprobada",
+      "tiempo_s": 1.661,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_fence_api",
+      "prueba": "test_cerco_base_de_compra_api",
+      "resultado": "aprobada",
+      "tiempo_s": 1.683,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_field_import_db",
+      "prueba": "test_importacion",
+      "resultado": "aprobada",
+      "tiempo_s": 0.561,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_field_import_db",
+      "prueba": "test_importacion_idempotente",
+      "resultado": "aprobada",
+      "tiempo_s": 0.528,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_finishes_api",
+      "prueba": "test_acabados_con_presupuesto",
+      "resultado": "aprobada",
+      "tiempo_s": 1.73,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_finishes_api",
+      "prueba": "test_acabados_errores",
+      "resultado": "aprobada",
+      "tiempo_s": 1.5,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_floor_plan_api",
+      "prueba": "test_plano_vivienda",
+      "resultado": "aprobada",
+      "tiempo_s": 1.538,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_floor_plan_api",
+      "prueba": "test_plano_vivienda_errores",
+      "resultado": "aprobada",
+      "tiempo_s": 1.394,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_floor_plan_api",
+      "prueba": "test_plano_por_puertas",
+      "resultado": "aprobada",
+      "tiempo_s": 1.569,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_geometry_api",
+      "prueba": "test_analyze_endpoint",
+      "resultado": "aprobada",
+      "tiempo_s": 0.356,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_geometry_api",
+      "prueba": "test_analyze_invalido",
+      "resultado": "aprobada",
+      "tiempo_s": 0.403,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_geometry_api",
+      "prueba": "test_smooth_endpoint",
+      "resultado": "aprobada",
+      "tiempo_s": 0.402,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_geometry_api",
+      "prueba": "test_distance_endpoint",
+      "resultado": "aprobada",
+      "tiempo_s": 0.389,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_geometry_api",
+      "prueba": "test_scale_invalida",
+      "resultado": "aprobada",
+      "tiempo_s": 0.396,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_api",
+      "prueba": "test_gps_error_endpoint",
+      "resultado": "aprobada",
+      "tiempo_s": 0.355,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_api",
+      "prueba": "test_gps_area_endpoint",
+      "resultado": "aprobada",
+      "tiempo_s": 0.379,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_api",
+      "prueba": "test_recorrido_exterior",
+      "resultado": "aprobada",
+      "tiempo_s": 1.457,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_api",
+      "prueba": "test_recorrido_exterior_guarda_trazo_y_etapas",
+      "resultado": "aprobada",
+      "tiempo_s": 1.446,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_precision_api",
+      "prueba": "test_gps_area_stop_and_go",
+      "resultado": "aprobada",
+      "tiempo_s": 0.368,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_precision_api",
+      "prueba": "test_recorrido_exterior_guarda_incertidumbre",
+      "resultado": "aprobada",
+      "tiempo_s": 1.422,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_precision_api",
+      "prueba": "test_recorrido_interior_sin_incertidumbre",
+      "resultado": "aprobada",
+      "tiempo_s": 1.55,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_precision_api",
+      "prueba": "test_validacion_datos_senal",
+      "resultado": "aprobada",
+      "tiempo_s": 0.547,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_reference_api",
+      "prueba": "test_filtro_saltos",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_reference_api",
+      "prueba": "test_renombrar_plano",
+      "resultado": "aprobada",
+      "tiempo_s": 1.398,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_reference_api",
+      "prueba": "test_referencia_gps",
+      "resultado": "aprobada",
+      "tiempo_s": 1.611,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_gps_reference_api",
+      "prueba": "test_calibraciones",
+      "resultado": "aprobada",
+      "tiempo_s": 1.392,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_ml_api",
+      "prueba": "test_ml_info",
+      "resultado": "aprobada",
+      "tiempo_s": 0.387,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_ml_api",
+      "prueba": "test_ml_recorrido",
+      "resultado": "aprobada",
+      "tiempo_s": 1.711,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_ml_api",
+      "prueba": "test_ml_no_aplica",
+      "resultado": "aprobada",
+      "tiempo_s": 1.398,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_prices_api",
+      "prueba": "test_catalogo_actualizado",
+      "resultado": "aprobada",
+      "tiempo_s": 1.488,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_prices_api",
+      "prueba": "test_fallo_conserva_precio",
+      "resultado": "aprobada",
+      "tiempo_s": 1.653,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_prices_api",
+      "prueba": "test_precio_usuario",
+      "resultado": "aprobada",
+      "tiempo_s": 1.588,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_projects_api",
+      "prueba": "test_crear_y_listar_proyectos",
+      "resultado": "aprobada",
+      "tiempo_s": 2.303,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_projects_api",
+      "prueba": "test_aislamiento_entre_usuarios",
+      "resultado": "aprobada",
+      "tiempo_s": 2.335,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_projects_api",
+      "prueba": "test_crear_recorrido",
+      "resultado": "aprobada",
+      "tiempo_s": 1.48,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_projects_api",
+      "prueba": "test_borrado_en_cascada",
+      "resultado": "aprobada",
+      "tiempo_s": 2.1,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_projects_api",
+      "prueba": "test_recorrido_proyecto_inexistente",
+      "resultado": "aprobada",
+      "tiempo_s": 1.282,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_report_api",
+      "prueba": "test_informe_terreno_gps",
+      "resultado": "aprobada",
+      "tiempo_s": 1.683,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_report_api",
+      "prueba": "test_informe_ambiente_validado",
+      "resultado": "aprobada",
+      "tiempo_s": 1.508,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_report_api",
+      "prueba": "test_informe_inexistente",
+      "resultado": "aprobada",
+      "tiempo_s": 1.386,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_report_api",
+      "prueba": "test_guarda_transporte_y_origen",
+      "resultado": "aprobada",
+      "tiempo_s": 1.376,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_validation_api",
+      "prueba": "test_registrar_referencias",
+      "resultado": "aprobada",
+      "tiempo_s": 1.425,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_validation_api",
+      "prueba": "test_reemplazo_referencias",
+      "resultado": "aprobada",
+      "tiempo_s": 1.454,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_validation_api",
+      "prueba": "test_muro_inexistente",
+      "resultado": "aprobada",
+      "tiempo_s": 1.396,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.integration.test_validation_api",
+      "prueba": "test_csv_proyecto",
+      "resultado": "aprobada",
+      "tiempo_s": 1.635,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_app_routes",
+      "prueba": "test_rutas_sin_duplicados",
+      "resultado": "aprobada",
+      "tiempo_s": 0.024,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_config",
+      "prueba": "test_url_produccion",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_export",
+      "prueba": "test_dxf_capas_y_unidades",
+      "resultado": "aprobada",
+      "tiempo_s": 0.206,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_export",
+      "prueba": "test_dxf_muros",
+      "resultado": "aprobada",
+      "tiempo_s": 0.229,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_export",
+      "prueba": "test_dxf_cotas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.377,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_export",
+      "prueba": "test_dxf_rotulo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.162,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_export",
+      "prueba": "test_dxf_texto_escalado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.326,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_export",
+      "prueba": "test_dxf_escala_invalida",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_import",
+      "prueba": "test_importa_polilinea_anclada",
+      "resultado": "aprobada",
+      "tiempo_s": 0.082,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_import",
+      "prueba": "test_convierte_unidades",
+      "resultado": "aprobada",
+      "tiempo_s": 0.184,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_import",
+      "prueba": "test_sin_unidades",
+      "resultado": "aprobada",
+      "tiempo_s": 0.139,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_import",
+      "prueba": "test_contorno_con_lineas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.083,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_import",
+      "prueba": "test_contorno_mayor_y_reimportar",
+      "resultado": "aprobada",
+      "tiempo_s": 0.411,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_import",
+      "prueba": "test_ignora_marco_y_elige_capa",
+      "resultado": "aprobada",
+      "tiempo_s": 0.198,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_dxf_import",
+      "prueba": "test_errores",
+      "resultado": "aprobada",
+      "tiempo_s": 0.084,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_experimental_validation",
+      "prueba": "test_esquinas_desde_wincha",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_experimental_validation",
+      "prueba": "test_faltan_diagonales",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_experimental_validation",
+      "prueba": "test_alineacion_rigida",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_experimental_validation",
+      "prueba": "test_evaluar_corrida",
+      "resultado": "aprobada",
+      "tiempo_s": 0.17,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_experimental_validation",
+      "prueba": "test_bootstrap_reproducible",
+      "resultado": "aprobada",
+      "tiempo_s": 0.325,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_experimental_validation",
+      "prueba": "test_resumen",
+      "resultado": "aprobada",
+      "tiempo_s": 0.127,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_experimental_validation",
+      "prueba": "test_estrella_sin_doblez",
+      "resultado": "aprobada",
+      "tiempo_s": 0.241,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_cerco_alambre",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_porton_alambre",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_muro_ladrillo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_rango_de_compra",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_porton_invalido",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_presupuesto",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_incertidumbre_enorme",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_lado_cero",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_precio_informativo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_columnas_porton",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_base_de_compra",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_fence",
+      "prueba": "test_partidas_en_cero",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_field_import",
+      "prueba": "test_parse_pg_dump",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_field_import",
+      "prueba": "test_reference_walls",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_field_import",
+      "prueba": "test_reconstruct_steps",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_finishes",
+      "prueba": "test_metrado_acabados",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_finishes",
+      "prueba": "test_vano_pequeno",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_finishes",
+      "prueba": "test_vanos_invalidos",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_unir_ambientes",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_unir_girado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_advertencias",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_uniones_invalidas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_dxf_vivienda",
+      "resultado": "aprobada",
+      "tiempo_s": 0.058,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_unir_ambiente_concavo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_unir_por_puertas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_floor_plan",
+      "prueba": "test_union_sin_muro_ni_puerta",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_area_rectangulo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_area_concavo_l",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_area_independiente_del_sentido",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_perimetro",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_angulos_concavo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_distancias",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_autointerseccion",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_geometry",
+      "prueba": "test_menos_de_tres_vertices",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_haversine",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_enu_vs_haversine",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_filtrado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_kalman",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_error_gps_bueno",
+      "resultado": "aprobada",
+      "tiempo_s": 0.007,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_error_gps_malo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_area_terreno",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps",
+      "prueba": "test_pocas_lecturas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_sigma_desde_precision_android",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_filtro_por_senal",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_fijar_esquina_descarta_atipicos",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_poligono_stop_and_go",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_cierre_estima_sigma",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_incertidumbre_cuadrado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_analitico_vs_montecarlo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.149,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_cobertura_incertidumbre",
+      "resultado": "aprobada",
+      "tiempo_s": 0.357,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_recorrido_continuo_compatible",
+      "resultado": "aprobada",
+      "tiempo_s": 0.013,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_poligono_descarta_por_senal",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_cierre_incoherente",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_gps_precision",
+      "prueba": "test_piso_no_promediable",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_ml",
+      "prueba": "test_variables_recorrido",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_ml",
+      "prueba": "test_variables_muro",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_ml",
+      "prueba": "test_correccion_modelo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.289,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_ml",
+      "prueba": "test_clasificador",
+      "resultado": "aprobada",
+      "tiempo_s": 0.463,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_ml",
+      "prueba": "test_modelos_faltantes",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_ml",
+      "prueba": "test_sin_correccion_en_pasos",
+      "resultado": "aprobada",
+      "tiempo_s": 0.48,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_price_catalog",
+      "prueba": "test_lectura_precio",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_price_catalog",
+      "prueba": "test_respuesta_invalida",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_price_catalog",
+      "prueba": "test_catalogo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_price_catalog",
+      "prueba": "test_datos_extranos",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_raw_trace",
+      "prueba": "test_metricas_del_trazo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_raw_trace",
+      "prueba": "test_trazo_crudo_interior",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_raw_trace",
+      "prueba": "test_trazo_crudo_exterior",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_raw_trace",
+      "prueba": "test_trazo_crudo_insuficiente",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_raw_trace",
+      "prueba": "test_dxf_comparativo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.22,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_raw_trace",
+      "prueba": "test_dxf_solo_crudo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.367,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_informe_interior_sin_validacion",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_informe_exterior_con_incertidumbre",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_informe_con_validacion",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_pdf_valido",
+      "resultado": "aprobada",
+      "tiempo_s": 0.036,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_from_enu_inversa",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_informe_robusto",
+      "resultado": "aprobada",
+      "tiempo_s": 0.058,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_coordenadas_origen_guardado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_plano_derecho",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_report_pdf",
+      "prueba": "test_dibujo_usa_plano_derecho",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_resumir_carga",
+      "prueba": "test_leer_corrida_de_carga",
+      "resultado": "aprobada",
+      "tiempo_s": 0.007,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_resumir_carga",
+      "prueba": "test_resumen_por_nivel",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_resumir_carga",
+      "prueba": "test_escribir_resumen_de_carga",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_resumir_corridas",
+      "prueba": "test_leer_corrida",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_resumir_corridas",
+      "prueba": "test_resumen_corridas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.01,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_resumir_corridas",
+      "prueba": "test_corridas_estables",
+      "resultado": "aprobada",
+      "tiempo_s": 0.009,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_scale",
+      "prueba": "test_real_a_papel",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_scale",
+      "prueba": "test_papel_a_real",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_scale",
+      "prueba": "test_escala_invalida",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_scale",
+      "prueba": "test_sugerir_escala",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_scale",
+      "prueba": "test_calibracion",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_security",
+      "prueba": "test_hash_y_verificacion_correcta",
+      "resultado": "aprobada",
+      "tiempo_s": 0.857,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_security",
+      "prueba": "test_contrasena_incorrecta",
+      "resultado": "aprobada",
+      "tiempo_s": 0.866,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_security",
+      "prueba": "test_token_ida_y_vuelta",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_security",
+      "prueba": "test_token_expirado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.014,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_security",
+      "prueba": "test_token_alterado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_security",
+      "prueba": "test_hash_no_bloquea_el_bucle",
+      "resultado": "aprobada",
+      "tiempo_s": 0.465,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_security",
+      "prueba": "test_verificar_no_bloquea_el_bucle",
+      "resultado": "aprobada",
+      "tiempo_s": 1.377,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_ajuste_giro",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_rdp",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_orientacion_dominante",
+      "resultado": "aprobada",
+      "tiempo_s": 0.005,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_suavizado_rectangulo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.028,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_suavizado_concavos",
+      "resultado": "aprobada",
+      "tiempo_s": 0.073,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_recorrido_no_cerrado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_reparticion_error_cierre",
+      "resultado": "aprobada",
+      "tiempo_s": 0.011,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_cierre_adaptativo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.098,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_smoothing",
+      "prueba": "test_inicio_a_mitad_de_pared",
+      "resultado": "aprobada",
+      "tiempo_s": 0.025,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_survey_processing",
+      "prueba": "test_procesar_interior",
+      "resultado": "aprobada",
+      "tiempo_s": 0.031,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_survey_processing",
+      "prueba": "test_procesar_importado",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_survey_processing",
+      "prueba": "test_validacion_por_modo",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_survey_processing",
+      "prueba": "test_exterior_respeta_esquinas_del_celular",
+      "resultado": "aprobada",
+      "tiempo_s": 0.017,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_survey_processing",
+      "prueba": "test_exterior_esquinas_del_celular_sin_poligono_gps",
+      "resultado": "aprobada",
+      "tiempo_s": 0.008,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_validation",
+      "prueba": "test_valor_real",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_validation",
+      "prueba": "test_error_muro",
+      "resultado": "aprobada",
+      "tiempo_s": 0.002,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_validation",
+      "prueba": "test_metricas_agregadas",
+      "resultado": "aprobada",
+      "tiempo_s": 0.004,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_validation",
+      "prueba": "test_area_y_criterio",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_validation",
+      "prueba": "test_csv",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    },
+    {
+      "clase": "tests.unit.test_validation",
+      "prueba": "test_validaciones",
+      "resultado": "aprobada",
+      "tiempo_s": 0.003,
+      "mensaje": null
+    }
+  ]
+}

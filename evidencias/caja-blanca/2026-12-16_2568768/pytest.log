@@ -1,0 +1,109 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Usuario\Desktop\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 162 items
+
+tests\unit\test_app_routes.py .                                          [  0%]
+tests\unit\test_caja_blanca.py .......................                   [ 14%]
+tests\unit\test_config.py .                                              [ 15%]
+tests\unit\test_dxf_export.py ......                                     [ 19%]
+tests\unit\test_dxf_import.py .......                                    [ 23%]
+tests\unit\test_experimental_validation.py .......                       [ 27%]
+tests\unit\test_fence.py ............                                    [ 35%]
+tests\unit\test_field_import.py ...                                      [ 37%]
+tests\unit\test_finishes.py ...                                          [ 38%]
+tests\unit\test_floor_plan.py ........                                   [ 43%]
+tests\unit\test_geometry.py ........                                     [ 48%]
+tests\unit\test_gps.py ........                                          [ 53%]
+tests\unit\test_gps_precision.py ............                            [ 61%]
+tests\unit\test_ml.py ......                                             [ 64%]
+tests\unit\test_price_catalog.py ....                                    [ 67%]
+tests\unit\test_raw_trace.py ......                                      [ 70%]
+tests\unit\test_report_pdf.py .........                                  [ 76%]
+tests\unit\test_resumir_carga.py ...                                     [ 78%]
+tests\unit\test_resumir_corridas.py ...                                  [ 80%]
+tests\unit\test_scale.py .....                                           [ 83%]
+tests\unit\test_security.py .......                                      [ 87%]
+tests\unit\test_smoothing.py .........                                   [ 93%]
+tests\unit\test_survey_processing.py .....                               [ 96%]
+tests\unit\test_validation.py ......                                     [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------
+app\__init__.py                               0      0      0      0   100%
+app\core\__init__.py                          0      0      0      0   100%
+app\core\config.py                           47      1     12      1    97%   60
+app\core\database.py                         18      6      2      0    70%   28-33
+app\core\deps.py                             21      9      2      0    52%   20-33
+app\core\security.py                         31      1      2      1    94%   53
+app\models\__init__.py                        7      0      0      0   100%
+app\models\field_data.py                     45      0      0      0   100%
+app\models\price.py                          24      0      0      0   100%
+app\models\project.py                        13      0      0      0   100%
+app\models\reference.py                      16      0      0      0   100%
+app\models\survey.py                         48      0      0      0   100%
+app\models\user.py                           12      0      0      0   100%
+app\routes\__init__.py                        0      0      0      0   100%
+app\routes\auth.py                           28     12      2      0    53%   15-21, 25-32, 38, 44, 49
+app\routes\fence.py                          38     25     10      0    27%   21-68
+app\routes\field.py                          96     39     12      0    53%   53-81, 87-90, 95-98, 121-125, 130-134
+app\routes\finishes.py                       43     28     14      0    26%   24-64
+app\routes\floor_plan.py                     44     29      8      0    29%   18, 22-44, 50-51, 61-66
+app\routes\geometry.py                       52     32      0      0    38%   28, 34-37, 43-45, 51-63, 69-73, 79-87, 97-102
+app\routes\gps.py                            32     18      0      0    44%   16, 22-34, 40-52, 66
+app\routes\ml.py                             44     14      0      0    68%   43-46, 52-61
+app\routes\prices.py                         26     11      0      0    58%   15, 24, 30-33, 39-43
+app\routes\projects.py                       90     56      2      0    37%   23, 28, 33-36, 41-44, 49-53, 59-65, 70-73, 78-81, 104-137, 147-150, 155-159
+app\routes\report.py                         12      5      0      0    58%   19-23
+app\routes\validation.py                     48     29      0      0    40%   20, 30-38, 45-51, 59-65, 75-79
+app\schemas\__init__.py                       0      0      0      0   100%
+app\schemas\auth.py                          19      0      0      0   100%
+app\schemas\fence.py                         60      0      0      0   100%
+app\schemas\finishes.py                      25      0      0      0   100%
+app\schemas\floor_plan.py                    23      0      0      0   100%
+app\schemas\geometry.py                      67      0      0      0   100%
+app\schemas\gps.py                           43      0      0      0   100%
+app\schemas\prices.py                        19      0      0      0   100%
+app\schemas\project.py                       87      0     10      0   100%
+app\schemas\validation.py                    39      0      0      0   100%
+app\services\__init__.py                      0      0      0      0   100%
+app\services\budget.py                       60      0      6      0   100%
+app\services\dxf_export.py                   91      0     22      1    99%   155->164
+app\services\dxf_import.py                  100      3     36      4    95%   83-84, 131->129, 137->133, 173, 178->159
+app\services\experimental_validation.py     262     19     74     13    90%   55, 140, 170, 174, 190->215, 232, 259, 301, 349-355, 362-363, 365, 381-382, 413, 415, 429
+app\services\fence.py                       165      2     34      2    98%   212, 288
+app\services\fence_prices.py                 33     15      6      0    46%   33-37, 42-43, 64-71
+app\services\field_import.py                104      6     24      3    93%   48, 54, 58, 62, 122, 153
+app\services\field_importer.py              127    127     40      0     0%   14-222
+app\services\finishes.py                     73      1     14      1    98%   70
+app\services\floor_plan.py                  184     10     68      5    92%   75, 160, 164, 193, 206, 210-218
+app\services\geometry.py                     86      0     20      0   100%
+app\services\gps.py                         219      8     54      8    94%   130-132, 159, 175, 199, 213, 245, 270->272, 328->330
+app\services\gps_core.py                     28      0      2      0   100%
+app\services\gps_precision.py               113      0     22      1    99%   172->183
+app\services\gps_reference.py                42      0      8      1    98%   57->70
+app\services\ml_features.py                  21      0      2      0   100%
+app\services\ml_service.py                   62      8      6      0    85%   113-125, 129-131
+app\services\price_catalog.py                81     31     14      0    57%   85-86, 112-132, 136-147
+app\services\price_scraper.py                 8      8      2      0     0%   7-17
+app\services\price_service.py                65     35     16      0    37%   18-20, 42-43, 46-66, 69-84, 87-90
+app\services\project_service.py              98     48     12      0    51%   22-23, 26-30, 33-36, 39-42, 45-50, 53-55, 60-62, 66-73, 134-138, 141-145, 148-152, 155-157
+app\services\raw_trace.py                    28      0     12      1    98%   30->28
+app\services\report_pdf.py                  177      4     38      5    96%   94, 117, 132, 158, 294->309
+app\services\report_service.py               56     23      8      2    58%   29-30, 34-45, 67-68, 71-75, 101-103, 107-109
+app\services\scale.py                        29      0     10      0   100%
+app\services\smoothing.py                   181      2     68      2    98%   274, 308
+app\services\uncertainty.py                  55      3     10      3    91%   61, 63, 86
+app\services\user_service.py                 28     16      2      0    40%   18, 21-22, 25-37, 41-48
+app\services\validation.py                   61      0      8      0   100%
+app\services\validation_service.py           50     34     10      0    27%   17-19, 23-46, 49-56, 59-63, 66-74, 77-80
+-------------------------------------------------------------------------------------
+TOTAL                                      3904    718    724     54    80%
+Coverage XML written to file evidencias/caja-blanca/2026-12-16_2568768/coverage.xml
+============================ 162 passed in 25.38s =============================

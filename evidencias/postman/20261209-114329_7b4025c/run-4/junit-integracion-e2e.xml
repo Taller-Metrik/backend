@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="MetriK API — pruebas" tests="38" time="2.844">
+  <testsuite name="00 Preparación / Registrar usuario de prueba" id="53aaffa6-9c2f-47bb-a5b9-477120ad0a95" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.449">
+    <testcase name="Responde en menos de 5000 ms" time="0.449" classname="00PreparacionRegistrarUsuarioDePrueba"/>
+    <testcase name="HTTP 201" time="0.449" classname="00PreparacionRegistrarUsuarioDePrueba"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Iniciar sesión" id="5ecd984e-d7d4-4fb1-a632-a54398f3acd4" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.411">
+    <testcase name="Responde en menos de 5000 ms" time="0.411" classname="00PreparacionIniciarSesion"/>
+    <testcase name="HTTP 200" time="0.411" classname="00PreparacionIniciarSesion"/>
+    <testcase name="Entrega un token bearer" time="0.411" classname="00PreparacionIniciarSesion"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Crear proyecto" id="52ad710b-a601-4998-b764-2061ed952be1" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.119">
+    <testcase name="Responde en menos de 5000 ms" time="0.119" classname="00PreparacionCrearProyecto"/>
+    <testcase name="HTTP 201" time="0.119" classname="00PreparacionCrearProyecto"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Guardar recorrido interior (5 × 4 m)" id="149fb7e6-2e1a-4457-9be3-7b41da568598" timestamp="2026-12-09T16:47:00.144Z" tests="4" failures="0" errors="0" time="0.023">
+    <testcase name="Responde en menos de 5000 ms" time="0.023" classname="00PreparacionGuardarRecorridoInterior54M"/>
+    <testcase name="HTTP 201" time="0.023" classname="00PreparacionGuardarRecorridoInterior54M"/>
+    <testcase name="Área ≈ 20 m² (± 1,5)" time="0.023" classname="00PreparacionGuardarRecorridoInterior54M"/>
+    <testcase name="Plano de 4 muros" time="0.023" classname="00PreparacionGuardarRecorridoInterior54M"/>
+  </testsuite>
+  <testsuite name="00 Preparación / Guardar recorrido exterior GPS (40 × 25 m)" id="02dbe45a-79ca-407e-aed5-f0d9b0f81bbc" timestamp="2026-12-09T16:47:00.144Z" tests="4" failures="0" errors="0" time="0.020">
+    <testcase name="Responde en menos de 5000 ms" time="0.020" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+    <testcase name="HTTP 201" time="0.020" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+    <testcase name="Área ≈ 1000 m² (± 10 %)" time="0.020" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+    <testcase name="Trae incertidumbre U95" time="0.020" classname="00PreparacionGuardarRecorridoExteriorGps4025M"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-01 Usuario de la sesión" id="081835ad-60e7-4000-a2d4-41de03a1222e" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Responde en menos de 5000 ms" time="0.010" classname="01IntegracionPi01UsuarioDeLaSesion"/>
+    <testcase name="HTTP 200" time="0.010" classname="01IntegracionPi01UsuarioDeLaSesion"/>
+    <testcase name="Es el usuario registrado" time="0.010" classname="01IntegracionPi01UsuarioDeLaSesion"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-02 Sin token no hay acceso" id="ab4bae4a-696d-4b2b-aa1c-a679fc6c983e" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Responde en menos de 5000 ms" time="0.006" classname="01IntegracionPi02SinTokenNoHayAcceso"/>
+    <testcase name="HTTP 401" time="0.006" classname="01IntegracionPi02SinTokenNoHayAcceso"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-03 Contraseña incorrecta" id="ef2078b3-253e-485f-be3c-82d8a153397b" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.403">
+    <testcase name="Responde en menos de 5000 ms" time="0.403" classname="01IntegracionPi03ContrasenaIncorrecta"/>
+    <testcase name="HTTP 401" time="0.403" classname="01IntegracionPi03ContrasenaIncorrecta"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-04 Listar proyectos" id="81f26575-0d49-4f21-aef9-5d9d2250a022" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.013">
+    <testcase name="Responde en menos de 5000 ms" time="0.013" classname="01IntegracionPi04ListarProyectos"/>
+    <testcase name="HTTP 200" time="0.013" classname="01IntegracionPi04ListarProyectos"/>
+    <testcase name="Incluye el proyecto creado" time="0.013" classname="01IntegracionPi04ListarProyectos"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-05 Recorridos del proyecto" id="daddf8c7-d077-4f86-bda6-ed6581375c14" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Responde en menos de 5000 ms" time="0.014" classname="01IntegracionPi05RecorridosDelProyecto"/>
+    <testcase name="HTTP 200" time="0.014" classname="01IntegracionPi05RecorridosDelProyecto"/>
+    <testcase name="Dos recorridos" time="0.014" classname="01IntegracionPi05RecorridosDelProyecto"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-06 Detalle del recorrido interior" id="1ad6a89e-db0c-4e31-9356-bf79a12a7e8e" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Responde en menos de 5000 ms" time="0.011" classname="01IntegracionPi06DetalleDelRecorridoInterior"/>
+    <testcase name="HTTP 200" time="0.011" classname="01IntegracionPi06DetalleDelRecorridoInterior"/>
+    <testcase name="Tiene vértices" time="0.011" classname="01IntegracionPi06DetalleDelRecorridoInterior"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-07 Renombrar recorrido" id="a6c5e34e-5e43-4ebc-a2ee-e618177ebaa2" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.020">
+    <testcase name="Responde en menos de 5000 ms" time="0.020" classname="01IntegracionPi07RenombrarRecorrido"/>
+    <testcase name="HTTP 200" time="0.020" classname="01IntegracionPi07RenombrarRecorrido"/>
+    <testcase name="Nombre nuevo" time="0.020" classname="01IntegracionPi07RenombrarRecorrido"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-08 Exportar DXF suavizado" id="1c953292-5363-4d93-b2f0-da962083dbc1" timestamp="2026-12-09T16:47:00.144Z" tests="4" failures="0" errors="0" time="0.059">
+    <testcase name="Responde en menos de 5000 ms" time="0.059" classname="01IntegracionPi08ExportarDxfSuavizado"/>
+    <testcase name="HTTP 200" time="0.059" classname="01IntegracionPi08ExportarDxfSuavizado"/>
+    <testcase name="Tipo application/dxf" time="0.059" classname="01IntegracionPi08ExportarDxfSuavizado"/>
+    <testcase name="Muros dibujados y sin trazo crudo" time="0.059" classname="01IntegracionPi08ExportarDxfSuavizado"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-09 Exportar DXF sin suavizar (crudo)" id="f178bbf6-5b46-45c2-8643-a9a6f4270e6d" timestamp="2026-12-09T16:47:00.144Z" tests="4" failures="0" errors="0" time="0.050">
+    <testcase name="Responde en menos de 5000 ms" time="0.050" classname="01IntegracionPi09ExportarDxfSinSuavizarCrudo"/>
+    <testcase name="HTTP 200" time="0.050" classname="01IntegracionPi09ExportarDxfSinSuavizarCrudo"/>
+    <testcase name="Trae el trazo crudo" time="0.050" classname="01IntegracionPi09ExportarDxfSinSuavizarCrudo"/>
+    <testcase name="Archivo _crudo.dxf" time="0.050" classname="01IntegracionPi09ExportarDxfSinSuavizarCrudo"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-10 Exportar DXF comparativo" id="97bb0bbf-1675-4b2d-ad63-b96cea89f5ba" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.057">
+    <testcase name="Responde en menos de 5000 ms" time="0.057" classname="01IntegracionPi10ExportarDxfComparativo"/>
+    <testcase name="HTTP 200" time="0.057" classname="01IntegracionPi10ExportarDxfComparativo"/>
+    <testcase name="MUROS, CRUDO y Diferencia" time="0.057" classname="01IntegracionPi10ExportarDxfComparativo"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-11 Informe técnico PDF" id="d74a5071-59ee-4697-80d6-86adb94a2753" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.030">
+    <testcase name="Responde en menos de 5000 ms" time="0.030" classname="01IntegracionPi11InformeTecnicoPdf"/>
+    <testcase name="HTTP 200" time="0.030" classname="01IntegracionPi11InformeTecnicoPdf"/>
+    <testcase name="Es un PDF" time="0.030" classname="01IntegracionPi11InformeTecnicoPdf"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-12 Analizar polígono en L" id="b7871ea9-1459-47a9-85c2-3521423c5a5c" timestamp="2026-12-09T16:47:00.144Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Responde en menos de 5000 ms" time="0.004" classname="01IntegracionPi12AnalizarPoligonoEnL"/>
+    <testcase name="HTTP 200" time="0.004" classname="01IntegracionPi12AnalizarPoligonoEnL"/>
+    <testcase name="Área 24 m²" time="0.004" classname="01IntegracionPi12AnalizarPoligonoEnL"/>
+    <testcase name="Perímetro 22 m" time="0.004" classname="01IntegracionPi12AnalizarPoligonoEnL"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-13 Suavizar trazo" id="72478780-080b-4fbb-8a7c-ff68021c81af" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Responde en menos de 5000 ms" time="0.010" classname="01IntegracionPi13SuavizarTrazo"/>
+    <testcase name="HTTP 200" time="0.010" classname="01IntegracionPi13SuavizarTrazo"/>
+    <testcase name="4 vértices" time="0.010" classname="01IntegracionPi13SuavizarTrazo"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-14 Distancia entre dos puntos" id="618dcc7f-7d6c-479d-9a99-dcccabba1986" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Responde en menos de 5000 ms" time="0.004" classname="01IntegracionPi14DistanciaEntreDosPuntos"/>
+    <testcase name="HTTP 200" time="0.004" classname="01IntegracionPi14DistanciaEntreDosPuntos"/>
+    <testcase name="50 m" time="0.004" classname="01IntegracionPi14DistanciaEntreDosPuntos"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-15 Área GPS" id="3bcb6e27-9261-474c-aaa6-b36641587c0b" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="Responde en menos de 5000 ms" time="0.007" classname="01IntegracionPi15AreaGps"/>
+    <testcase name="HTTP 200" time="0.007" classname="01IntegracionPi15AreaGps"/>
+    <testcase name="≈ 1000 m² (± 10 %)" time="0.007" classname="01IntegracionPi15AreaGps"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-16 Cerco de alambre" id="678f9b08-6f4a-4f4f-bcaa-a46e2dc686a9" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.015">
+    <testcase name="Responde en menos de 5000 ms" time="0.015" classname="01IntegracionPi16CercoDeAlambre"/>
+    <testcase name="HTTP 200" time="0.015" classname="01IntegracionPi16CercoDeAlambre"/>
+    <testcase name="Con partidas" time="0.015" classname="01IntegracionPi16CercoDeAlambre"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-17 Metrado de acabados" id="8e31d6a8-a5e2-4214-ba35-7199d3bc6113" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Responde en menos de 5000 ms" time="0.014" classname="01IntegracionPi17MetradoDeAcabados"/>
+    <testcase name="HTTP 200" time="0.014" classname="01IntegracionPi17MetradoDeAcabados"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-18 Catálogo de precios" id="5ec14dab-4b07-4d36-ae8e-375eef9fc0f9" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Responde en menos de 5000 ms" time="0.010" classname="01IntegracionPi18CatalogoDePrecios"/>
+    <testcase name="HTTP 200" time="0.010" classname="01IntegracionPi18CatalogoDePrecios"/>
+    <testcase name="Es una lista" time="0.010" classname="01IntegracionPi18CatalogoDePrecios"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-19 Medidas de wincha" id="81e6da8f-35a1-4d96-9d38-a9cfdeef2355" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.024">
+    <testcase name="Responde en menos de 5000 ms" time="0.024" classname="01IntegracionPi19MedidasDeWincha"/>
+    <testcase name="HTTP 200" time="0.024" classname="01IntegracionPi19MedidasDeWincha"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-20 Margen de error del recorrido" id="6e441d4e-2a85-49fa-af21-ec6ef1e15d8f" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde en menos de 5000 ms" time="0.010" classname="01IntegracionPi20MargenDeErrorDelRecorrido"/>
+    <testcase name="HTTP 200" time="0.010" classname="01IntegracionPi20MargenDeErrorDelRecorrido"/>
+  </testsuite>
+  <testsuite name="01 Integración / PI-21 Plano de vivienda" id="9c7e388d-f567-4f5c-a515-c3a9f6a793f7" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Responde en menos de 5000 ms" time="0.014" classname="01IntegracionPi21PlanoDeVivienda"/>
+    <testcase name="HTTP 200" time="0.014" classname="01IntegracionPi21PlanoDeVivienda"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-01 Registrarse" id="4eed5e9d-b701-4c2f-a947-ea403ff845d9" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.409">
+    <testcase name="Responde en menos de 5000 ms" time="0.409" classname="03ExtremoAExtremoPe01Registrarse"/>
+    <testcase name="HTTP 201" time="0.409" classname="03ExtremoAExtremoPe01Registrarse"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-02 Iniciar sesión" id="b7106de5-2bdc-4be5-bde2-bce083e42439" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.402">
+    <testcase name="Responde en menos de 5000 ms" time="0.402" classname="03ExtremoAExtremoPe02IniciarSesion"/>
+    <testcase name="HTTP 200" time="0.402" classname="03ExtremoAExtremoPe02IniciarSesion"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-03 Crear proyecto" id="881336fd-84bb-438f-b5b7-0cc6c548f4b5" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="Responde en menos de 5000 ms" time="0.015" classname="03ExtremoAExtremoPe03CrearProyecto"/>
+    <testcase name="HTTP 201" time="0.015" classname="03ExtremoAExtremoPe03CrearProyecto"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-04 Medir la sala (recorrido interior)" id="36892962-d9df-46e8-abdb-834d0f40a1b3" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.022">
+    <testcase name="Responde en menos de 5000 ms" time="0.022" classname="03ExtremoAExtremoPe04MedirLaSalaRecorridoInterior"/>
+    <testcase name="HTTP 201" time="0.022" classname="03ExtremoAExtremoPe04MedirLaSalaRecorridoInterior"/>
+    <testcase name="Área ≈ 20 m²" time="0.022" classname="03ExtremoAExtremoPe04MedirLaSalaRecorridoInterior"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-05 Descargar DXF comparativo" id="19b3d3fd-d3f0-40c4-bb71-09fb7234a155" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.060">
+    <testcase name="Responde en menos de 5000 ms" time="0.060" classname="03ExtremoAExtremoPe05DescargarDxfComparativo"/>
+    <testcase name="HTTP 200" time="0.060" classname="03ExtremoAExtremoPe05DescargarDxfComparativo"/>
+    <testcase name="Capa CRUDO" time="0.060" classname="03ExtremoAExtremoPe05DescargarDxfComparativo"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-06 Cargar medidas de wincha" id="e5f7248c-f364-426b-b730-8d6dc626b222" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.031">
+    <testcase name="Responde en menos de 5000 ms" time="0.031" classname="03ExtremoAExtremoPe06CargarMedidasDeWincha"/>
+    <testcase name="HTTP 200" time="0.031" classname="03ExtremoAExtremoPe06CargarMedidasDeWincha"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-07 Ver el margen de error" id="af4d82ee-6911-4638-9bdd-e1e7bfddbd16" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Responde en menos de 5000 ms" time="0.014" classname="03ExtremoAExtremoPe07VerElMargenDeError"/>
+    <testcase name="HTTP 200" time="0.014" classname="03ExtremoAExtremoPe07VerElMargenDeError"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-08 Metrado de acabados" id="4076ac9a-2274-42a8-b4f3-02770999ec6b" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Responde en menos de 5000 ms" time="0.019" classname="03ExtremoAExtremoPe08MetradoDeAcabados"/>
+    <testcase name="HTTP 200" time="0.019" classname="03ExtremoAExtremoPe08MetradoDeAcabados"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-09 Informe técnico PDF" id="fdc81b2b-1d5c-4d19-abf1-388a80a9d0b5" timestamp="2026-12-09T16:47:00.144Z" tests="3" failures="0" errors="0" time="0.034">
+    <testcase name="Responde en menos de 5000 ms" time="0.034" classname="03ExtremoAExtremoPe09InformeTecnicoPdf"/>
+    <testcase name="HTTP 200" time="0.034" classname="03ExtremoAExtremoPe09InformeTecnicoPdf"/>
+    <testcase name="Es un PDF" time="0.034" classname="03ExtremoAExtremoPe09InformeTecnicoPdf"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-10 Borrar el proyecto" id="ba67cb91-badd-4641-935d-43292b9dd0dc" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Responde en menos de 5000 ms" time="0.013" classname="03ExtremoAExtremoPe10BorrarElProyecto"/>
+    <testcase name="HTTP 204" time="0.013" classname="03ExtremoAExtremoPe10BorrarElProyecto"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-11 El proyecto ya no existe" id="2e9c5e1e-0b83-4252-b063-b5f7e65bbbf3" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Responde en menos de 5000 ms" time="0.008" classname="03ExtremoAExtremoPe11ElProyectoYaNoExiste"/>
+    <testcase name="HTTP 404" time="0.008" classname="03ExtremoAExtremoPe11ElProyectoYaNoExiste"/>
+  </testsuite>
+  <testsuite name="03 Extremo a extremo / PE-12 Otro usuario no ve el recorrido borrado" id="dad28208-98ac-4189-9629-2598ad134cfe" timestamp="2026-12-09T16:47:00.144Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Responde en menos de 5000 ms" time="0.010" classname="03ExtremoAExtremoPe12OtroUsuarioNoVeElRecorridoBorrado"/>
+    <testcase name="HTTP 404" time="0.010" classname="03ExtremoAExtremoPe12OtroUsuarioNoVeElRecorridoBorrado"/>
+  </testsuite>
+</testsuites>
