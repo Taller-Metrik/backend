@@ -599,3 +599,12 @@ backend/
 | La API tarda en la primera petición | Es el arranque en frío de Cloud Run (`min-instances 0`). |
 
 Monitoreo, *rollback* y errores de despliegue: **[`docs/RUNBOOK.md`](docs/RUNBOOK.md)**.
+
+## 📄 Licencia
+
+| Qué | Licencia | Archivo |
+|-----|----------|---------|
+| **Código fuente** | [MIT](https://opensource.org/license/mit) | [`LICENSE`](LICENSE) |
+| **Datos y resultados** (`ml/modelos/`, `tests/fixtures/`, `evidencias/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | [`LICENSE-DATA`](LICENSE-DATA) |
+
+Autores: Diego Jara Tirado, Tatiana Espejo Loyaya y Pedro Saldarriaga Urquizo.
