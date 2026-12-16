@@ -1,0 +1,7 @@
+fecha: 2026-12-16T00:07:22-05:00
+commit: 49f4812 (docs/evidencias-pruebas)
+Python 3.12.10
+SO: MINGW64_NT-10.0-26300 3.6.3-7674c51e.x86_64 / 
+Microsoft Windows [Versi¢n 10.0.26300.10251]
+PYTHONHASHSEED=0 Â· SQLite en memoria
+comando: pytest tests/unit --cov=app --cov-branch --cov-report=xml --cov-report=term-missing
