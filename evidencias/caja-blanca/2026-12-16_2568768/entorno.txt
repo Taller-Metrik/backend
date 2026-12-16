@@ -1,0 +1,12 @@
+fecha: 2026-12-16T00:11:20-05:00
+commit: 2568768 (docs/evidencias-pruebas)
+python: Python 3.12.10
+SO: Microsoft Windows [Versi¢n 10.0.26300.10251]
+PYTHONHASHSEED=0 Â· SQLite en memoria
+comando: pytest tests/unit --cov=app --cov-branch --cov-report=xml --cov-report=term-missing
+coverage==7.17.4
+ezdxf==1.4.5
+fastapi==0.162.0
+pytest==9.2.0
+pytest-asyncio==1.4.1.post1
+pytest-cov==7.1.0
